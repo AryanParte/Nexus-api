@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Verify the local foundation using a uniquely scoped disposable Compose project."""
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import socket
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+import uuid
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+RUN_ID = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + secrets.token_hex(3)
+OUT = ROOT / 'work/evidence/phase2' / RUN_ID
+OUT.mkdir(parents=True)
+PROJECT = 'nexus-check-' + RUN_ID.lower()
+REPORT = {'phase': 2, 'runId': RUN_ID, 'status': 'RUNNING', 'checks': [], 'project': PROJECT}
+ENV = os.environ.copy()
+ENV['NEXUS_DB_PASSWORD'] = secrets.token_hex(24)
+with socket.socket() as free_port:
+    free_port.bind(('127.0.0.1', 0))
+    ENV['NEXUS_HTTP_PORT'] = str(free_port.getsockname()[1])
+BASE_URL = 'http://127.0.0.1:' + ENV['NEXUS_HTTP_PORT']
+# An explicit empty environment file prevents Compose loading a developer's .env.
+ENV_FILE = OUT / 'compose.env'
+ENV_FILE.touch(mode=0o600)
+COMPOSE = ['docker', 'compose', '-p', PROJECT, '--env-file', str(ENV_FILE),
+           '-f', str(ROOT / 'infra/compose.yaml')]
+
+
+def save():
+    (OUT / 'report.json').write_text(json.dumps(REPORT, indent=2) + '\n')
+
+
+def run(name, args, timeout=600, env=None):
+    print(f'Checking {name}…', flush=True)
+    start = time.monotonic()
+    log = OUT / (name + '.log')
+    with log.open('w') as stream:
+        result = subprocess.run(args, cwd=ROOT, env=env or ENV, stdout=stream,
+                                stderr=subprocess.STDOUT, timeout=timeout)
+    REPORT['checks'].append({'name': name, 'exitCode': result.returncode,
+                             'seconds': round(time.monotonic() - start, 2), 'log': log.name})
+    save()
+    if result.returncode:
+        raise RuntimeError(f'{name} failed; see {log.relative_to(ROOT)}')
+    return log.read_text()
+
+
+def http(path, expected=200, method='GET', body=None, headers=None):
+    request = urllib.request.Request(BASE_URL + path, data=body, method=method, headers=headers or {})
+    try:
+        response = urllib.request.urlopen(request, timeout=15)
+    except urllib.error.HTTPError as error:
+        response = error
+    with response:
+        raw = response.read().decode()
+        if response.status != expected:
+            raise AssertionError(f'{method} {path}: expected {expected}, got {response.status}: {raw[:300]}')
+        content = json.loads(raw) if 'json' in response.headers.get('Content-Type', '') else raw
+        return content, dict(response.headers)
+
+
+def ready():
+    deadline = time.monotonic() + 100
+    while time.monotonic() < deadline:
+        try:
+            data, _ = http('/actuator/health/readiness')
+            if data['status'] == 'UP':
+                return
+        except (OSError, AssertionError):
+            pass
+        time.sleep(1)
+    raise RuntimeError('Readiness did not recover within 100 seconds.')
+
+
+def check(name, function):
+    print(f'Checking {name}…', flush=True)
+    result = function()
+    REPORT['checks'].append({'name': name, 'status': 'PASS', 'evidence': result})
+    save()
+    return result
+
+
+def runtime_boundaries():
+    database = run('inspect-database-ports', COMPOSE + ['ps', '-q', 'postgres']).strip()
+    ports = json.loads(run('database-port-bindings', ['docker', 'inspect', '--format', '{{json .HostConfig.PortBindings}}', database]))
+    assert not ports, f'Database unexpectedly published: {ports}'
+    app = run('inspect-app-id', COMPOSE + ['ps', '-q', 'app']).strip()
+    config = json.loads(run('app-runtime-boundary', ['docker', 'inspect', '--format',
+        '{"user":{{json .Config.User}},"readOnly":{{json .HostConfig.ReadonlyRootfs}},"ports":{{json .HostConfig.PortBindings}},"mounts":{{json .Mounts}}}', app]))
+    assert config['user'] == '10001:10001'
+    assert config['readOnly'] is True
+    assert config['ports']['9080/tcp'] == [{'HostIp': '127.0.0.1', 'HostPort': ENV['NEXUS_HTTP_PORT']}]
+    assert not any('docker.sock' in mount.get('Source', '') for mount in config['mounts'])
+    return {'databasePorts': ports, 'appUser': config['user'], 'readOnly': True, 'loopbackOnly': True}
+
+
+def routes():
+    html, _ = http('/')
+    assert '<div id="root">' in html and '/assets/' in html
+    unknown, headers = http('/api/v1/not-real', 404, headers={'X-Request-Id': 'phase2_http_check'})
+    assert unknown['code'] == 'NOT_FOUND' and unknown['requestId'] == 'phase2_http_check'
+    assert headers['Content-Type'].startswith('application/problem+json')
+    http('/actuator/env', 404)
+    for request_headers, expected, code in [
+        ({'Content-Type': 'application/json'}, 403, 'MUTATION_FORBIDDEN'),
+        ({'Content-Type': 'application/json', 'X-Nexus-Request': '1', 'Origin': 'https://untrusted.example'}, 403, 'MUTATION_FORBIDDEN'),
+        ({'Content-Type': 'application/json', 'X-Nexus-Request': '1', 'Origin': BASE_URL}, 405, 'METHOD_NOT_ALLOWED'),
+    ]:
+        problem, _ = http('/api/v1/system', expected, 'POST', b'{}', request_headers)
+        assert problem['code'] == code
+    return {'staticUi': True, 'safeErrors': True, 'mutationBoundary': True, 'actuatorEnvExposed': False}
+
+
+def test_totals():
+    totals = dict.fromkeys(('tests', 'failures', 'errors', 'skipped'), 0)
+    for path in (ROOT / 'backend/target/surefire-reports').glob('TEST-*.xml'):
+        suite = ET.parse(path).getroot()
+        for key in totals:
+            totals[key] += int(suite.get(key, 0))
+    assert totals['tests'] >= 8 and not any(totals[key] for key in ('failures', 'errors', 'skipped'))
+    return totals
+
+
+def source_inventory():
+    paths = []
+    for directory in ('backend', 'web', 'infra', 'scripts', 'tools', 'tests', '.mvn'):
+        for path in (ROOT / directory).rglob('*'):
+            if path.is_file() and not any(part in {'node_modules', 'target', 'dist', '__pycache__'} for part in path.parts):
+                paths.append(path)
+    paths.extend(ROOT / name for name in ('pom.xml', 'mvnw', 'mvnw.cmd', '.dockerignore', '.gitignore', '.env.example'))
+    return {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(paths)}
+
+
+def main():
+    try:
+        if not __debug__:
+            raise RuntimeError('Verification requires Python assertions; unset PYTHONOPTIMIZE and do not use -O.')
+        run('local-config-tests', [sys.executable, '-m', 'unittest', 'discover', '-s', 'tests/local', '-v'])
+        run('frontend-install', ['scripts/npm-local.sh', '--prefix', 'web', 'ci'])
+        run('frontend-tests', ['scripts/npm-local.sh', '--prefix', 'web', 'test'])
+        run('frontend-build', ['scripts/npm-local.sh', '--prefix', 'web', 'run', 'build'])
+        run('backend-verify', ['./mvnw', '-B', '-ntp', 'clean', 'verify'])
+        REPORT['backendTests'] = test_totals()
+        run('backend-dependencies', ['./mvnw', '-B', '-ntp', '-f', 'backend/pom.xml', 'dependency:tree'])
+        run('browser-install', ['scripts/npm-local.sh', '--prefix', 'tests/browser', 'ci', '--ignore-scripts'])
+        run('chromium-install', ['scripts/npm-local.sh', '--prefix', 'tests/browser', 'exec', '--', 'playwright', 'install', 'chromium'])
+        run('compose-up', COMPOSE + ['up', '--build', '--detach', '--wait', '--wait-timeout', '180'])
+        check('runtime-boundaries', runtime_boundaries)
+        check('http-contracts', routes)
+        before, _ = http('/api/v1/system')
+        uuid.UUID(before['installationId'])
+        assert before['schemaVersion'] == '5'
+        REPORT['initialSystem'] = before
+        browser_env = ENV | {'NEXUS_BASE_URL': BASE_URL, 'NEXUS_EVIDENCE_DIR': str(OUT / 'browser')}
+        run('browser-checks', ['scripts/npm-local.sh', '--prefix', 'tests/browser', 'run', 'check'], env=browser_env)
+        run('compose-stop-preserving-volume', COMPOSE + ['down'])
+        run('compose-recreate', COMPOSE + ['up', '--detach', '--wait', '--wait-timeout', '180'])
+        after, _ = http('/api/v1/system')
+        assert before['installationId'] == after['installationId']
+        assert before['startedAt'] != after['startedAt']
+        REPORT['checks'].append({'name': 'durable-installation-after-recreation', 'status': 'PASS', 'installationId': after['installationId']})
+        run('database-outage', COMPOSE + ['stop', 'postgres'])
+        down, _ = http('/actuator/health/readiness', 503)
+        live, _ = http('/actuator/health/liveness')
+        unavailable, _ = http('/api/v1/system', 503)
+        assert down['status'] == 'DOWN' and live['status'] == 'UP'
+        assert unavailable['code'] == 'DATABASE_UNAVAILABLE'
+        REPORT['outage'] = {'readiness': 503, 'liveness': 200, 'system': 503, 'problemCode': unavailable['code']}
+        run('database-restart', COMPOSE + ['start', 'postgres'])
+        ready()
+        recovered, _ = http('/api/v1/system')
+        assert recovered['installationId'] == before['installationId']
+        REPORT['checks'].append({'name': 'database-recovery-without-app-restart', 'status': 'PASS'})
+        REPORT['imageId'] = run('image-identity', ['docker', 'image', 'inspect', 'nexus-local:phase2', '--format', '{{.Id}}']).strip()
+        REPORT['toolchain'] = json.loads((ROOT / 'tools/toolchain-lock.json').read_text())
+        REPORT['sourceHashes'] = source_inventory()
+        REPORT['status'] = 'PASS'
+    except Exception as error:
+        REPORT['status'] = 'FAIL'
+        REPORT['error'] = str(error)
+        print(f'Verification failed: {error}', file=sys.stderr, flush=True)
+    finally:
+        try:
+            run('runtime-logs', COMPOSE + ['logs', '--no-color', '--tail', '150'])
+        except Exception as error:
+            REPORT['logCollectionError'] = str(error)
+            REPORT['status'] = 'FAIL'
+        try:
+            run('cleanup-disposable-project', COMPOSE + ['down', '--volumes', '--remove-orphans'])
+            REPORT['cleanup'] = 'PASS'
+        except Exception as error:
+            REPORT['cleanup'] = str(error)
+            REPORT['status'] = 'FAIL'
+        ENV_FILE.unlink(missing_ok=True)
+        REPORT['finishedAt'] = datetime.now(timezone.utc).isoformat()
+        save()
+    print(f'{REPORT["status"]}: {OUT.relative_to(ROOT) / "report.json"}', flush=True)
+    return 0 if REPORT['status'] == 'PASS' else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

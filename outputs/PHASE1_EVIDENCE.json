@@ -1,0 +1,973 @@
+{
+  "summary": {
+    "runId": "20261129T004449Z-72ba89",
+    "status": "PASS",
+    "host": "macOS-26.6.2-arm64-arm-64bit",
+    "checks": [
+      {
+        "name": "java-version",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 0.127,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/java-version.log"
+      },
+      {
+        "name": "maven-version",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 0.397,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/maven-version.log"
+      },
+      {
+        "name": "docker-ready",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 0.653,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/docker-ready.log"
+      },
+      {
+        "name": "oasdiff-linux-arm64-startup",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 0.376,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/oasdiff-linux-arm64-startup.log"
+      },
+      {
+        "name": "oasdiff-linux-amd64-startup",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 0.388,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/oasdiff-linux-amd64-startup.log"
+      },
+      {
+        "name": "compatibility",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 5.443,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/compatibility.log"
+      },
+      {
+        "name": "provider-build",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 5.06,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/provider-build.log"
+      },
+      {
+        "name": "consumer-contracts",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 3.452,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/consumer-contracts.log"
+      },
+      {
+        "name": "postgres-pull",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 0.819,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/postgres-pull.log"
+      },
+      {
+        "name": "sdk-http-with-database",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 4.007,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/sdk-http-with-database.log"
+      },
+      {
+        "name": "sdk-http-error",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 3.347,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/sdk-http-error.log"
+      },
+      {
+        "name": "sdk-regeneration",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 3.786,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/sdk-regeneration.log"
+      },
+      {
+        "name": "pact-good",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 2.633,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/pact-good.log"
+      },
+      {
+        "name": "pact-broken",
+        "exitCode": 1,
+        "expectedFailure": true,
+        "passed": true,
+        "seconds": 2.48,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/pact-broken.log"
+      },
+      {
+        "name": "pact-empty-guard",
+        "exitCode": 1,
+        "expectedFailure": true,
+        "passed": true,
+        "seconds": 2.063,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/pact-empty-guard.log"
+      },
+      {
+        "name": "pact-missing-guard",
+        "exitCode": 1,
+        "expectedFailure": true,
+        "passed": true,
+        "seconds": 1.896,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/pact-missing-guard.log"
+      },
+      {
+        "name": "compatibility-dependencies",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 1.216,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/compatibility-dependencies.log"
+      },
+      {
+        "name": "provider-dependencies",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 1.253,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/provider-dependencies.log"
+      },
+      {
+        "name": "contracts-dependencies",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 1.359,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/contracts-dependencies.log"
+      },
+      {
+        "name": "sdk-smoke-dependencies",
+        "exitCode": 0,
+        "expectedFailure": false,
+        "passed": true,
+        "seconds": 1.192,
+        "log": "work/evidence/phase1/20261129T004449Z-72ba89/sdk-smoke-dependencies.log"
+      }
+    ],
+    "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)",
+    "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nMaven home: /Users/aryanparte/Documents/Codex/2026-11-28/nexus-api-lifecycle-compatibility-platform-context/work/toolchains/maven/apache-maven-3.9.11\nJava version: 25.0.5.1, vendor: Eclipse Adoptium, runtime: /Users/aryanparte/Documents/Codex/2026-11-28/nexus-api-lifecycle-compatibility-platform-context/work/toolchains/java/jdk-25.0.5.1+2/Contents/Home\nDefault locale: en_US, platform encoding: UTF-8\nOS name: \"mac os x\", version: \"26.6.2\", arch: \"aarch64\", family: \"mac\"",
+    "oasdiffBinarySha256": "5fd14b84338a6de4d02060b6477508e681fd22a94c94865654d21cc60691c083",
+    "contracts": {
+      "fulfillment-worker-OrdersProvider.json": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+      "invoice-worker-OrdersProvider.json": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d"
+    },
+    "providerJarSha256": "ddee4d6f3d064229f87360a1c60e5f6082eecc452d8a9a6491c8967da2956cfb",
+    "database": {
+      "status": "UP",
+      "databaseVersion": "PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+      "probeValue": 42
+    },
+    "postgresImage": "postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+    "regeneration": {
+      "result": "PASS",
+      "generator": "7.28.0",
+      "library": "native",
+      "specSha256": "e7d9c788a5ea9d79b051e729952fc6cc25e6232ce72b0240bc17e8654ed045f2",
+      "sourceFiles": 15,
+      "sourceHashes": {
+        "src/main/java/dev/nexus/spike/generated/ApiClient.java": "3b33f32dafd54063ec7e96f671281f06965a3d5849ca1df1e26fb56d90b85a1c",
+        "src/main/java/dev/nexus/spike/generated/ApiException.java": "01c8df4f9d52cdd75ae55866a455c1529ad1728910848b3c1bb5d1c34e9d1b9f",
+        "src/main/java/dev/nexus/spike/generated/ApiResponse.java": "5d44b4925742071b510b20ca9143ad807531b5d7281708f95871606325d6ee13",
+        "src/main/java/dev/nexus/spike/generated/Configuration.java": "c8ae0b2fb4274d09d62eae3295abf886cb5986ad9905e5dd3d10ac6adcbc421a",
+        "src/main/java/dev/nexus/spike/generated/JSON.java": "29d06f6c2c47841203037ad3db47c34d6fdc419cc24b256e724f4d7ea3cf8933",
+        "src/main/java/dev/nexus/spike/generated/Pair.java": "1b7ca5026be80c1e07afc549cfedd4601676a02dbb90b67d7982f877be107fa2",
+        "src/main/java/dev/nexus/spike/generated/RFC3339DateFormat.java": "06bebda6fecae1a253b952e8624b1daec4ae1cbe36cad9e5b9acd45702bc88e7",
+        "src/main/java/dev/nexus/spike/generated/RFC3339InstantDeserializer.java": "f319f319f7ee5fadd6d5b2ea79d39555c7dc074d31576b33ac1cd27ef3b19444",
+        "src/main/java/dev/nexus/spike/generated/RFC3339JavaTimeModule.java": "1abf528bd2c9f0f5d9a957d15bed39bc9b189709c25ea80d278de3d8fb2a5611",
+        "src/main/java/dev/nexus/spike/generated/ServerConfiguration.java": "93daa5eb21211d73880dba549e6941f1188970079eefed7b1642a1c8f244e4a7",
+        "src/main/java/dev/nexus/spike/generated/ServerVariable.java": "25a840261288da29bf07def28859ba0d5c16c0a2d7f7430ee970b4b6e5b55a28",
+        "src/main/java/dev/nexus/spike/generated/api/ProbeApi.java": "d76002b8bb6ce8b0b5150e45176da4e7d424f2db5f6dcbf6e471cbcb12566bde",
+        "src/main/java/dev/nexus/spike/generated/model/AbstractOpenApiSchema.java": "d0ce40ab446eea6ef5bf2f0d3b62d023d1cb836393b944f049a96ed21f961730",
+        "src/main/java/dev/nexus/spike/generated/model/DatabaseProbe.java": "81e300a5856d6999d7967422ec72ae161741980a85e52fe8395cb8ac1d9ed169",
+        "src/main/java/dev/nexus/spike/generated/model/Health.java": "2d8b86c331b9f2bd790856fdf8b0dd26c5793f6fbc8f5b4f9988406a8d39a7f8"
+      }
+    },
+    "pact-good": {
+      "status": "PASS",
+      "outcomes": {
+        "fulfillment-worker": "PASS",
+        "invoice-worker": "PASS"
+      },
+      "interactions": 2
+    },
+    "pact-broken": {
+      "status": "FAIL",
+      "outcomes": {
+        "fulfillment-worker": "PASS",
+        "invoice-worker": "FAIL"
+      },
+      "interactions": 2
+    },
+    "unitTests": {
+      "compatibility": {
+        "tests": 30,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "provider": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "contracts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sdk-smoke": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "mavenArtifactCount": 1386,
+    "finishedAt": "2026-11-29T00:45:37.317208+00:00"
+  },
+  "sourceSha256": {
+    "scripts/bootstrap-phase1.py": "912b8845f0df415a07b7ef6b44a95052b0ae867cafbcb6ae811e01e31ff77148",
+    "scripts/mvn-phase1.sh": "af85e2de9dbbb4077e12236b6a3eb714b9afa1b8b7adc0a67553c2982853e358",
+    "scripts/toolchain-env.sh": "bd29c27a77a9362433bf341db5e4957a3deb63c104535da04d36a3e13bd570be",
+    "scripts/verify-phase1.py": "e85c31fab56605511d9666f75cf1792d6a2ae0b3d0c82e8f25a4775667e06be7",
+    "scripts/verify-phase1.sh": "605023e351aa213bbec1f8ce3d14a9d57b64f7ac583faf4a63fbbfc202bc7988",
+    "spikes/phase1/api/spike.openapi.yaml": "e7d9c788a5ea9d79b051e729952fc6cc25e6232ce72b0240bc17e8654ed045f2",
+    "spikes/phase1/compatibility/pom.xml": "c25c500605ef5a01d1dc7e5dcf06d52ad4e4e7187eec9a7b778e6e815226a63e",
+    "spikes/phase1/compatibility/src/main/java/dev/nexus/spike/compatibility/OasdiffEngine.java": "de03808bf5e96bf5aaf33dacb5d5e904f061651c4b63adb5dfcf478d29355221",
+    "spikes/phase1/compatibility/src/main/java/dev/nexus/spike/compatibility/SpecProfile.java": "180f5c9f302a543b846cf3b33e8986357f8dbabe43b34366b552687c27ba52e2",
+    "spikes/phase1/compatibility/src/test/java/dev/nexus/spike/compatibility/OasdiffEngineTest.java": "70fb3f69e71a64bbfa4a4e673dfca7535ed4c1760d312a71285069261dabc4c1",
+    "spikes/phase1/compatibility/src/test/resources/fixtures/orders-v1.yaml": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+    "spikes/phase1/contracts/pom.xml": "3ab4dccbfe21caf5978242d41932f3a691637c79279cda917fcb2f010abdacb3",
+    "spikes/phase1/contracts/src/main/java/dev/nexus/spike/contracts/FulfillmentClient.java": "6c4c0d30bcb8989cc4195ead7da26fac2d5324af937aa3e79185bfb15ef69a6a",
+    "spikes/phase1/contracts/src/main/java/dev/nexus/spike/contracts/InvoiceClient.java": "7a8556a8809a6ddc7908d59c40aa99ef2977ea219fe21eaf71ac777a8bd68d02",
+    "spikes/phase1/contracts/src/main/java/dev/nexus/spike/contracts/OrdersTransport.java": "32dddcdf43fed45785b89a5c8496589d3f88027b6ec8508357a584856247684e",
+    "spikes/phase1/contracts/src/test/java/dev/nexus/spike/contracts/ContractInventory.java": "fe38e12f140c88f3d08c390935e61cfb2c922b469c795169c728f08c3950fcb6",
+    "spikes/phase1/contracts/src/test/java/dev/nexus/spike/contracts/ContractInventoryTest.java": "777c5b00112cfbb34a9bcce32d8fd4d6cee5c09c766b0b35a66e13569b90cb04",
+    "spikes/phase1/contracts/src/test/java/dev/nexus/spike/contracts/FulfillmentConsumerTest.java": "1327ae522c2f5ce21063bfe082c37924af306d1177d5b80ab2045225c697d4c6",
+    "spikes/phase1/contracts/src/test/java/dev/nexus/spike/contracts/InvoiceConsumerTest.java": "513d7d0a47c202afa3f308b9d45087d0fa4ae9804963943390807aa4e66dea8b",
+    "spikes/phase1/contracts/src/test/java/dev/nexus/spike/contracts/ProviderVerificationIT.java": "ddc5106d3129369b518fa4787ad5159609e376c37ab9ab640238ff87e13e89ca",
+    "spikes/phase1/provider/pom.xml": "411cad3ec655852af0aedf0d310729f777816b030f1b245f8fac97f61c1c55e3",
+    "spikes/phase1/provider/src/main/java/dev/nexus/spike/provider/ProviderApplication.java": "a43022ee509685e39b59ebaae01280027406bc4375b35bba51c6fd01e0e182d5",
+    "spikes/phase1/provider/src/main/java/dev/nexus/spike/provider/SpikeController.java": "79d7c4f0a6b7fd60ce6461a9a5261e2f7bdeea3e41f65f8c3a8269acf3b6b83a",
+    "spikes/phase1/provider/src/test/java/dev/nexus/spike/provider/ProviderHttpTest.java": "0d221d3caa386169f6f7ab71205ed2b4b2790653b02a8bb67b014990f462c956",
+    "spikes/phase1/sdk-smoke/check-regeneration.py": "c41918086ee8b7454286c4cae76ade2aac07ba2d25e30b7b5f3f139b250d6bd2",
+    "spikes/phase1/sdk-smoke/pom.xml": "a69c4637c2def8c53f8518b36a9076d626ba42a10fc0b8e4945019d07f73826e",
+    "spikes/phase1/sdk-smoke/src/test/java/dev/nexus/spike/sdk/GeneratedClientHttpTest.java": "0ae67004853a2d5226e8b7122b27f807ac252baf1ddb2b106529e0add8c6d3a0",
+    "spikes/phase1/toolchain-lock.json": "1541952cf8e0934bb3df4dbff2fd1c34d43d41838f96704e7ff11b19022c6c15"
+  },
+  "toolchainLock": {
+    "java": {
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+      "sha256": "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b",
+      "archive": "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+      "platform": "darwin-arm64",
+      "version": "25.0.5.1+2-LTS"
+    },
+    "maven": {
+      "version": "3.9.11",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.11/apache-maven-3.9.11-bin.tar.gz",
+      "sha512": "bcfe4fe305c962ace56ac7b5fc7a08b87d5abd8b7e89027ab251069faebee516b0ded8961445d6d91ec1985dfe30f8153268843c89aa392733d1a3ec956c9978",
+      "archive": "apache-maven-3.9.11-bin.tar.gz"
+    },
+    "oasdiff": {
+      "version": "1.41.0",
+      "assets": [
+        {
+          "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.41.0/oasdiff_1.41.0_darwin_all.tar.gz",
+          "archive": "oasdiff_1.41.0_darwin_all.tar.gz",
+          "sha256": "0452671a98a290ab7c5e49b274fdc77b34c5cdb595b4305cfdb64ae011f7f1ee"
+        },
+        {
+          "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.41.0/oasdiff_1.41.0_linux_amd64.tar.gz",
+          "archive": "oasdiff_1.41.0_linux_amd64.tar.gz",
+          "sha256": "96365453163118e6503eb71742643d9ee67f91aedbaadd1a1ce9c6213e3b71c7"
+        },
+        {
+          "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.41.0/oasdiff_1.41.0_linux_arm64.tar.gz",
+          "archive": "oasdiff_1.41.0_linux_arm64.tar.gz",
+          "sha256": "8d4b8ddd467440885675db918e229ab8db330111c6428eb864e7eb766a7f4071"
+        }
+      ]
+    },
+    "postgres": {
+      "version": "17.12",
+      "tag": "postgres:17.12-alpine",
+      "image": "postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73"
+    }
+  },
+  "pact": {
+    "good": {
+      "kind": "local-pact-verification",
+      "recordedAt": "2026-11-29T00:45:24.872282Z",
+      "providerUrl": "http://127.0.0.1:51988",
+      "providerIdentity": "jar-sha256:ddee4d6f3d064229f87360a1c60e5f6082eecc452d8a9a6491c8967da2956cfb;behavior-sha256:97bb686da4795388da18754cddd0f3a83400ccd442985fc0817fd1aa3b625156",
+      "pactVersion": "4.6.15",
+      "junitVersion": "5.12.2",
+      "javaVersion": "25.0.5.1",
+      "contracts": [
+        {
+          "consumer": "fulfillment-worker",
+          "file": "fulfillment-worker-OrdersProvider.json",
+          "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+          "interactions": 1
+        },
+        {
+          "consumer": "invoice-worker",
+          "file": "invoice-worker-OrdersProvider.json",
+          "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+          "interactions": 1
+        }
+      ],
+      "expectedInteractions": 2,
+      "executedInteractions": 2,
+      "passedInteractions": 2,
+      "status": "PASS",
+      "outcomes": [
+        {
+          "consumer": "fulfillment-worker",
+          "interaction": "fulfillment reads order 42 dispatch status",
+          "status": "PASS"
+        },
+        {
+          "consumer": "invoice-worker",
+          "interaction": "invoice reads order 42 money",
+          "status": "PASS"
+        }
+      ]
+    },
+    "broken": {
+      "kind": "local-pact-verification",
+      "recordedAt": "2026-11-29T00:45:27.354631Z",
+      "providerUrl": "http://127.0.0.1:51998",
+      "providerIdentity": "jar-sha256:ddee4d6f3d064229f87360a1c60e5f6082eecc452d8a9a6491c8967da2956cfb;behavior-sha256:96388e934ed5a3e9bbb801d0b8d33216288af12c374001e23d68bb25dd0a1675",
+      "pactVersion": "4.6.15",
+      "junitVersion": "5.12.2",
+      "javaVersion": "25.0.5.1",
+      "contracts": [
+        {
+          "consumer": "fulfillment-worker",
+          "file": "fulfillment-worker-OrdersProvider.json",
+          "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+          "interactions": 1
+        },
+        {
+          "consumer": "invoice-worker",
+          "file": "invoice-worker-OrdersProvider.json",
+          "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+          "interactions": 1
+        }
+      ],
+      "expectedInteractions": 2,
+      "executedInteractions": 2,
+      "passedInteractions": 1,
+      "status": "FAIL",
+      "outcomes": [
+        {
+          "consumer": "fulfillment-worker",
+          "interaction": "fulfillment reads order 42 dispatch status",
+          "status": "PASS"
+        },
+        {
+          "consumer": "invoice-worker",
+          "interaction": "invoice reads order 42 money",
+          "status": "FAIL",
+          "failureType": "AssertionError",
+          "failureMessage": "invoice-worker - Upon invoice reads order 42 money \nFailures:\n\n1) Verifying a pact between invoice-worker and OrdersProvider - invoice reads order 42 money has a matching body\n\n    1.1) body: $.totalCents Expected 'not-a-number' (String) to be an integer\n\n"
+        }
+      ]
+    },
+    "empty": {
+      "kind": "local-pact-verification",
+      "recordedAt": "2026-11-29T00:45:29.373184Z",
+      "providerUrl": "http://127.0.0.1:51988",
+      "providerIdentity": "not-provided",
+      "pactVersion": "4.6.15",
+      "junitVersion": "5.12.2",
+      "javaVersion": "25.0.5.1",
+      "contracts": [],
+      "expectedInteractions": 0,
+      "executedInteractions": 0,
+      "passedInteractions": 0,
+      "status": "FAIL",
+      "outcomes": []
+    },
+    "missing": {
+      "kind": "local-pact-verification",
+      "recordedAt": "2026-11-29T00:45:31.293484Z",
+      "providerUrl": "http://127.0.0.1:51988",
+      "providerIdentity": "not-provided",
+      "pactVersion": "4.6.15",
+      "junitVersion": "5.12.2",
+      "javaVersion": "25.0.5.1",
+      "contracts": [],
+      "expectedInteractions": 0,
+      "executedInteractions": 0,
+      "passedInteractions": 0,
+      "status": "FAIL",
+      "outcomes": []
+    }
+  },
+  "compatibility": [
+    {
+      "case": "engine-timeout",
+      "report": {
+        "status": "ERROR",
+        "decision": "ERROR",
+        "findings": [],
+        "message": "Engine timed out",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 278
+      }
+    },
+    {
+      "case": "operation-removed",
+      "report": {
+        "status": "COMPLETE",
+        "decision": "BLOCK",
+        "findings": [
+          {
+            "id": "api-path-removed-without-deprecation",
+            "level": 3,
+            "text": "API path removed without deprecation",
+            "operation": "GET",
+            "path": "/orders/{id}"
+          }
+        ],
+        "message": "Analysis completed",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "b8b2ae2aa4d098ba6efbfd757a355a05dd6b7dbfdc34f928707de5e0d625ceb1",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "b8b2ae2aa4d098ba6efbfd757a355a05dd6b7dbfdc34f928707de5e0d625ceb1",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 57
+      }
+    },
+    {
+      "case": "deprecated-required-property-removed",
+      "report": {
+        "status": "COMPLETE",
+        "decision": "BLOCK",
+        "findings": [
+          {
+            "id": "response-required-property-removed",
+            "level": 3,
+            "text": "removed the required property `totalCents` from the response with the `200` status",
+            "operation": "GET",
+            "path": "/orders/{id}"
+          }
+        ],
+        "message": "Analysis completed",
+        "baselineHash": "caf609bafffac8a6703b50cd6bd97b3c46e0cb4b723ef62c1c87523b670e798c",
+        "candidateHash": "f544c1c5333dae7c63f4022a7a23c7650eeed782e9cd33ebb67196741a4e8d5a",
+        "baselineAnalysisHash": "fcb754f4df63875fc95f37839a0a7ceab986d1f2c03aee8891790a08b49c33b5",
+        "candidateAnalysisHash": "f544c1c5333dae7c63f4022a7a23c7650eeed782e9cd33ebb67196741a4e8d5a",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 53
+      }
+    },
+    {
+      "case": "response-type-changed",
+      "report": {
+        "status": "COMPLETE",
+        "decision": "BLOCK",
+        "findings": [
+          {
+            "id": "response-property-type-changed",
+            "level": 3,
+            "text": "the `id` response's property `type` changed from `string` to `integer` for status `200`",
+            "operation": "GET",
+            "path": "/orders/{id}"
+          }
+        ],
+        "message": "Analysis completed",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "75bf7aa7dcb441260e59d66a2707fe4988557b223650dd659bd116b9bf86b250",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "75bf7aa7dcb441260e59d66a2707fe4988557b223650dd659bd116b9bf86b250",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 49
+      }
+    },
+    {
+      "case": "identical",
+      "report": {
+        "status": "COMPLETE",
+        "decision": "ALLOW",
+        "findings": [],
+        "message": "Analysis completed",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 51
+      }
+    },
+    {
+      "case": "optional-query-added",
+      "report": {
+        "status": "COMPLETE",
+        "decision": "ALLOW",
+        "findings": [
+          {
+            "id": "new-optional-request-parameter",
+            "level": 1,
+            "text": "added the new optional `query` request parameter `expand`",
+            "operation": "GET",
+            "path": "/orders/{id}"
+          }
+        ],
+        "message": "Analysis completed",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "d457427cc514b450f52668b9345eb6a04d076fd368ccfe85a78df75c6f0c0671",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "d457427cc514b450f52668b9345eb6a04d076fd368ccfe85a78df75c6f0c0671",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 49
+      }
+    },
+    {
+      "case": "request-enum-narrowed",
+      "report": {
+        "status": "COMPLETE",
+        "decision": "BLOCK",
+        "findings": [
+          {
+            "id": "request-parameter-enum-value-removed",
+            "level": 3,
+            "text": "removed the enum value `SHIPPED` from the `query` request parameter `state`",
+            "operation": "GET",
+            "path": "/orders/{id}"
+          }
+        ],
+        "message": "Analysis completed",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "3a5def6160d0871152ac8bf3bf9b5835356fb5c0db807ea3aab66f0a2f10d8fb",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "3a5def6160d0871152ac8bf3bf9b5835356fb5c0db807ea3aab66f0a2f10d8fb",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 50
+      }
+    },
+    {
+      "case": "required-body-property-added",
+      "report": {
+        "status": "COMPLETE",
+        "decision": "BLOCK",
+        "findings": [
+          {
+            "id": "request-property-became-required",
+            "level": 3,
+            "text": "the request property `memo` became required",
+            "operation": "POST",
+            "path": "/orders/{id}"
+          }
+        ],
+        "message": "Analysis completed",
+        "baselineHash": "cca1eac5012ad6d95e34e99ce5ef38357a57f637ecb3727678013640cf4c6cbe",
+        "candidateHash": "79f8e5bdd91262e307fac8276d8d26b59f3bf4f9f1ae9e5518b7eecf7aeb8fd2",
+        "baselineAnalysisHash": "cca1eac5012ad6d95e34e99ce5ef38357a57f637ecb3727678013640cf4c6cbe",
+        "candidateAnalysisHash": "79f8e5bdd91262e307fac8276d8d26b59f3bf4f9f1ae9e5518b7eecf7aeb8fd2",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 46
+      }
+    },
+    {
+      "case": "invalid-openapi",
+      "report": {
+        "status": "INVALID",
+        "decision": "ERROR",
+        "findings": [],
+        "message": "OpenAPI semantic validation rejected candidate.json: exit=1  [{\"id\":\"info-title-required\",\"text\":\"value of title must be a non-empty string\",\"level\":3,\"section\":\"info\",\"source\":{\"file\":\"candidate.json\",\"line\":1,\"column\":20},\"fingerprint\":\"b5c47ad49d0e\"}]\n",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "094681fc27c4573b72548266436063783f3f7e0e69d12a21f4e778d4f93a569b",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "094681fc27c4573b72548266436063783f3f7e0e69d12a21f4e778d4f93a569b",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 35
+      }
+    },
+    {
+      "case": "engine-failure",
+      "report": {
+        "status": "ERROR",
+        "decision": "ERROR",
+        "findings": [],
+        "message": "Comparison process failed: exit=27  ",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 151
+      }
+    },
+    {
+      "case": "engine-failure",
+      "report": {
+        "status": "ERROR",
+        "decision": "ERROR",
+        "findings": [],
+        "message": "Unrecognized token 'not': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 1]",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 138
+      }
+    },
+    {
+      "case": "engine-failure",
+      "report": {
+        "status": "ERROR",
+        "decision": "ERROR",
+        "findings": [],
+        "message": "Engine output is not a JSON array",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 160
+      }
+    },
+    {
+      "case": "engine-failure",
+      "report": {
+        "status": "ERROR",
+        "decision": "ERROR",
+        "findings": [],
+        "message": "Unknown engine severity",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 145
+      }
+    },
+    {
+      "case": "engine-failure",
+      "report": {
+        "status": "ERROR",
+        "decision": "ERROR",
+        "findings": [],
+        "message": "Unknown engine severity",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 128
+      }
+    },
+    {
+      "case": "engine-failure",
+      "report": {
+        "status": "ERROR",
+        "decision": "ERROR",
+        "findings": [],
+        "message": "Finding missing id/text",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 130
+      }
+    },
+    {
+      "case": "deprecated-operation-removed",
+      "report": {
+        "status": "COMPLETE",
+        "decision": "BLOCK",
+        "findings": [
+          {
+            "id": "api-path-removed-without-deprecation",
+            "level": 3,
+            "text": "API path removed without deprecation",
+            "operation": "GET",
+            "path": "/orders/{id}"
+          }
+        ],
+        "message": "Analysis completed",
+        "baselineHash": "fbf3c81e68288f1863c3468e1ab2a08c15a955dfa4a9925234d289a48fbf1c48",
+        "candidateHash": "b8b2ae2aa4d098ba6efbfd757a355a05dd6b7dbfdc34f928707de5e0d625ceb1",
+        "baselineAnalysisHash": "a893c6979dc15f96378a0bba80c2025f7783585b1f836eadd1ac8386c31eeb65",
+        "candidateAnalysisHash": "b8b2ae2aa4d098ba6efbfd757a355a05dd6b7dbfdc34f928707de5e0d625ceb1",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 47
+      }
+    },
+    {
+      "case": "external-ref-http",
+      "report": {
+        "status": "UNSUPPORTED",
+        "decision": "ERROR",
+        "findings": [],
+        "message": "Only internal JSON Pointer references are supported",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 0
+      }
+    },
+    {
+      "case": "external-ref-file",
+      "report": {
+        "status": "UNSUPPORTED",
+        "decision": "ERROR",
+        "findings": [],
+        "message": "Only internal JSON Pointer references are supported",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 1
+      }
+    },
+    {
+      "case": "external-ref-other.yaml#/Order",
+      "report": {
+        "status": "UNSUPPORTED",
+        "decision": "ERROR",
+        "findings": [],
+        "message": "Only internal JSON Pointer references are supported",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 0
+      }
+    },
+    {
+      "case": "response-enum-expanded",
+      "report": {
+        "status": "COMPLETE",
+        "decision": "BLOCK",
+        "findings": [
+          {
+            "id": "response-property-enum-value-added",
+            "level": 3,
+            "text": "added the new `CANCELLED` enum value to the `status` response property for the response status `200`",
+            "operation": "GET",
+            "path": "/orders/{id}"
+          }
+        ],
+        "message": "Analysis completed",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "b220267ecd0e53225491c93acda46f576ea4a566460458783f046b644c75e00f",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "b220267ecd0e53225491c93acda46f576ea4a566460458783f046b644c75e00f",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 51
+      }
+    },
+    {
+      "case": "added-endpoint",
+      "report": {
+        "status": "COMPLETE",
+        "decision": "ALLOW",
+        "findings": [
+          {
+            "id": "endpoint-added",
+            "level": 1,
+            "text": "endpoint added",
+            "operation": "GET",
+            "path": "/health"
+          }
+        ],
+        "message": "Analysis completed",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "2dbb643b90477629447b359eae898ac4febe5236d9a3de67cc0b361499377c63",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "2dbb643b90477629447b359eae898ac4febe5236d9a3de67cc0b361499377c63",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 48
+      }
+    },
+    {
+      "case": "optional-response-removed",
+      "report": {
+        "status": "COMPLETE",
+        "decision": "ALLOW",
+        "findings": [
+          {
+            "id": "response-optional-property-removed",
+            "level": 1,
+            "text": "removed the optional property `note` from the response with the `200` status",
+            "operation": "GET",
+            "path": "/orders/{id}"
+          }
+        ],
+        "message": "Analysis completed",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "2f3f807487f0fcdc3f3dfdedd476f97d259642ed5bcd419e6477a1e8d3b9f423",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "2f3f807487f0fcdc3f3dfdedd476f97d259642ed5bcd419e6477a1e8d3b9f423",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 46
+      }
+    },
+    {
+      "case": "openapi-303-identical",
+      "report": {
+        "status": "COMPLETE",
+        "decision": "ALLOW",
+        "findings": [],
+        "message": "Analysis completed",
+        "baselineHash": "1dd9f3f87c7576379a46ec82996389c8aac5486f703533790b49ee14141062b4",
+        "candidateHash": "1dd9f3f87c7576379a46ec82996389c8aac5486f703533790b49ee14141062b4",
+        "baselineAnalysisHash": "1dd9f3f87c7576379a46ec82996389c8aac5486f703533790b49ee14141062b4",
+        "candidateAnalysisHash": "1dd9f3f87c7576379a46ec82996389c8aac5486f703533790b49ee14141062b4",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 48
+      }
+    },
+    {
+      "case": "required-response-removed-via-ref",
+      "report": {
+        "status": "COMPLETE",
+        "decision": "BLOCK",
+        "findings": [
+          {
+            "id": "response-required-property-removed",
+            "level": 3,
+            "text": "removed the required property `totalCents` from the response with the `200` status",
+            "operation": "GET",
+            "path": "/orders/{id}"
+          }
+        ],
+        "message": "Analysis completed",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "f544c1c5333dae7c63f4022a7a23c7650eeed782e9cd33ebb67196741a4e8d5a",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "f544c1c5333dae7c63f4022a7a23c7650eeed782e9cd33ebb67196741a4e8d5a",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 50
+      }
+    },
+    {
+      "case": "yaml-json-equivalence",
+      "report": {
+        "status": "COMPLETE",
+        "decision": "ALLOW",
+        "findings": [],
+        "message": "Analysis completed",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 48
+      }
+    },
+    {
+      "case": "required-query-added",
+      "report": {
+        "status": "COMPLETE",
+        "decision": "BLOCK",
+        "findings": [
+          {
+            "id": "new-required-request-parameter",
+            "level": 3,
+            "text": "added the new required `query` request parameter `tenant`",
+            "operation": "GET",
+            "path": "/orders/{id}"
+          }
+        ],
+        "message": "Analysis completed",
+        "baselineHash": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+        "candidateHash": "2112164761333439ab366d7a6c112fc2121f616ad2382dff3870f685464f9d6a",
+        "baselineAnalysisHash": "e81869b96a1613989cc76495f6c69b3e772eb446d9523a10bc4c9a7d7d9480ea",
+        "candidateAnalysisHash": "2112164761333439ab366d7a6c112fc2121f616ad2382dff3870f685464f9d6a",
+        "engineVersion": "1.41.0",
+        "policyVersion": "nexus-conservative-v1",
+        "normalizationVersion": "nexus-oas30-normalization-v1",
+        "elapsedMillis": 48
+      }
+    }
+  ]
+}

@@ -1,0 +1,3967 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Nexus Management API",
+    "version": "0.1.0",
+    "description": "Local registry, compatibility, contracts, and release policy API. Runner-only operations require a private credential. ALLOW is eligibility, not completed activation. See docs/releases.md."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:9080/api/v1"
+    }
+  ],
+  "paths": {
+    "/apis": {
+      "post": {
+        "operationId": "createApi",
+        "parameters": [
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Api"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiInput"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      },
+      "get": {
+        "operationId": "listApis",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Api"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      }
+    },
+    "/apis/{id}": {
+      "get": {
+        "operationId": "getApi",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Api"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      },
+      "patch": {
+        "operationId": "updateApi",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Api"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiUpdate"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      }
+    },
+    "/apis/{apiId}/lines": {
+      "post": {
+        "operationId": "createLine",
+        "parameters": [
+          {
+            "name": "apiId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Line"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LineInput"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      },
+      "get": {
+        "operationId": "listLines",
+        "parameters": [
+          {
+            "name": "apiId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Line"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      }
+    },
+    "/lines/{id}": {
+      "get": {
+        "operationId": "getLine",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Line"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      }
+    },
+    "/lines/{lineId}/revisions": {
+      "post": {
+        "operationId": "uploadRevision",
+        "parameters": [
+          {
+            "name": "lineId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpecRevision"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Identical label and bytes already registered; existing immutable revision returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpecRevision"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpecInput"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      },
+      "get": {
+        "operationId": "listRevisions",
+        "parameters": [
+          {
+            "name": "lineId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SpecRevision"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      }
+    },
+    "/revisions/{id}": {
+      "get": {
+        "operationId": "getRevision",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpecRevision"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      }
+    },
+    "/revisions/{id}/content": {
+      "get": {
+        "operationId": "downloadSpecification",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      }
+    },
+    "/consumers": {
+      "post": {
+        "operationId": "createConsumer",
+        "parameters": [
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Consumer"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsumerInput"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      },
+      "get": {
+        "operationId": "listConsumers",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Consumer"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      }
+    },
+    "/consumers/{id}": {
+      "get": {
+        "operationId": "getConsumer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Consumer"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      }
+    },
+    "/bindings": {
+      "post": {
+        "operationId": "createBinding",
+        "parameters": [
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Binding"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BindingInput"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      }
+    },
+    "/bindings/{id}": {
+      "get": {
+        "operationId": "getBinding",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Binding"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      }
+    },
+    "/bindings/{id}/status": {
+      "patch": {
+        "operationId": "startMigration",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Binding"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateInput"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      }
+    },
+    "/lines/{lineId}/bindings": {
+      "get": {
+        "operationId": "listBindings",
+        "parameters": [
+          {
+            "name": "lineId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Binding"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response; see registry guide for codes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Registry"
+        ]
+      }
+    },
+    "/analyses/{id}": {
+      "get": {
+        "operationId": "getAnalysis",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Immutable report or native changelog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisReport"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Compatibility"
+        ]
+      }
+    },
+    "/analyses/{id}/report": {
+      "get": {
+        "operationId": "downloadAnalysis",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Immutable report or native changelog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisReport"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Compatibility"
+        ]
+      }
+    },
+    "/analyses/{id}/raw": {
+      "get": {
+        "operationId": "downloadNativeChangelog",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Immutable report or native changelog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Compatibility"
+        ]
+      }
+    },
+    "/analyses": {
+      "post": {
+        "operationId": "createAnalysis",
+        "description": "201 means the immutable attempt was stored. Inspect status and structuralDecision; an engine error is stored as ERROR, never ALLOW. No response authorizes release.",
+        "parameters": [
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalysisInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Stored terminal analysis attempt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisReport"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Compatibility"
+        ]
+      }
+    },
+    "/revisions/{baselineId}/analyses": {
+      "get": {
+        "operationId": "listAnalyses",
+        "parameters": [
+          {
+            "name": "baselineId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Newest attempts first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AnalysisSummary"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Compatibility"
+        ]
+      }
+    },
+    "/contracts": {
+      "post": {
+        "operationId": "registerContract",
+        "parameters": [
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Stored artifact; never release authorization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Contract"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContractInput"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Contracts"
+        ]
+      }
+    },
+    "/contracts/{id}": {
+      "get": {
+        "operationId": "getContract",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stored artifact; never release authorization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Contract"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Contracts"
+        ]
+      }
+    },
+    "/contracts/{id}/content": {
+      "get": {
+        "operationId": "downloadPact",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stored artifact; never release authorization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Contracts"
+        ]
+      }
+    },
+    "/bindings/{id}/contracts": {
+      "get": {
+        "operationId": "listContracts",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stored artifact; never release authorization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Contract"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Contracts"
+        ]
+      }
+    },
+    "/verifications": {
+      "post": {
+        "operationId": "recordVerification",
+        "parameters": [
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Stored artifact; never release authorization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerificationInput"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Contracts"
+        ]
+      }
+    },
+    "/verifications/{id}": {
+      "get": {
+        "operationId": "getVerification",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stored artifact; never release authorization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationReport"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Contracts"
+        ]
+      }
+    },
+    "/verifications/{id}/report": {
+      "get": {
+        "operationId": "downloadVerification",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stored artifact; never release authorization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationReport"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Contracts"
+        ]
+      }
+    },
+    "/lines/{id}/verifications": {
+      "get": {
+        "operationId": "listVerifications",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stored artifact; never release authorization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VerificationSummary"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Contracts"
+        ]
+      }
+    },
+    "/runner/verifications": {
+      "post": {
+        "operationId": "recordTrustedVerification",
+        "description": "Attest verification against the full manifest at the current registry epoch. Caller must be the trusted local runner.",
+        "parameters": [
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Persisted result. ALLOW is eligibility; activation requires a fenced runner attempt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe problem response; conflict, invalid evidence, disabled runner, or unavailable database.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrustedVerificationInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "RunnerToken": []
+          }
+        ],
+        "tags": [
+          "Runner"
+        ]
+      }
+    },
+    "/bindings/{id}/required-contract": {
+      "post": {
+        "operationId": "selectRequiredContract",
+        "description": "Initial immutable expectation pin. An established pin cannot be replaced in place.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Persisted result. ALLOW is eligibility; activation requires a fenced runner attempt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Binding"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe problem response; conflict, invalid evidence, disabled runner, or unavailable database.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequiredContractInput"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Releases"
+        ]
+      }
+    },
+    "/releases/decisions": {
+      "post": {
+        "operationId": "decideRelease",
+        "description": "Persist an idempotent ALLOW/BLOCK decision. All supported baselines and protected bindings are required.",
+        "parameters": [
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Persisted result. ALLOW is eligibility; activation requires a fenced runner attempt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseDecision"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe problem response; conflict, invalid evidence, disabled runner, or unavailable database.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseCandidate"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Releases"
+        ]
+      },
+      "get": {
+        "operationId": "listReleaseDecisions",
+        "tags": [
+          "Releases"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "History ordered by creation time descending, then ID descending.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReleaseSummary"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/releases/decisions/{id}": {
+      "get": {
+        "operationId": "getReleaseDecision",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Persisted result. ALLOW is eligibility; activation requires a fenced runner attempt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseDecision"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe problem response; conflict, invalid evidence, disabled runner, or unavailable database.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Releases"
+        ]
+      }
+    },
+    "/releases/deployment": {
+      "get": {
+        "operationId": "getDeploymentSlot",
+        "description": "",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Persisted result. ALLOW is eligibility; activation requires a fenced runner attempt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeploymentSlot"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe problem response; conflict, invalid evidence, disabled runner, or unavailable database.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Releases"
+        ]
+      }
+    },
+    "/runner/releases/claims": {
+      "post": {
+        "operationId": "claimRelease",
+        "description": "Reserve the single deployment slot using a fresh ALLOW decision.",
+        "parameters": [
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Persisted result. ALLOW is eligibility; activation requires a fenced runner attempt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseAttempt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe problem response; conflict, invalid evidence, disabled runner, or unavailable database.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClaimInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "RunnerToken": []
+          }
+        ],
+        "tags": [
+          "Runner"
+        ]
+      }
+    },
+    "/releases/attempts/{id}": {
+      "get": {
+        "operationId": "getReleaseAttempt",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Persisted result. ALLOW is eligibility; activation requires a fenced runner attempt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseAttempt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe problem response; conflict, invalid evidence, disabled runner, or unavailable database.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Releases"
+        ]
+      }
+    },
+    "/releases/attempts/{id}/events": {
+      "get": {
+        "operationId": "getReleaseEvents",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Persisted result. ALLOW is eligibility; activation requires a fenced runner attempt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReleaseEvent"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe problem response; conflict, invalid evidence, disabled runner, or unavailable database.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Releases"
+        ]
+      }
+    },
+    "/runner/releases/attempts/{id}/begin": {
+      "post": {
+        "operationId": "beginRelease",
+        "description": "Idempotent transition. Exact retries return current state; changed payloads conflict. Recovery requires confirmed prior deployment or absence after an initial activation failure.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Persisted result. ALLOW is eligibility; activation requires a fenced runner attempt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseAttempt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe problem response; conflict, invalid evidence, disabled runner, or unavailable database.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FenceInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "RunnerToken": []
+          }
+        ],
+        "tags": [
+          "Runner"
+        ]
+      }
+    },
+    "/runner/releases/attempts/{id}/cancel": {
+      "post": {
+        "operationId": "cancelRelease",
+        "description": "Idempotent transition. Exact retries return current state; changed payloads conflict. Recovery requires confirmed prior deployment or absence after an initial activation failure.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Persisted result. ALLOW is eligibility; activation requires a fenced runner attempt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseAttempt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe problem response; conflict, invalid evidence, disabled runner, or unavailable database.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FenceInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "RunnerToken": []
+          }
+        ],
+        "tags": [
+          "Runner"
+        ]
+      }
+    },
+    "/runner/releases/attempts/{id}/complete": {
+      "post": {
+        "operationId": "completeRelease",
+        "description": "Idempotent transition. Exact retries return current state; changed payloads conflict. Recovery requires confirmed prior deployment or absence after an initial activation failure.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Persisted result. ALLOW is eligibility; activation requires a fenced runner attempt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseAttempt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe problem response; conflict, invalid evidence, disabled runner, or unavailable database.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Observation"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "RunnerToken": []
+          }
+        ],
+        "tags": [
+          "Runner"
+        ]
+      }
+    },
+    "/runner/releases/attempts/{id}/recover": {
+      "post": {
+        "operationId": "recoverRelease",
+        "description": "Idempotent transition. Exact retries return current state; changed payloads conflict. Recovery requires confirmed prior deployment or absence after an initial activation failure.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Persisted result. ALLOW is eligibility; activation requires a fenced runner attempt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseAttempt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe problem response; conflict, invalid evidence, disabled runner, or unavailable database.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Observation"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "RunnerToken": []
+          }
+        ],
+        "tags": [
+          "Runner"
+        ]
+      }
+    },
+    "/lines/{id}/deprecate": {
+      "post": {
+        "operationId": "deprecateLine",
+        "description": "Keep the line supported with every existing compatibility and consumer check.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Persisted result. ALLOW is eligibility; activation requires a fenced runner attempt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Line"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe problem response; conflict, invalid evidence, disabled runner, or unavailable database.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisionInput"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Releases"
+        ]
+      }
+    },
+    "/runner/bindings/{id}/complete-migration": {
+      "post": {
+        "operationId": "completeMigration",
+        "description": "Retire a MIGRATING source only when the same consumer has a verified ACTIVE target on the same API in the confirmed active deployment.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Nexus-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Persisted result. ALLOW is eligibility; activation requires a fenced runner attempt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Binding"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe problem response; conflict, invalid evidence, disabled runner, or unavailable database.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MigrationInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "RunnerToken": []
+          }
+        ],
+        "tags": [
+          "Runner"
+        ]
+      }
+    },
+    "/releases/attempts": {
+      "get": {
+        "operationId": "listReleaseAttempts",
+        "tags": [
+          "Releases"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "History ordered by creation time descending, then ID descending.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReleaseAttempt"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem response",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,79}$"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "owner"
+        ]
+      },
+      "ApiUpdate": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "description",
+          "owner",
+          "expectedRevision"
+        ]
+      },
+      "LineInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,39}$"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "SpecInput": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "specification": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1048576,
+            "description": "Original UTF-8 JSON or YAML text; 1 MiB document cap and independent whole-request cap apply."
+          }
+        },
+        "required": [
+          "label",
+          "specification"
+        ]
+      },
+      "ConsumerInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,79}$"
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "name",
+          "owner"
+        ]
+      },
+      "BindingInput": {
+        "type": "object",
+        "properties": {
+          "consumerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "lineId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "consumerId",
+          "lineId"
+        ]
+      },
+      "StateInput": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "MIGRATING"
+            ]
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "expectedRevision"
+        ]
+      },
+      "Api": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,79}$"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "name",
+          "description",
+          "owner",
+          "revision"
+        ]
+      },
+      "Line": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "api_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "ACTIVE",
+              "DEPRECATED",
+              "RETIRED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "api_id",
+          "name",
+          "status",
+          "revision"
+        ]
+      },
+      "SpecRevision": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "line_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "line_id",
+          "label",
+          "sha256"
+        ]
+      },
+      "Consumer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,79}$"
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "name",
+          "owner"
+        ]
+      },
+      "Binding": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "consumer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "line_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "MIGRATING",
+              "RETIRED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "required_contract_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "consumer_id",
+          "line_id",
+          "status",
+          "revision"
+        ]
+      },
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "instance",
+          "code",
+          "requestId"
+        ]
+      },
+      "AnalysisInput": {
+        "type": "object",
+        "properties": {
+          "baselineRevisionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "candidateRevisionId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "baselineRevisionId",
+          "candidateRevisionId"
+        ]
+      },
+      "Finding": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "type": "string"
+          },
+          "nativeLevel": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "INFO",
+              "WARNING",
+              "ERROR"
+            ]
+          },
+          "blocking": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "guidance": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ruleId",
+          "nativeLevel",
+          "severity",
+          "blocking",
+          "message",
+          "method",
+          "path",
+          "guidance"
+        ]
+      },
+      "ConsumerImpact": {
+        "type": "object",
+        "properties": {
+          "binding_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "consumer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "consumer_name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "MIGRATING"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "assessment": {
+            "type": "string",
+            "enum": [
+              "POTENTIALLY_AFFECTED",
+              "NO_STRUCTURAL_FINDINGS",
+              "NOT_ASSESSED"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "WHOLE_BASELINE_LINE"
+            ]
+          },
+          "contractVerification": {
+            "type": "string",
+            "enum": [
+              "NOT_VERIFIED"
+            ]
+          }
+        },
+        "required": [
+          "binding_id",
+          "consumer_id",
+          "consumer_name",
+          "status",
+          "revision",
+          "assessment",
+          "scope",
+          "contractVerification"
+        ]
+      },
+      "AnalysisReport": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "baselineRevisionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "candidateRevisionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "baselineLineId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "candidateLineId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "comparisonKind": {
+            "type": "string",
+            "enum": [
+              "WITHIN_LINE",
+              "CROSS_LINE_MIGRATION"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETE",
+              "INVALID",
+              "UNSUPPORTED",
+              "ERROR"
+            ]
+          },
+          "structuralDecision": {
+            "type": "string",
+            "enum": [
+              "ALLOW",
+              "BLOCK",
+              "ERROR"
+            ]
+          },
+          "releaseAuthorized": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "elapsedMillis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "consumerSnapshotAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "consumers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConsumerImpact"
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            }
+          },
+          "rawReportAvailable": {
+            "type": "boolean"
+          },
+          "baselineHash": {
+            "type": "string"
+          },
+          "candidateHash": {
+            "type": "string"
+          },
+          "baselineAnalysisHash": {
+            "type": "string"
+          },
+          "candidateAnalysisHash": {
+            "type": "string"
+          },
+          "engineVersion": {
+            "type": "string"
+          },
+          "policyVersion": {
+            "type": "string"
+          },
+          "normalizationVersion": {
+            "type": "string"
+          },
+          "adviceVersion": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "baselineRevisionId",
+          "candidateRevisionId",
+          "baselineLineId",
+          "candidateLineId",
+          "comparisonKind",
+          "status",
+          "structuralDecision",
+          "releaseAuthorized",
+          "message",
+          "elapsedMillis",
+          "completedAt",
+          "consumerSnapshotAt",
+          "consumers",
+          "findings",
+          "rawReportAvailable",
+          "baselineHash",
+          "candidateHash",
+          "baselineAnalysisHash",
+          "candidateAnalysisHash",
+          "engineVersion",
+          "policyVersion",
+          "normalizationVersion",
+          "adviceVersion"
+        ]
+      },
+      "AnalysisSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "baseline_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "candidate_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETE",
+              "INVALID",
+              "UNSUPPORTED",
+              "ERROR"
+            ]
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "ALLOW",
+              "BLOCK",
+              "ERROR"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "baseline_id",
+          "candidate_id",
+          "status",
+          "decision",
+          "created_at"
+        ]
+      },
+      "ContractInput": {
+        "type": "object",
+        "properties": {
+          "bindingId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "consumerBuild": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "pact": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1048576
+          }
+        },
+        "required": [
+          "bindingId",
+          "consumerBuild",
+          "pact"
+        ]
+      },
+      "Contract": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "binding_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "consumer_build": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "provider_name": {
+            "type": "string"
+          },
+          "consumer_name": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "interaction_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "binding_id",
+          "consumer_build",
+          "provider_name",
+          "consumer_name",
+          "sha256",
+          "interaction_count",
+          "created_at"
+        ]
+      },
+      "VerificationInput": {
+        "type": "object",
+        "properties": {
+          "lineId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contractIds": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "providerImageId": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "configurationHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1048576
+          }
+        },
+        "required": [
+          "lineId",
+          "contractIds",
+          "providerImageId",
+          "configurationHash",
+          "evidence"
+        ]
+      },
+      "VerificationReceipt": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL"
+            ]
+          },
+          "releaseAuthorized": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "releaseAuthorized"
+        ]
+      },
+      "SelectedContract": {
+        "type": "object",
+        "properties": {
+          "contractId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "consumerBuild": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "bindingId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bindingRevision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "bindingStatus": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "MIGRATING"
+            ]
+          }
+        },
+        "required": [
+          "contractId",
+          "sha256",
+          "consumerBuild",
+          "bindingId",
+          "bindingRevision",
+          "bindingStatus"
+        ]
+      },
+      "VerificationReport": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "lineId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "providerImageId": {
+            "type": "string"
+          },
+          "configurationHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL"
+            ]
+          },
+          "releaseAuthorized": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          "evidenceTrust": {
+            "type": "string",
+            "enum": [
+              "LOCAL_RUNNER_ATTESTATION"
+            ]
+          },
+          "selectedContracts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SelectedContract"
+            }
+          },
+          "nativeEvidence": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "id",
+          "lineId",
+          "providerImageId",
+          "configurationHash",
+          "status",
+          "releaseAuthorized",
+          "evidenceTrust",
+          "selectedContracts",
+          "nativeEvidence"
+        ]
+      },
+      "VerificationSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "line_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "provider_image_id": {
+            "type": "string"
+          },
+          "configuration_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "line_id",
+          "provider_image_id",
+          "configuration_hash",
+          "status",
+          "created_at"
+        ]
+      },
+      "Surface": {
+        "type": "object",
+        "properties": {
+          "lineId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revisionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "analysisIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 100
+          },
+          "verificationIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "lineId",
+          "revisionId",
+          "analysisIds",
+          "verificationIds"
+        ]
+      },
+      "ReleaseCandidate": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "RELEASE",
+              "RESTORE"
+            ]
+          },
+          "providerImageId": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "configurationHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "surfaces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Surface"
+            },
+            "maxItems": 20
+          },
+          "retireLineIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 20
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "providerImageId",
+          "configurationHash",
+          "surfaces",
+          "retireLineIds"
+        ]
+      },
+      "TrustedVerificationInput": {
+        "type": "object",
+        "properties": {
+          "verification": {
+            "$ref": "#/components/schemas/VerificationInput"
+          },
+          "manifest": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxProperties": 20,
+            "description": "Map from API line UUID to immutable specification revision UUID.",
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "verification",
+          "manifest"
+        ]
+      },
+      "RequiredContractInput": {
+        "type": "object",
+        "properties": {
+          "contractId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "contractId",
+          "expectedRevision"
+        ]
+      },
+      "ClaimInput": {
+        "type": "object",
+        "properties": {
+          "attemptId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "decisionId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "attemptId",
+          "decisionId"
+        ]
+      },
+      "FenceInput": {
+        "type": "object",
+        "properties": {
+          "fence": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "fence"
+        ]
+      },
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "fence": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "providerImageId": {
+            "type": "string",
+            "maxLength": 71
+          },
+          "configurationHash": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "manifest": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxProperties": 20,
+            "description": "Map from API line UUID to immutable specification revision UUID."
+          },
+          "healthy": {
+            "type": "boolean",
+            "default": false
+          },
+          "absent": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "fence",
+          "providerImageId",
+          "configurationHash",
+          "manifest"
+        ]
+      },
+      "RevisionInput": {
+        "type": "object",
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "expectedRevision"
+        ]
+      },
+      "MigrationInput": {
+        "type": "object",
+        "properties": {
+          "targetBindingId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expectedSourceRevision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "expectedTargetRevision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "targetBindingId",
+          "expectedSourceRevision",
+          "expectedTargetRevision"
+        ]
+      },
+      "ReleaseDecision": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "RELEASE",
+              "RESTORE"
+            ]
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "ALLOW",
+              "BLOCK"
+            ]
+          },
+          "policyVersion": {
+            "type": "string"
+          },
+          "engineVersion": {
+            "type": "string"
+          },
+          "structuralPolicyVersion": {
+            "type": "string"
+          },
+          "normalizationVersion": {
+            "type": "string"
+          },
+          "verifierVersion": {
+            "type": "string"
+          },
+          "registryEpoch": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "providerImageId": {
+            "type": "string"
+          },
+          "configurationHash": {
+            "type": "string"
+          },
+          "manifest": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxProperties": 20,
+            "description": "Map from API line UUID to immutable specification revision UUID."
+          },
+          "manifestHash": {
+            "type": "string"
+          },
+          "retireLineIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 20
+          },
+          "requiredChecks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ]
+            }
+          },
+          "request": {
+            "$ref": "#/components/schemas/ReleaseCandidate"
+          },
+          "activationCompleted": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "decision",
+          "policyVersion",
+          "engineVersion",
+          "structuralPolicyVersion",
+          "normalizationVersion",
+          "verifierVersion",
+          "registryEpoch",
+          "providerImageId",
+          "configurationHash",
+          "manifest",
+          "manifestHash",
+          "retireLineIds",
+          "requiredChecks",
+          "reasons",
+          "request",
+          "activationCompleted"
+        ]
+      },
+      "ReleaseAttempt": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "decision_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fence": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "RESERVED",
+              "ACTIVATING",
+              "SUCCEEDED",
+              "CANCELLED",
+              "RECOVERY_REQUIRED",
+              "RECOVERED"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "decision_id",
+          "fence",
+          "state",
+          "created_at"
+        ]
+      },
+      "DeploymentSlot": {
+        "type": "object",
+        "properties": {
+          "singleton": {
+            "type": "boolean"
+          },
+          "registry_epoch": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "fence": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "active_attempt": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "reserved_attempt": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "required": [
+          "singleton",
+          "registry_epoch",
+          "fence",
+          "active_attempt",
+          "reserved_attempt"
+        ]
+      },
+      "ReleaseEvent": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "action",
+          "created_at"
+        ]
+      },
+      "ReleaseSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "ALLOW",
+              "BLOCK"
+            ]
+          },
+          "registry_epoch": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "action": {
+            "type": "string"
+          },
+          "provider_image_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "decision",
+          "registry_epoch",
+          "created_at",
+          "action",
+          "provider_image_id"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "RunnerToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Nexus-Runner",
+        "description": "Private local runner credential. Never embed in browser code or reports."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Registry"
+    },
+    {
+      "name": "Compatibility"
+    },
+    {
+      "name": "Contracts"
+    },
+    {
+      "name": "Releases"
+    },
+    {
+      "name": "Runner"
+    }
+  ]
+}

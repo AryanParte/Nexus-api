@@ -1,0 +1,14 @@
+# Local tools, caches, and reproducible verification output
+work/
+**/target/
+.DS_Store
+.env
+*.log
+__pycache__/
+**/node_modules/
+**/dist/
+**/coverage/
+**/test-results/
+**/playwright-report/
+.env.*
+!.env.example

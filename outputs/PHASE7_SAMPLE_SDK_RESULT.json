@@ -1,0 +1,156 @@
+{
+  "status": "PASS",
+  "apiId": "1fad9ef9-ca8f-4804-94e8-d9411439c1c4",
+  "lineId": "007362c1-d0b6-4fd8-b85a-18d1e0a912b1",
+  "baselineRevisionId": "c3a4e12d-a81a-4e2e-b61f-356341eca629",
+  "candidateRevisionId": "c29d0ac2-0c80-4047-9ed7-ac6b985ddff7",
+  "analysis": {
+    "id": "2f1cef7d-a4de-494e-9e4d-526b7e0ac514",
+    "baselineRevisionId": "c3a4e12d-a81a-4e2e-b61f-356341eca629",
+    "candidateRevisionId": "c29d0ac2-0c80-4047-9ed7-ac6b985ddff7",
+    "baselineLineId": "007362c1-d0b6-4fd8-b85a-18d1e0a912b1",
+    "candidateLineId": "007362c1-d0b6-4fd8-b85a-18d1e0a912b1",
+    "comparisonKind": "WITHIN_LINE",
+    "status": "COMPLETE",
+    "structuralDecision": "BLOCK",
+    "releaseAuthorized": false,
+    "message": "Analysis completed",
+    "elapsedMillis": 34,
+    "completedAt": "2026-11-29T01:47:05.410891755Z",
+    "consumerSnapshotAt": "2026-11-29T01:47:05.375348255Z",
+    "consumers": [
+      {
+        "binding_id": "99f673eb-b4e7-4309-a477-1393c85b62a9",
+        "consumer_id": "6ca6479c-2b18-42c6-8fc2-bc94a08f6932",
+        "consumer_name": "sdk-invoice-6844ea37-59d1-4bda-a487-d68f9d33d418",
+        "status": "ACTIVE",
+        "revision": 0,
+        "assessment": "POTENTIALLY_AFFECTED",
+        "scope": "WHOLE_BASELINE_LINE",
+        "contractVerification": "NOT_VERIFIED"
+      }
+    ],
+    "findings": [
+      {
+        "ruleId": "api-path-removed-without-deprecation",
+        "nativeLevel": 3,
+        "severity": "ERROR",
+        "blocking": true,
+        "message": "API path removed without deprecation",
+        "method": "GET",
+        "path": "/orders",
+        "guidance": "Retain the existing operation on the supported line. Introduce a replacement on a new line and migrate registered consumers before retirement."
+      }
+    ],
+    "rawReportAvailable": true,
+    "baselineHash": "7715c12e5ac65657b5f6f6a3c8e234e677694008ab4b7f9313c7888b0aefbec0",
+    "candidateHash": "ecd1c420a5015d348f07202f4de18ec323a9aada616c5499d6d608745cb0ce75",
+    "baselineAnalysisHash": "ce21a17b4c767b818b6d63594cdfc74f4b8f063ee89e6906032a1157659cd513",
+    "candidateAnalysisHash": "ecd1c420a5015d348f07202f4de18ec323a9aada616c5499d6d608745cb0ce75",
+    "engineVersion": "1.41.0",
+    "policyVersion": "nexus-conservative-v1",
+    "normalizationVersion": "nexus-oas30-normalization-v1",
+    "adviceVersion": "nexus-migration-advice-v1"
+  },
+  "releaseDecision": {
+    "id": "b0693467-fc82-4bd1-80be-858dd8d560ff",
+    "action": "RELEASE",
+    "decision": "BLOCK",
+    "policyVersion": "nexus-release-v1",
+    "engineVersion": "1.41.0",
+    "structuralPolicyVersion": "nexus-conservative-v1",
+    "normalizationVersion": "nexus-oas30-normalization-v1",
+    "verifierVersion": "4.6.15",
+    "registryEpoch": 14,
+    "providerImageId": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "configurationHash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "manifest": {
+      "007362c1-d0b6-4fd8-b85a-18d1e0a912b1": "c29d0ac2-0c80-4047-9ed7-ac6b985ddff7"
+    },
+    "manifestHash": "5d7218457d8f884cdef462a77306ab1fb92412ec0adc15f2f71c80dade4a30c9",
+    "retireLineIds": [],
+    "requiredChecks": [
+      {
+        "baselineHash": "ecd1c420a5015d348f07202f4de18ec323a9aada616c5499d6d608745cb0ce75",
+        "candidateId": "c29d0ac2-0c80-4047-9ed7-ac6b985ddff7",
+        "baselineId": "c29d0ac2-0c80-4047-9ed7-ac6b985ddff7",
+        "candidateHash": "ecd1c420a5015d348f07202f4de18ec323a9aada616c5499d6d608745cb0ce75"
+      },
+      {
+        "lineAction": "NEW_LINE",
+        "protectedBindings": [
+          {
+            "id": "99f673eb-b4e7-4309-a477-1393c85b62a9",
+            "consumer_id": "6ca6479c-2b18-42c6-8fc2-bc94a08f6932",
+            "line_id": "007362c1-d0b6-4fd8-b85a-18d1e0a912b1",
+            "status": "ACTIVE",
+            "revision": 0,
+            "required_contract_id": null
+          }
+        ],
+        "lineId": "007362c1-d0b6-4fd8-b85a-18d1e0a912b1"
+      }
+    ],
+    "reasons": [
+      {
+        "code": "INVALID_STRUCTURAL_SELECTION",
+        "detail": "2f1cef7d-a4de-494e-9e4d-526b7e0ac514"
+      },
+      {
+        "code": "STRUCTURAL_EVIDENCE_REQUIRED",
+        "detail": "c29d0ac2-0c80-4047-9ed7-ac6b985ddff7 -> c29d0ac2-0c80-4047-9ed7-ac6b985ddff7"
+      },
+      {
+        "code": "CONTRACT_NOT_SELECTED",
+        "detail": "99f673eb-b4e7-4309-a477-1393c85b62a9"
+      },
+      {
+        "code": "INVALID_VERIFICATION_SELECTION",
+        "detail": "007362c1-d0b6-4fd8-b85a-18d1e0a912b1"
+      }
+    ],
+    "request": {
+      "id": "b0693467-fc82-4bd1-80be-858dd8d560ff",
+      "action": "RELEASE",
+      "providerImageId": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "configurationHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "surfaces": [
+        {
+          "lineId": "007362c1-d0b6-4fd8-b85a-18d1e0a912b1",
+          "revisionId": "c29d0ac2-0c80-4047-9ed7-ac6b985ddff7",
+          "analysisIds": [
+            "2f1cef7d-a4de-494e-9e4d-526b7e0ac514"
+          ],
+          "verificationIds": []
+        }
+      ],
+      "retireLineIds": []
+    },
+    "activationCompleted": false
+  },
+  "errors": {
+    "notFound": {
+      "requestId": "251fb6da-42d4-49f0-a1c9-d11e3b7ef541",
+      "status": 404,
+      "code": "NOT_FOUND"
+    },
+    "invalidInput": {
+      "requestId": "0c9927e6-2e37-4bf5-895f-22a1f56d6cdc",
+      "status": 400,
+      "code": "INVALID_REQUEST"
+    },
+    "staleRevision": {
+      "requestId": "1dce87b3-2849-4a18-87db-9225c776566a",
+      "status": 409,
+      "code": "STALE_REVISION"
+    },
+    "runnerRequired": {
+      "requestId": "9f37ca47-444e-4f88-b2ea-2118a3812c83",
+      "status": 403,
+      "code": "RUNNER_REQUIRED"
+    }
+  },
+  "downloadExact": true,
+  "idempotentUpload": true,
+  "idempotentDecision": true
+}

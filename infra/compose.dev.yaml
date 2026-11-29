@@ -1,0 +1,5 @@
+# Use only for a backend running on the host. Start the postgres service explicitly.
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:${NEXUS_DB_PORT:-15433}:5432"

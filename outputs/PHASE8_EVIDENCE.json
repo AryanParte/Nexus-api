@@ -1,0 +1,1424 @@
+{
+  "phase": 8,
+  "runId": "20261129T020725Z-209b45",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "management-openapi-validation",
+      "exitCode": 0,
+      "seconds": 0.14,
+      "log": "management-openapi-validation.log"
+    },
+    {
+      "name": "local-config-tests",
+      "exitCode": 0,
+      "seconds": 0.14,
+      "log": "local-config-tests.log"
+    },
+    {
+      "name": "frontend-install",
+      "exitCode": 0,
+      "seconds": 2.15,
+      "log": "frontend-install.log"
+    },
+    {
+      "name": "frontend-tests",
+      "exitCode": 0,
+      "seconds": 1.62,
+      "log": "frontend-tests.log"
+    },
+    {
+      "name": "frontend-build",
+      "exitCode": 0,
+      "seconds": 1.19,
+      "log": "frontend-build.log"
+    },
+    {
+      "name": "sdk-regeneration",
+      "exitCode": 0,
+      "seconds": 7.62,
+      "log": "sdk-regeneration.log"
+    },
+    {
+      "name": "backend-verify",
+      "exitCode": 0,
+      "seconds": 33.53,
+      "log": "backend-verify.log"
+    },
+    {
+      "name": "sdk-dependencies",
+      "exitCode": 0,
+      "seconds": 1.46,
+      "log": "sdk-dependencies.log"
+    },
+    {
+      "name": "consumer-dependencies",
+      "exitCode": 0,
+      "seconds": 1.66,
+      "log": "consumer-dependencies.log"
+    },
+    {
+      "name": "backend-dependencies",
+      "exitCode": 0,
+      "seconds": 1.9,
+      "log": "backend-dependencies.log"
+    },
+    {
+      "name": "browser-install",
+      "exitCode": 0,
+      "seconds": 0.86,
+      "log": "browser-install.log"
+    },
+    {
+      "name": "chromium-install",
+      "exitCode": 0,
+      "seconds": 0.99,
+      "log": "chromium-install.log"
+    },
+    {
+      "name": "compose-up",
+      "exitCode": 0,
+      "seconds": 29.85,
+      "log": "compose-up.log"
+    },
+    {
+      "name": "inspect-database-ports",
+      "exitCode": 0,
+      "seconds": 0.18,
+      "log": "inspect-database-ports.log"
+    },
+    {
+      "name": "database-port-bindings",
+      "exitCode": 0,
+      "seconds": 0.04,
+      "log": "database-port-bindings.log"
+    },
+    {
+      "name": "inspect-app-id",
+      "exitCode": 0,
+      "seconds": 0.13,
+      "log": "inspect-app-id.log"
+    },
+    {
+      "name": "app-runtime-boundary",
+      "exitCode": 0,
+      "seconds": 0.02,
+      "log": "app-runtime-boundary.log"
+    },
+    {
+      "name": "runtime-boundaries",
+      "status": "PASS",
+      "evidence": {
+        "databasePorts": {},
+        "appUser": "10001:10001",
+        "readOnly": true,
+        "loopbackOnly": true
+      }
+    },
+    {
+      "name": "http-contracts",
+      "status": "PASS",
+      "evidence": {
+        "staticUi": true,
+        "safeErrors": true,
+        "mutationBoundary": true,
+        "actuatorEnvExposed": false
+      }
+    },
+    {
+      "name": "sdk-real-http-example",
+      "exitCode": 0,
+      "seconds": 1.65,
+      "log": "sdk-real-http-example.log"
+    },
+    {
+      "name": "browser-checks",
+      "exitCode": 0,
+      "seconds": 2.08,
+      "log": "browser-checks.log"
+    },
+    {
+      "name": "workflow-browser-checks",
+      "exitCode": 0,
+      "seconds": 3.14,
+      "log": "workflow-browser-checks.log"
+    },
+    {
+      "name": "compose-stop-preserving-volume",
+      "exitCode": 0,
+      "seconds": 0.84,
+      "log": "compose-stop-preserving-volume.log"
+    },
+    {
+      "name": "compose-recreate",
+      "exitCode": 0,
+      "seconds": 12.1,
+      "log": "compose-recreate.log"
+    },
+    {
+      "name": "durable-installation-after-recreation",
+      "status": "PASS",
+      "installationId": "c9f9999c-dbd6-4448-b677-bf80f9a027fa"
+    },
+    {
+      "name": "database-outage",
+      "exitCode": 0,
+      "seconds": 0.51,
+      "log": "database-outage.log"
+    },
+    {
+      "name": "database-restart",
+      "exitCode": 0,
+      "seconds": 0.99,
+      "log": "database-restart.log"
+    },
+    {
+      "name": "database-recovery-without-app-restart",
+      "status": "PASS"
+    },
+    {
+      "name": "image-identity",
+      "exitCode": 0,
+      "seconds": 0.13,
+      "log": "image-identity.log"
+    },
+    {
+      "name": "runtime-logs",
+      "exitCode": 0,
+      "seconds": 0.29,
+      "log": "runtime-logs.log"
+    },
+    {
+      "name": "cleanup-disposable-project",
+      "exitCode": 0,
+      "seconds": 3.87,
+      "log": "cleanup-disposable-project.log"
+    }
+  ],
+  "project": "nexus-check-p8-20261129t020725z-209b45",
+  "sdkGeneration": {
+    "status": "PASS",
+    "generator": "7.28.0",
+    "library": "native",
+    "mode": "CHECK",
+    "independentGenerations": 3,
+    "inputs": {
+      "api/nexus.openapi.json": "aee9ea211f995d09a31b99e103967a57927fa20c914a5ad7455b91449c2e4737",
+      "sdk/java/pom.xml": "2b53ee62b875451c5d82caf7a43dc18baa25ffaab29594d53b865bffa967f33e"
+    },
+    "sourceFiles": 57,
+    "sourceHashes": {
+      "src/main/java/dev/nexus/sdk/generated/ApiClient.java": "bad09657f4c6b8e6e42bfc0112237864506670a60062e7f1631e38f853f002fb",
+      "src/main/java/dev/nexus/sdk/generated/ApiException.java": "4757f67651d2e59cd010571de403246f2486d0d9343ab6f6c5a28ea5ea7a98a5",
+      "src/main/java/dev/nexus/sdk/generated/ApiResponse.java": "5f5fbbfc29f8e78f3e684a37399e13496377a7b532d78e8c744789f6f80358e4",
+      "src/main/java/dev/nexus/sdk/generated/Configuration.java": "0c975e37c1fe94a60c5a838fcb29eb65af0a9aae3472080e63b4d7f4ad6e8081",
+      "src/main/java/dev/nexus/sdk/generated/JSON.java": "bd4e08d706a0c2379042e694fa34fc37eeabf7e754e06531f76855ace8e32284",
+      "src/main/java/dev/nexus/sdk/generated/Pair.java": "aa20e4b79a65f49b30cad1596b0b4dd8d99e31ce1e3aaeb8afd78ce1574c1221",
+      "src/main/java/dev/nexus/sdk/generated/RFC3339DateFormat.java": "c81b67fcdcf2bb505e140b2e87c746451b74af780fccd1faf64c29859dbf026a",
+      "src/main/java/dev/nexus/sdk/generated/RFC3339InstantDeserializer.java": "f3989fa6d5f19ba4bf01b1351e1b67ac21f68183301c0434fd12512c85c40325",
+      "src/main/java/dev/nexus/sdk/generated/RFC3339JavaTimeModule.java": "334bccf150a0b3cc82ea42d9edc9bb3dfca0e0613218dd090591b1024001655f",
+      "src/main/java/dev/nexus/sdk/generated/ServerConfiguration.java": "b9a4aa7f25bb96fb3ccbd9be58c0309c17684a1fb58b914ca89372656ba17871",
+      "src/main/java/dev/nexus/sdk/generated/ServerVariable.java": "45956dfaae1c8d9a4ccdafe979a46445d0c303b0e361057a5fbec2d660602c93",
+      "src/main/java/dev/nexus/sdk/generated/api/CompatibilityApi.java": "43d5de7ca9911da4db982c6659bb6390e6e76cf1beee75542d003ee245fad188",
+      "src/main/java/dev/nexus/sdk/generated/api/ContractsApi.java": "da3df9fb6202ed486892ab7a75565e2a189f5235037edf19aa5fd1efa1d86b1d",
+      "src/main/java/dev/nexus/sdk/generated/api/RegistryApi.java": "d776406abbc724beaee2c294c8654b88692f4e0f90372eb8932443a83c8d4f34",
+      "src/main/java/dev/nexus/sdk/generated/api/ReleasesApi.java": "26412842158740fd1cc4e0a2e9996c4d3a92cae7d0046e9ed11e571daee818a6",
+      "src/main/java/dev/nexus/sdk/generated/api/RunnerApi.java": "df9e49b5381706673ee7b25374ed390cafa3069ee4b6ac6749d7fa649da78890",
+      "src/main/java/dev/nexus/sdk/generated/model/AbstractOpenApiSchema.java": "ac0e9420cf75a9f659f31c7b898206ecf7c7b889abb5c2e8eab99b9a4d07979d",
+      "src/main/java/dev/nexus/sdk/generated/model/AnalysisInput.java": "e123e4e9b5ca18258c7adb6266427ebb81fc5ad281c3c7f1d7305a83e1113b12",
+      "src/main/java/dev/nexus/sdk/generated/model/AnalysisReport.java": "f72ce7cabc427b9cb617e83eb935a4bc54e6c7fbeb32a98fa4a184a9f2961dc6",
+      "src/main/java/dev/nexus/sdk/generated/model/AnalysisSummary.java": "45a03bf00cddad57912c63fb94e661db2c85765099f0eafcfd269d5b73c939e5",
+      "src/main/java/dev/nexus/sdk/generated/model/Api.java": "e4e666e38863e6250f185c178f41d7d0bf963a3d3c376e63d06b4c9b6b0aedf6",
+      "src/main/java/dev/nexus/sdk/generated/model/ApiInput.java": "830363e21d6e8d170640cfae1e3f2a13d836965bfe5993b824f5eee6440bb1d6",
+      "src/main/java/dev/nexus/sdk/generated/model/ApiUpdate.java": "29837a60046887981348c754b97f6700041f01ba1a21dea83030ead1c4b8429e",
+      "src/main/java/dev/nexus/sdk/generated/model/Binding.java": "30c715cd584c04d48ca586c4140f1f3fb886f475b2acf75560a0655c138f0210",
+      "src/main/java/dev/nexus/sdk/generated/model/BindingInput.java": "7cc4878d99afb08da02a7b56d958fe28f6ac8479be90d6c1bacaef00b0d5e35d",
+      "src/main/java/dev/nexus/sdk/generated/model/ClaimInput.java": "025116acb12f1f9d071006affcd16937546c85865b0856c910a0d65e0fd391f2",
+      "src/main/java/dev/nexus/sdk/generated/model/ConsumerImpact.java": "171e888ca218d1ac940bd1f3bc5d9fa023917f3e79474cb2600ed986b02ebbce",
+      "src/main/java/dev/nexus/sdk/generated/model/ConsumerInput.java": "692aac8e8b0f33c647064880e5afea3d38060098978af780972bfdfd3e73d6c0",
+      "src/main/java/dev/nexus/sdk/generated/model/Contract.java": "1dcb3f487e6959653a2351ca89f7de9b80bc50455f30dc4058052c59fba887b2",
+      "src/main/java/dev/nexus/sdk/generated/model/ContractInput.java": "21acaf4cb87a0e09dcf9d88eb2571b1fab2a660c47793f6243230d0c9fdc32f1",
+      "src/main/java/dev/nexus/sdk/generated/model/DeploymentSlot.java": "5083580727668f1367b1a59d5349656f3375a563d3ac7ed7937293d0806ed9ae",
+      "src/main/java/dev/nexus/sdk/generated/model/FenceInput.java": "61ee4d6b99a1a081bd77c6b83cac3d54e3b4654905c31a62ac1104bdbaf32da7",
+      "src/main/java/dev/nexus/sdk/generated/model/Finding.java": "dd66ccba1f2b996af63683799f8ed21581e1ffc5033e9aa811556480c1037916",
+      "src/main/java/dev/nexus/sdk/generated/model/Line.java": "6edecc668724d691418733fe378fe48a986fb5e5419f6c3fcd43335f7cd42617",
+      "src/main/java/dev/nexus/sdk/generated/model/LineInput.java": "44a899d0505521a81916225b13ea73164516a86ea7804f1d5c127a56e349a20d",
+      "src/main/java/dev/nexus/sdk/generated/model/MigrationInput.java": "91f449e3d2a76c3cd1e9a675e3042315e93233d0ff772d47871a7239390957db",
+      "src/main/java/dev/nexus/sdk/generated/model/Observation.java": "f5ed384f751063956cf82393e29d76a611933a2ff634bfabcd49a8d463ac3dd1",
+      "src/main/java/dev/nexus/sdk/generated/model/Problem.java": "73bbec8094fd8019ceba7e7a6ee831e901becd4e885d8db510b2b86e99071f23",
+      "src/main/java/dev/nexus/sdk/generated/model/RegisteredConsumer.java": "8e770965c74059981849bb1ac027df337ddaa51b9ea547ac1b91b7175727bcef",
+      "src/main/java/dev/nexus/sdk/generated/model/ReleaseAttempt.java": "4d83c6b602971a6ebcb921efb8048db6f3b9b026768f9b02792cc4364c07fb42",
+      "src/main/java/dev/nexus/sdk/generated/model/ReleaseCandidate.java": "bd265d19a8d0b060e360db5f996ea425bb347d16706e61ef8c1272eca342444e",
+      "src/main/java/dev/nexus/sdk/generated/model/ReleaseDecision.java": "0f4d273df4464520b18449f902c4dd16ac4a545de989d809c836b62d24d333b5",
+      "src/main/java/dev/nexus/sdk/generated/model/ReleaseDecisionReasonsInner.java": "c581df2dd94c4837726bcd563de8ef1e5a4f87901b7eb47b0eecc4f2fa7c2faa",
+      "src/main/java/dev/nexus/sdk/generated/model/ReleaseEvent.java": "0e0798cfc0c168915af869e9713fd39f2ea582fbe2caa84f028bb88b0f11b3ab",
+      "src/main/java/dev/nexus/sdk/generated/model/ReleaseSummary.java": "b3faa27aec28fa6083d5bc09109951ca6db0a1e6a8a4f6081f6971d2f6220471",
+      "src/main/java/dev/nexus/sdk/generated/model/RequiredContractInput.java": "2a4b909984c4c9fbf92a7b7c4be197c9bdb4a835621ec4019f6fde468968499b",
+      "src/main/java/dev/nexus/sdk/generated/model/RevisionInput.java": "c02f023b921d3a4838ae9d856e5cda4c65a7d2872b8a95ffb4a9718e6ad72b2e",
+      "src/main/java/dev/nexus/sdk/generated/model/SelectedContract.java": "b8d43f03f9802f5621717f99d91c2a3a647ca319e57118820dd67ebf05574da3",
+      "src/main/java/dev/nexus/sdk/generated/model/SpecInput.java": "beaf9264a4570bb2f568fe04b70f682aaadfe8943d7e3852ee052233d5e23cfd",
+      "src/main/java/dev/nexus/sdk/generated/model/SpecRevision.java": "d55190432adf616b64f3016aa99e549a22101a0ddfba0e4f8e323f84857a911a",
+      "src/main/java/dev/nexus/sdk/generated/model/StateInput.java": "4e0984255359d9ed5af8deb8f3013a146ab9edbb42e27b2a924b4201280b5465",
+      "src/main/java/dev/nexus/sdk/generated/model/Surface.java": "2bdfaa511b8b7d26f6fcc62288c0ceab421ae676a93de507000a1bd97aada938",
+      "src/main/java/dev/nexus/sdk/generated/model/TrustedVerificationInput.java": "3376edef0c8f77a914f5da01afc042cbc0c304eeec05683d608df035b93dbfc1",
+      "src/main/java/dev/nexus/sdk/generated/model/VerificationInput.java": "2861100efd1edcd173c8233183aa90ea675eed2731087038bdc5d17a9affa61c",
+      "src/main/java/dev/nexus/sdk/generated/model/VerificationReceipt.java": "8e959a4790a5ce2aae8c9cf16f76d4eb48686dd43271e2a22e33b7c2b71a40ed",
+      "src/main/java/dev/nexus/sdk/generated/model/VerificationReport.java": "719aad5bca36e2efd1f7b5142f963fe9a43f51c808b4592e8268144bc638707f",
+      "src/main/java/dev/nexus/sdk/generated/model/VerificationSummary.java": "120e4c83c03978de0f2c9814fb53a81854fc3d3e35582c51ff76b2808787edd4"
+    }
+  },
+  "backendTests": {
+    "tests": 71,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "exampleTests": {
+    "consumers": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "orders-provider": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "sdkTests": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "initialSystem": {
+    "name": "Nexus",
+    "version": "0.1.0",
+    "status": "UP",
+    "installationId": "c9f9999c-dbd6-4448-b677-bf80f9a027fa",
+    "startedAt": "2026-11-29T02:08:46.042077343Z",
+    "database": {
+      "status": "UP"
+    },
+    "schemaVersion": "5"
+  },
+  "registry": {
+    "apiId": "0bbc6b2c-01d3-4be6-adf3-03d48974f429",
+    "lineId": "54d2a9e8-30a6-4f00-b0cf-b2213e721519",
+    "revisionId": "c2b1661b-88a9-4219-bf07-3f65fc60aee7",
+    "sha256": "7715c12e5ac65657b5f6f6a3c8e234e677694008ab4b7f9313c7888b0aefbec0"
+  },
+  "analysis": {
+    "id": "80b89606-e5b9-44b2-b7b9-ec3f8f9bd81d",
+    "baselineRevisionId": "c2b1661b-88a9-4219-bf07-3f65fc60aee7",
+    "candidateRevisionId": "f40ac65a-65d2-4898-ad59-3d17df80bea7",
+    "baselineLineId": "54d2a9e8-30a6-4f00-b0cf-b2213e721519",
+    "candidateLineId": "54d2a9e8-30a6-4f00-b0cf-b2213e721519",
+    "comparisonKind": "WITHIN_LINE",
+    "status": "COMPLETE",
+    "structuralDecision": "BLOCK",
+    "releaseAuthorized": false,
+    "message": "Analysis completed",
+    "baselineHash": "7715c12e5ac65657b5f6f6a3c8e234e677694008ab4b7f9313c7888b0aefbec0",
+    "candidateHash": "87813092e67e0445ca3bb233b1ada00273dbcb03dc5d918860c5e1714110cd3d",
+    "baselineAnalysisHash": "ce21a17b4c767b818b6d63594cdfc74f4b8f063ee89e6906032a1157659cd513",
+    "candidateAnalysisHash": "ecd1c420a5015d348f07202f4de18ec323a9aada616c5499d6d608745cb0ce75",
+    "engineVersion": "1.41.0",
+    "policyVersion": "nexus-conservative-v1",
+    "normalizationVersion": "nexus-oas30-normalization-v1",
+    "adviceVersion": "nexus-migration-advice-v1",
+    "elapsedMillis": 35,
+    "completedAt": "2026-11-29T02:08:49.891185262Z",
+    "consumerSnapshotAt": "2026-11-29T02:08:49.851753095Z",
+    "consumers": [
+      {
+        "binding_id": "20d4e756-49f5-4688-a7b5-2aff54b79b81",
+        "consumer_id": "7c7417e0-c53c-43a7-9c0e-34bfdc8f528b",
+        "consumer_name": "invoice",
+        "status": "ACTIVE",
+        "revision": 0,
+        "assessment": "POTENTIALLY_AFFECTED",
+        "scope": "WHOLE_BASELINE_LINE",
+        "contractVerification": "NOT_VERIFIED"
+      }
+    ],
+    "findings": [
+      {
+        "ruleId": "api-path-removed-without-deprecation",
+        "nativeLevel": 3,
+        "severity": "ERROR",
+        "blocking": true,
+        "message": "API path removed without deprecation",
+        "method": "GET",
+        "path": "/orders",
+        "guidance": "Retain the existing operation on the supported line. Introduce a replacement on a new line and migrate registered consumers before retirement."
+      }
+    ],
+    "rawReportAvailable": true
+  },
+  "nativeChangelog": [
+    {
+      "id": "api-path-removed-without-deprecation",
+      "text": "API path removed without deprecation",
+      "level": 3,
+      "operation": "GET",
+      "path": "/orders",
+      "section": "paths",
+      "baseSource": {
+        "file": "baseline.json",
+        "line": 1,
+        "column": 84,
+        "endLine": 1,
+        "endColumn": 143
+      },
+      "fingerprint": "b48543528e80"
+    }
+  ],
+  "sdkExample": {
+    "status": "PASS",
+    "apiId": "40e02da1-0cdd-4820-878e-7d2b08daccfb",
+    "lineId": "e7170dd7-5690-43a6-b5f0-544a633be4b3",
+    "baselineRevisionId": "de7bc1ab-b441-4b13-b1f6-7ccf3c6db580",
+    "candidateRevisionId": "43a6e9d4-a23f-4346-afe9-42ea049cca12",
+    "analysis": {
+      "id": "6f98d835-0406-4739-b067-7444a530bb70",
+      "baselineRevisionId": "de7bc1ab-b441-4b13-b1f6-7ccf3c6db580",
+      "candidateRevisionId": "43a6e9d4-a23f-4346-afe9-42ea049cca12",
+      "baselineLineId": "e7170dd7-5690-43a6-b5f0-544a633be4b3",
+      "candidateLineId": "e7170dd7-5690-43a6-b5f0-544a633be4b3",
+      "comparisonKind": "WITHIN_LINE",
+      "status": "COMPLETE",
+      "structuralDecision": "BLOCK",
+      "releaseAuthorized": false,
+      "message": "Analysis completed",
+      "elapsedMillis": 42,
+      "completedAt": "2026-11-29T02:08:51.056224762Z",
+      "consumerSnapshotAt": "2026-11-29T02:08:51.012882679Z",
+      "consumers": [
+        {
+          "binding_id": "8bdc162a-43c2-4d28-9759-8833c5d021e7",
+          "consumer_id": "d2ae8d6b-b2ad-4647-8cf2-53c7014800aa",
+          "consumer_name": "sdk-invoice-ef8a4082-32c5-41a2-b914-5ce85eadef40",
+          "status": "ACTIVE",
+          "revision": 0,
+          "assessment": "POTENTIALLY_AFFECTED",
+          "scope": "WHOLE_BASELINE_LINE",
+          "contractVerification": "NOT_VERIFIED"
+        }
+      ],
+      "findings": [
+        {
+          "ruleId": "api-path-removed-without-deprecation",
+          "nativeLevel": 3,
+          "severity": "ERROR",
+          "blocking": true,
+          "message": "API path removed without deprecation",
+          "method": "GET",
+          "path": "/orders",
+          "guidance": "Retain the existing operation on the supported line. Introduce a replacement on a new line and migrate registered consumers before retirement."
+        }
+      ],
+      "rawReportAvailable": true,
+      "baselineHash": "7715c12e5ac65657b5f6f6a3c8e234e677694008ab4b7f9313c7888b0aefbec0",
+      "candidateHash": "ecd1c420a5015d348f07202f4de18ec323a9aada616c5499d6d608745cb0ce75",
+      "baselineAnalysisHash": "ce21a17b4c767b818b6d63594cdfc74f4b8f063ee89e6906032a1157659cd513",
+      "candidateAnalysisHash": "ecd1c420a5015d348f07202f4de18ec323a9aada616c5499d6d608745cb0ce75",
+      "engineVersion": "1.41.0",
+      "policyVersion": "nexus-conservative-v1",
+      "normalizationVersion": "nexus-oas30-normalization-v1",
+      "adviceVersion": "nexus-migration-advice-v1"
+    },
+    "releaseDecision": {
+      "id": "cbbd5150-b620-43dd-b008-392b8b431fa6",
+      "action": "RELEASE",
+      "decision": "BLOCK",
+      "policyVersion": "nexus-release-v1",
+      "engineVersion": "1.41.0",
+      "structuralPolicyVersion": "nexus-conservative-v1",
+      "normalizationVersion": "nexus-oas30-normalization-v1",
+      "verifierVersion": "4.6.15",
+      "registryEpoch": 14,
+      "providerImageId": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "configurationHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "manifest": {
+        "e7170dd7-5690-43a6-b5f0-544a633be4b3": "43a6e9d4-a23f-4346-afe9-42ea049cca12"
+      },
+      "manifestHash": "71aeb57d710380c15410da888e1627378174d625a96097f941c92b25b6f7fe68",
+      "retireLineIds": [],
+      "requiredChecks": [
+        {
+          "candidateId": "43a6e9d4-a23f-4346-afe9-42ea049cca12",
+          "baselineHash": "ecd1c420a5015d348f07202f4de18ec323a9aada616c5499d6d608745cb0ce75",
+          "candidateHash": "ecd1c420a5015d348f07202f4de18ec323a9aada616c5499d6d608745cb0ce75",
+          "baselineId": "43a6e9d4-a23f-4346-afe9-42ea049cca12"
+        },
+        {
+          "protectedBindings": [
+            {
+              "id": "8bdc162a-43c2-4d28-9759-8833c5d021e7",
+              "consumer_id": "d2ae8d6b-b2ad-4647-8cf2-53c7014800aa",
+              "line_id": "e7170dd7-5690-43a6-b5f0-544a633be4b3",
+              "status": "ACTIVE",
+              "revision": 0,
+              "required_contract_id": null
+            }
+          ],
+          "lineAction": "NEW_LINE",
+          "lineId": "e7170dd7-5690-43a6-b5f0-544a633be4b3"
+        }
+      ],
+      "reasons": [
+        {
+          "code": "INVALID_STRUCTURAL_SELECTION",
+          "detail": "6f98d835-0406-4739-b067-7444a530bb70"
+        },
+        {
+          "code": "STRUCTURAL_EVIDENCE_REQUIRED",
+          "detail": "43a6e9d4-a23f-4346-afe9-42ea049cca12 -> 43a6e9d4-a23f-4346-afe9-42ea049cca12"
+        },
+        {
+          "code": "CONTRACT_NOT_SELECTED",
+          "detail": "8bdc162a-43c2-4d28-9759-8833c5d021e7"
+        },
+        {
+          "code": "INVALID_VERIFICATION_SELECTION",
+          "detail": "e7170dd7-5690-43a6-b5f0-544a633be4b3"
+        }
+      ],
+      "request": {
+        "id": "cbbd5150-b620-43dd-b008-392b8b431fa6",
+        "action": "RELEASE",
+        "providerImageId": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "configurationHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "surfaces": [
+          {
+            "lineId": "e7170dd7-5690-43a6-b5f0-544a633be4b3",
+            "revisionId": "43a6e9d4-a23f-4346-afe9-42ea049cca12",
+            "analysisIds": [
+              "6f98d835-0406-4739-b067-7444a530bb70"
+            ],
+            "verificationIds": []
+          }
+        ],
+        "retireLineIds": []
+      },
+      "activationCompleted": false
+    },
+    "errors": {
+      "notFound": {
+        "code": "NOT_FOUND",
+        "requestId": "87607f2e-cba6-4547-b557-c3453d20ad10",
+        "status": 404
+      },
+      "invalidInput": {
+        "code": "INVALID_REQUEST",
+        "requestId": "0cb4a724-9a86-4c93-888e-4c62e190f022",
+        "status": 400
+      },
+      "staleRevision": {
+        "code": "STALE_REVISION",
+        "requestId": "18194dbb-def6-4e22-a518-fa2bbfd6db86",
+        "status": 409
+      },
+      "runnerRequired": {
+        "code": "RUNNER_REQUIRED",
+        "requestId": "3a053d33-7c9b-47fe-bcb9-59627e671580",
+        "status": 403
+      }
+    },
+    "downloadExact": true,
+    "idempotentUpload": true,
+    "idempotentDecision": true
+  },
+  "pact": {
+    "status": "PASS",
+    "modes": {
+      "normal": {
+        "structuralDecision": "ALLOW",
+        "verification": {
+          "id": "487a9e36-0208-4e52-ac6a-1f825add5ea5",
+          "lineId": "e76cc9da-dc89-422c-a3fb-00df0c3f611c",
+          "status": "PASS",
+          "evidenceTrust": "LOCAL_RUNNER_ATTESTATION",
+          "nativeEvidence": {
+            "kind": "local-pact-verification",
+            "status": "PASS",
+            "outcomes": [
+              {
+                "status": "PASS",
+                "consumer": "fulfillment-worker",
+                "interaction": "fulfillment reads order 42 dispatch status"
+              },
+              {
+                "status": "PASS",
+                "consumer": "invoice-worker",
+                "interaction": "invoice reads order 42 money"
+              }
+            ],
+            "contracts": [
+              {
+                "file": "fulfillment-worker-OrdersProvider.json",
+                "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+                "consumer": "fulfillment-worker",
+                "interactions": 1
+              },
+              {
+                "file": "invoice-worker-OrdersProvider.json",
+                "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+                "consumer": "invoice-worker",
+                "interactions": 1
+              }
+            ],
+            "recordedAt": "2026-11-29T02:09:01.408161Z",
+            "javaVersion": "25.0.5.1",
+            "pactVersion": "4.6.15",
+            "providerUrl": "http://127.0.0.1:59543",
+            "junitVersion": "5.12.2",
+            "providerName": "OrdersProvider",
+            "providerIdentity": "sha256:4410192948eba397e766fe62c24e013f263e45b054f6ea1cf78ecbf7aa376d6b@dc47d09de36d18ffe39f5a052c580838e4824e518fa1ba4170a7bd08a93dbb2b",
+            "passedInteractions": 2,
+            "executedInteractions": 2,
+            "expectedInteractions": 2
+          },
+          "providerImageId": "sha256:4410192948eba397e766fe62c24e013f263e45b054f6ea1cf78ecbf7aa376d6b",
+          "configurationHash": "dc47d09de36d18ffe39f5a052c580838e4824e518fa1ba4170a7bd08a93dbb2b",
+          "releaseAuthorized": false,
+          "selectedContracts": [
+            {
+              "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+              "bindingId": "270e2a00-d892-4938-836d-63f6c4fa58f5",
+              "contractId": "7e24d142-230c-4b82-b229-d7002fd53aa4",
+              "bindingStatus": "ACTIVE",
+              "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+              "bindingRevision": 2
+            },
+            {
+              "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+              "bindingId": "8779e5bc-0eb7-4467-ac20-ef394adf1742",
+              "contractId": "cf976599-515d-4dbf-a0ad-c2380f7661de",
+              "bindingStatus": "ACTIVE",
+              "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+              "bindingRevision": 2
+            }
+          ]
+        },
+        "releaseDecision": {
+          "id": "0d7b41c9-482a-43c3-bb3f-2ce3880cb882",
+          "action": "RELEASE",
+          "decision": "ALLOW",
+          "policyVersion": "nexus-release-v1",
+          "engineVersion": "1.41.0",
+          "structuralPolicyVersion": "nexus-conservative-v1",
+          "normalizationVersion": "nexus-oas30-normalization-v1",
+          "verifierVersion": "4.6.15",
+          "registryEpoch": 29,
+          "providerImageId": "sha256:4410192948eba397e766fe62c24e013f263e45b054f6ea1cf78ecbf7aa376d6b",
+          "configurationHash": "dc47d09de36d18ffe39f5a052c580838e4824e518fa1ba4170a7bd08a93dbb2b",
+          "manifest": {
+            "e76cc9da-dc89-422c-a3fb-00df0c3f611c": "8284ac47-da11-4809-96f8-aba776b0abf9"
+          },
+          "manifestHash": "be73b4b20d67800fab147a91745df401f85aadcbcb339a9c2b4b863955ccf2d0",
+          "retireLineIds": [],
+          "requiredChecks": [
+            {
+              "candidateId": "8284ac47-da11-4809-96f8-aba776b0abf9",
+              "baselineHash": "d69a7ad447f877236e0340401c8a5662a77ce9aed98c1a12d1fd43a8e7e0e51a",
+              "candidateHash": "d69a7ad447f877236e0340401c8a5662a77ce9aed98c1a12d1fd43a8e7e0e51a",
+              "baselineId": "8284ac47-da11-4809-96f8-aba776b0abf9"
+            },
+            {
+              "protectedBindings": [
+                {
+                  "id": "270e2a00-d892-4938-836d-63f6c4fa58f5",
+                  "consumer_id": "fd1e2029-01f8-47e5-8e25-0c9a4ba0a093",
+                  "line_id": "e76cc9da-dc89-422c-a3fb-00df0c3f611c",
+                  "status": "ACTIVE",
+                  "revision": 2,
+                  "required_contract_id": "7e24d142-230c-4b82-b229-d7002fd53aa4",
+                  "requiredContract": {
+                    "id": "7e24d142-230c-4b82-b229-d7002fd53aa4",
+                    "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+                    "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+                  }
+                },
+                {
+                  "id": "8779e5bc-0eb7-4467-ac20-ef394adf1742",
+                  "consumer_id": "1d87e54c-d81e-4d85-8e1e-e798049a3a0f",
+                  "line_id": "e76cc9da-dc89-422c-a3fb-00df0c3f611c",
+                  "status": "ACTIVE",
+                  "revision": 2,
+                  "required_contract_id": "cf976599-515d-4dbf-a0ad-c2380f7661de",
+                  "requiredContract": {
+                    "id": "cf976599-515d-4dbf-a0ad-c2380f7661de",
+                    "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+                    "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+                  }
+                }
+              ],
+              "lineAction": "NEW_LINE",
+              "lineId": "e76cc9da-dc89-422c-a3fb-00df0c3f611c"
+            }
+          ],
+          "reasons": [],
+          "request": {
+            "id": "0d7b41c9-482a-43c3-bb3f-2ce3880cb882",
+            "action": "RELEASE",
+            "providerImageId": "sha256:4410192948eba397e766fe62c24e013f263e45b054f6ea1cf78ecbf7aa376d6b",
+            "configurationHash": "dc47d09de36d18ffe39f5a052c580838e4824e518fa1ba4170a7bd08a93dbb2b",
+            "surfaces": [
+              {
+                "lineId": "e76cc9da-dc89-422c-a3fb-00df0c3f611c",
+                "revisionId": "8284ac47-da11-4809-96f8-aba776b0abf9",
+                "analysisIds": [
+                  "58eeec86-a4b2-4eb9-a58c-5dc1d50399f9"
+                ],
+                "verificationIds": [
+                  "ca9dfa91-62c0-4fc0-96aa-e602db0e1f50"
+                ]
+              }
+            ],
+            "retireLineIds": []
+          },
+          "activationCompleted": false
+        }
+      },
+      "removed-money": {
+        "structuralDecision": "BLOCK",
+        "verification": {
+          "id": "139b5299-14b6-4162-8946-ce3850f4dc82",
+          "lineId": "e76cc9da-dc89-422c-a3fb-00df0c3f611c",
+          "status": "FAIL",
+          "evidenceTrust": "LOCAL_RUNNER_ATTESTATION",
+          "nativeEvidence": {
+            "kind": "local-pact-verification",
+            "status": "FAIL",
+            "outcomes": [
+              {
+                "status": "PASS",
+                "consumer": "fulfillment-worker",
+                "interaction": "fulfillment reads order 42 dispatch status"
+              },
+              {
+                "status": "FAIL",
+                "consumer": "invoice-worker",
+                "failureType": "AssertionError",
+                "interaction": "invoice reads order 42 money",
+                "failureMessage": "invoice-worker - Upon invoice reads order 42 money \nFailures:\n\n1) Verifying a pact between invoice-worker and OrdersProvider - invoice reads order 42 money has a matching body\n\n    1.1) body: $ Actual map is missing the following keys: totalCents\n\n        {\n          \"currency\": \"USD\",\n        -  \"totalCents\": 1299\n        +  \"id\": \"42\",\n        +  \"status\": \"PAID\"\n        }\n\n\n"
+              }
+            ],
+            "contracts": [
+              {
+                "file": "fulfillment-worker-OrdersProvider.json",
+                "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+                "consumer": "fulfillment-worker",
+                "interactions": 1
+              },
+              {
+                "file": "invoice-worker-OrdersProvider.json",
+                "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+                "consumer": "invoice-worker",
+                "interactions": 1
+              }
+            ],
+            "recordedAt": "2026-11-29T02:09:08.612380Z",
+            "javaVersion": "25.0.5.1",
+            "pactVersion": "4.6.15",
+            "providerUrl": "http://127.0.0.1:59625",
+            "junitVersion": "5.12.2",
+            "providerName": "OrdersProvider",
+            "providerIdentity": "sha256:4410192948eba397e766fe62c24e013f263e45b054f6ea1cf78ecbf7aa376d6b@b8b4e9cd4ad3d7c1df47a9d982f50707b173b24ab9335e888ca251a11db5b48d",
+            "passedInteractions": 1,
+            "executedInteractions": 2,
+            "expectedInteractions": 2
+          },
+          "providerImageId": "sha256:4410192948eba397e766fe62c24e013f263e45b054f6ea1cf78ecbf7aa376d6b",
+          "configurationHash": "b8b4e9cd4ad3d7c1df47a9d982f50707b173b24ab9335e888ca251a11db5b48d",
+          "releaseAuthorized": false,
+          "selectedContracts": [
+            {
+              "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+              "bindingId": "270e2a00-d892-4938-836d-63f6c4fa58f5",
+              "contractId": "7e24d142-230c-4b82-b229-d7002fd53aa4",
+              "bindingStatus": "ACTIVE",
+              "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+              "bindingRevision": 2
+            },
+            {
+              "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+              "bindingId": "8779e5bc-0eb7-4467-ac20-ef394adf1742",
+              "contractId": "cf976599-515d-4dbf-a0ad-c2380f7661de",
+              "bindingStatus": "ACTIVE",
+              "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+              "bindingRevision": 2
+            }
+          ]
+        },
+        "releaseDecision": {
+          "id": "45096fbe-2d96-405f-9d53-382ab67b172c",
+          "action": "RELEASE",
+          "decision": "BLOCK",
+          "policyVersion": "nexus-release-v1",
+          "engineVersion": "1.41.0",
+          "structuralPolicyVersion": "nexus-conservative-v1",
+          "normalizationVersion": "nexus-oas30-normalization-v1",
+          "verifierVersion": "4.6.15",
+          "registryEpoch": 29,
+          "providerImageId": "sha256:4410192948eba397e766fe62c24e013f263e45b054f6ea1cf78ecbf7aa376d6b",
+          "configurationHash": "b8b4e9cd4ad3d7c1df47a9d982f50707b173b24ab9335e888ca251a11db5b48d",
+          "manifest": {
+            "e76cc9da-dc89-422c-a3fb-00df0c3f611c": "3e1c942d-4240-41d0-a144-66a828843fa2"
+          },
+          "manifestHash": "908611b8da451c2e5f5e7e5ca75a39423c4d01d40421fb6c6c9929445424de25",
+          "retireLineIds": [],
+          "requiredChecks": [
+            {
+              "candidateId": "3e1c942d-4240-41d0-a144-66a828843fa2",
+              "baselineHash": "dac896445a143869f69182b06d552a88352e3a99c6dd648ef251e33201543b85",
+              "candidateHash": "dac896445a143869f69182b06d552a88352e3a99c6dd648ef251e33201543b85",
+              "baselineId": "3e1c942d-4240-41d0-a144-66a828843fa2"
+            },
+            {
+              "protectedBindings": [
+                {
+                  "id": "270e2a00-d892-4938-836d-63f6c4fa58f5",
+                  "consumer_id": "fd1e2029-01f8-47e5-8e25-0c9a4ba0a093",
+                  "line_id": "e76cc9da-dc89-422c-a3fb-00df0c3f611c",
+                  "status": "ACTIVE",
+                  "revision": 2,
+                  "required_contract_id": "7e24d142-230c-4b82-b229-d7002fd53aa4",
+                  "requiredContract": {
+                    "id": "7e24d142-230c-4b82-b229-d7002fd53aa4",
+                    "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+                    "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+                  }
+                },
+                {
+                  "id": "8779e5bc-0eb7-4467-ac20-ef394adf1742",
+                  "consumer_id": "1d87e54c-d81e-4d85-8e1e-e798049a3a0f",
+                  "line_id": "e76cc9da-dc89-422c-a3fb-00df0c3f611c",
+                  "status": "ACTIVE",
+                  "revision": 2,
+                  "required_contract_id": "cf976599-515d-4dbf-a0ad-c2380f7661de",
+                  "requiredContract": {
+                    "id": "cf976599-515d-4dbf-a0ad-c2380f7661de",
+                    "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+                    "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+                  }
+                }
+              ],
+              "lineAction": "NEW_LINE",
+              "lineId": "e76cc9da-dc89-422c-a3fb-00df0c3f611c"
+            }
+          ],
+          "reasons": [
+            {
+              "detail": "e76cc9da-dc89-422c-a3fb-00df0c3f611c",
+              "code": "TRUSTED_CONTRACT_EVIDENCE_REQUIRED"
+            }
+          ],
+          "request": {
+            "id": "45096fbe-2d96-405f-9d53-382ab67b172c",
+            "action": "RELEASE",
+            "providerImageId": "sha256:4410192948eba397e766fe62c24e013f263e45b054f6ea1cf78ecbf7aa376d6b",
+            "configurationHash": "b8b4e9cd4ad3d7c1df47a9d982f50707b173b24ab9335e888ca251a11db5b48d",
+            "surfaces": [
+              {
+                "lineId": "e76cc9da-dc89-422c-a3fb-00df0c3f611c",
+                "revisionId": "3e1c942d-4240-41d0-a144-66a828843fa2",
+                "analysisIds": [
+                  "91e9f787-cfb3-4aab-be16-a4d2340c7031"
+                ],
+                "verificationIds": [
+                  "291475cd-0676-44ba-9675-06078d26ae8e"
+                ]
+              }
+            ],
+            "retireLineIds": []
+          },
+          "activationCompleted": false
+        }
+      },
+      "wrong-type": {
+        "structuralDecision": "ALLOW",
+        "verification": {
+          "id": "9622b0dc-69e9-4d3c-803c-9a74c44074b9",
+          "lineId": "e76cc9da-dc89-422c-a3fb-00df0c3f611c",
+          "status": "FAIL",
+          "evidenceTrust": "LOCAL_RUNNER_ATTESTATION",
+          "nativeEvidence": {
+            "kind": "local-pact-verification",
+            "status": "FAIL",
+            "outcomes": [
+              {
+                "status": "PASS",
+                "consumer": "fulfillment-worker",
+                "interaction": "fulfillment reads order 42 dispatch status"
+              },
+              {
+                "status": "FAIL",
+                "consumer": "invoice-worker",
+                "failureType": "AssertionError",
+                "interaction": "invoice reads order 42 money",
+                "failureMessage": "invoice-worker - Upon invoice reads order 42 money \nFailures:\n\n1) Verifying a pact between invoice-worker and OrdersProvider - invoice reads order 42 money has a matching body\n\n    1.1) body: $.totalCents Expected 'not-a-number' (String) to be an integer\n\n"
+              }
+            ],
+            "contracts": [
+              {
+                "file": "fulfillment-worker-OrdersProvider.json",
+                "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+                "consumer": "fulfillment-worker",
+                "interactions": 1
+              },
+              {
+                "file": "invoice-worker-OrdersProvider.json",
+                "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+                "consumer": "invoice-worker",
+                "interactions": 1
+              }
+            ],
+            "recordedAt": "2026-11-29T02:09:17.115819Z",
+            "javaVersion": "25.0.5.1",
+            "pactVersion": "4.6.15",
+            "providerUrl": "http://127.0.0.1:59699",
+            "junitVersion": "5.12.2",
+            "providerName": "OrdersProvider",
+            "providerIdentity": "sha256:4410192948eba397e766fe62c24e013f263e45b054f6ea1cf78ecbf7aa376d6b@34ba2ce4217aa5c0abb8bfa86a89d8c5b3ccf54b634ac29c3ceb9a2b3a6c7f27",
+            "passedInteractions": 1,
+            "executedInteractions": 2,
+            "expectedInteractions": 2
+          },
+          "providerImageId": "sha256:4410192948eba397e766fe62c24e013f263e45b054f6ea1cf78ecbf7aa376d6b",
+          "configurationHash": "34ba2ce4217aa5c0abb8bfa86a89d8c5b3ccf54b634ac29c3ceb9a2b3a6c7f27",
+          "releaseAuthorized": false,
+          "selectedContracts": [
+            {
+              "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+              "bindingId": "270e2a00-d892-4938-836d-63f6c4fa58f5",
+              "contractId": "7e24d142-230c-4b82-b229-d7002fd53aa4",
+              "bindingStatus": "ACTIVE",
+              "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+              "bindingRevision": 2
+            },
+            {
+              "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+              "bindingId": "8779e5bc-0eb7-4467-ac20-ef394adf1742",
+              "contractId": "cf976599-515d-4dbf-a0ad-c2380f7661de",
+              "bindingStatus": "ACTIVE",
+              "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+              "bindingRevision": 2
+            }
+          ]
+        },
+        "releaseDecision": {
+          "id": "a2d90cf5-09bd-48ec-946b-f806bad2bab4",
+          "action": "RELEASE",
+          "decision": "BLOCK",
+          "policyVersion": "nexus-release-v1",
+          "engineVersion": "1.41.0",
+          "structuralPolicyVersion": "nexus-conservative-v1",
+          "normalizationVersion": "nexus-oas30-normalization-v1",
+          "verifierVersion": "4.6.15",
+          "registryEpoch": 29,
+          "providerImageId": "sha256:4410192948eba397e766fe62c24e013f263e45b054f6ea1cf78ecbf7aa376d6b",
+          "configurationHash": "34ba2ce4217aa5c0abb8bfa86a89d8c5b3ccf54b634ac29c3ceb9a2b3a6c7f27",
+          "manifest": {
+            "e76cc9da-dc89-422c-a3fb-00df0c3f611c": "8284ac47-da11-4809-96f8-aba776b0abf9"
+          },
+          "manifestHash": "be73b4b20d67800fab147a91745df401f85aadcbcb339a9c2b4b863955ccf2d0",
+          "retireLineIds": [],
+          "requiredChecks": [
+            {
+              "candidateId": "8284ac47-da11-4809-96f8-aba776b0abf9",
+              "baselineHash": "d69a7ad447f877236e0340401c8a5662a77ce9aed98c1a12d1fd43a8e7e0e51a",
+              "candidateHash": "d69a7ad447f877236e0340401c8a5662a77ce9aed98c1a12d1fd43a8e7e0e51a",
+              "baselineId": "8284ac47-da11-4809-96f8-aba776b0abf9"
+            },
+            {
+              "protectedBindings": [
+                {
+                  "id": "270e2a00-d892-4938-836d-63f6c4fa58f5",
+                  "consumer_id": "fd1e2029-01f8-47e5-8e25-0c9a4ba0a093",
+                  "line_id": "e76cc9da-dc89-422c-a3fb-00df0c3f611c",
+                  "status": "ACTIVE",
+                  "revision": 2,
+                  "required_contract_id": "7e24d142-230c-4b82-b229-d7002fd53aa4",
+                  "requiredContract": {
+                    "id": "7e24d142-230c-4b82-b229-d7002fd53aa4",
+                    "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+                    "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+                  }
+                },
+                {
+                  "id": "8779e5bc-0eb7-4467-ac20-ef394adf1742",
+                  "consumer_id": "1d87e54c-d81e-4d85-8e1e-e798049a3a0f",
+                  "line_id": "e76cc9da-dc89-422c-a3fb-00df0c3f611c",
+                  "status": "ACTIVE",
+                  "revision": 2,
+                  "required_contract_id": "cf976599-515d-4dbf-a0ad-c2380f7661de",
+                  "requiredContract": {
+                    "id": "cf976599-515d-4dbf-a0ad-c2380f7661de",
+                    "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+                    "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+                  }
+                }
+              ],
+              "lineAction": "NEW_LINE",
+              "lineId": "e76cc9da-dc89-422c-a3fb-00df0c3f611c"
+            }
+          ],
+          "reasons": [
+            {
+              "detail": "e76cc9da-dc89-422c-a3fb-00df0c3f611c",
+              "code": "TRUSTED_CONTRACT_EVIDENCE_REQUIRED"
+            }
+          ],
+          "request": {
+            "id": "a2d90cf5-09bd-48ec-946b-f806bad2bab4",
+            "action": "RELEASE",
+            "providerImageId": "sha256:4410192948eba397e766fe62c24e013f263e45b054f6ea1cf78ecbf7aa376d6b",
+            "configurationHash": "34ba2ce4217aa5c0abb8bfa86a89d8c5b3ccf54b634ac29c3ceb9a2b3a6c7f27",
+            "surfaces": [
+              {
+                "lineId": "e76cc9da-dc89-422c-a3fb-00df0c3f611c",
+                "revisionId": "8284ac47-da11-4809-96f8-aba776b0abf9",
+                "analysisIds": [
+                  "19e7adb4-47b1-4156-8de6-90cb24c0aa37"
+                ],
+                "verificationIds": [
+                  "4f94062e-ec36-4e83-a016-21f633cd3849"
+                ]
+              }
+            ],
+            "retireLineIds": []
+          },
+          "activationCompleted": false
+        }
+      }
+    },
+    "releaseAuthorized": false,
+    "apiId": "bc92316e-7dfa-4045-b933-64952a313865",
+    "lineId": "e76cc9da-dc89-422c-a3fb-00df0c3f611c",
+    "providerImageId": "sha256:4410192948eba397e766fe62c24e013f263e45b054f6ea1cf78ecbf7aa376d6b",
+    "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+    "contracts": [
+      {
+        "id": "7e24d142-230c-4b82-b229-d7002fd53aa4",
+        "binding_id": "270e2a00-d892-4938-836d-63f6c4fa58f5",
+        "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+        "provider_name": "OrdersProvider",
+        "consumer_name": "invoice-worker",
+        "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+        "interaction_count": 1,
+        "created_at": "2026-11-29T02:08:51.714Z"
+      },
+      {
+        "id": "cf976599-515d-4dbf-a0ad-c2380f7661de",
+        "binding_id": "8779e5bc-0eb7-4467-ac20-ef394adf1742",
+        "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+        "provider_name": "OrdersProvider",
+        "consumer_name": "fulfillment-worker",
+        "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+        "interaction_count": 1,
+        "created_at": "2026-11-29T02:08:51.747Z"
+      }
+    ],
+    "reservationCheck": "EXCLUSIVE_AND_CANCELLED",
+    "missingAndEmptySelection": "REJECTED"
+  },
+  "workflowBrowser": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "register-api-line-and-upload-through-ui",
+        "status": "PASS"
+      },
+      {
+        "name": "register-consumer-contract-pin-and-start-protected-migration",
+        "status": "PASS"
+      },
+      {
+        "name": "compare-filter-impact-migration-guidance-and-json-export",
+        "status": "PASS"
+      },
+      {
+        "name": "structured-release-evaluation-history-and-reload",
+        "status": "PASS"
+      },
+      {
+        "name": "stale-release-evidence-is-visible",
+        "status": "PASS"
+      },
+      {
+        "name": "optimistic-conflict-retains-form-and-requires-review",
+        "status": "PASS"
+      },
+      {
+        "name": "real-pact-failure-visible-separately-from-structural-impact",
+        "status": "PASS"
+      },
+      {
+        "name": "keyboard-navigation",
+        "status": "PASS"
+      },
+      {
+        "name": "mobile-report-without-page-overflow",
+        "status": "PASS"
+      },
+      {
+        "name": "unavailable-registry-and-explicit-retry",
+        "status": "PASS"
+      },
+      {
+        "name": "no-script-errors-external-requests-or-runner-credentials",
+        "status": "PASS"
+      }
+    ],
+    "screenshots": [
+      {
+        "path": "work/evidence/phase8/20261129T020725Z-209b45/workflow-browser/consumers.png",
+        "sha256": "2ef429fb52590754f8a74ce2bbeebf8b51fb1dccdd15806dd7f7132784e86ce7"
+      },
+      {
+        "path": "work/evidence/phase8/20261129T020725Z-209b45/workflow-browser/registry.png",
+        "sha256": "0721420a729238286d9df2a6c7ab7cdc22d670011a96c791129f07b108b85009"
+      },
+      {
+        "path": "work/evidence/phase8/20261129T020725Z-209b45/workflow-browser/compatibility.png",
+        "sha256": "18fa2e9a98e358d3f41196368b3b841adf86f9f9122caf0ee7832b461a95ba42"
+      },
+      {
+        "path": "work/evidence/phase8/20261129T020725Z-209b45/workflow-browser/release-decision.png",
+        "sha256": "17e4e7e9e03507557ed68e62e3e0cc84384cd26581b4d4e6d537f4a6c08a05fb"
+      },
+      {
+        "path": "work/evidence/phase8/20261129T020725Z-209b45/workflow-browser/verification.png",
+        "sha256": "7cd85210e2b81666a3d1d6dcc078d4668f474976dc6eef11d7dff8c8857eae58"
+      },
+      {
+        "path": "work/evidence/phase8/20261129T020725Z-209b45/workflow-browser/mobile-report.png",
+        "sha256": "9fb7c12446f86672c19228f4394b9b47dff786f375d36124ef6702298d9fd2ca"
+      }
+    ],
+    "unexpectedErrors": [],
+    "startedAt": "2026-11-29T02:09:26.864Z",
+    "apiId": "44ca00c5-d32a-483a-b1fe-6cc3604c718d",
+    "analysisId": "a70f2dbe-1b6c-4a0d-93ef-977a0bcd9e45",
+    "decisionId": "a592ad01-1143-4ba6-b30f-dea6c90dbf69",
+    "finishedAt": "2026-11-29T02:09:29.680Z"
+  },
+  "outage": {
+    "readiness": 503,
+    "liveness": 200,
+    "system": 503,
+    "problemCode": "DATABASE_UNAVAILABLE"
+  },
+  "imageId": "sha256:7bc2b141274d70e7de417b31680a1899e7f044bf0e86a3dd61564701969ad326",
+  "toolchain": {
+    "java": {
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+      "sha256": "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b",
+      "archive": "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+      "platform": "darwin-arm64",
+      "version": "25.0.5.1+2-LTS"
+    },
+    "maven": {
+      "version": "3.9.11",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.11/apache-maven-3.9.11-bin.tar.gz",
+      "sha512": "bcfe4fe305c962ace56ac7b5fc7a08b87d5abd8b7e89027ab251069faebee516b0ded8961445d6d91ec1985dfe30f8153268843c89aa392733d1a3ec956c9978",
+      "archive": "apache-maven-3.9.11-bin.tar.gz"
+    },
+    "oasdiff": {
+      "version": "1.41.0",
+      "assets": [
+        {
+          "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.41.0/oasdiff_1.41.0_darwin_all.tar.gz",
+          "archive": "oasdiff_1.41.0_darwin_all.tar.gz",
+          "sha256": "0452671a98a290ab7c5e49b274fdc77b34c5cdb595b4305cfdb64ae011f7f1ee"
+        },
+        {
+          "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.41.0/oasdiff_1.41.0_linux_amd64.tar.gz",
+          "archive": "oasdiff_1.41.0_linux_amd64.tar.gz",
+          "sha256": "96365453163118e6503eb71742643d9ee67f91aedbaadd1a1ce9c6213e3b71c7"
+        },
+        {
+          "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.41.0/oasdiff_1.41.0_linux_arm64.tar.gz",
+          "archive": "oasdiff_1.41.0_linux_arm64.tar.gz",
+          "sha256": "8d4b8ddd467440885675db918e229ab8db330111c6428eb864e7eb766a7f4071"
+        }
+      ]
+    },
+    "postgres": {
+      "version": "17.12",
+      "tag": "postgres:17.12-alpine",
+      "image": "postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73"
+    },
+    "node": {
+      "version": "24.22.3",
+      "npmVersion": "11.19.1",
+      "url": "https://nodejs.org/dist/v24.22.3/node-v24.22.3-darwin-arm64.tar.gz",
+      "archive": "node-v24.22.3-darwin-arm64.tar.gz",
+      "sha256": "ff6e17d4874b76d272212b908cc020d6e815fba5a6c7eaaa06add725840307fd",
+      "platform": "darwin-arm64"
+    }
+  },
+  "sourceHashes": {
+    ".dockerignore": "94b98e688223f75033ff9dd207e5e7174ee8a812880f13d82763076c3f2d8883",
+    ".env.example": "be6b4cfe8b68ea79b75694a0b2b4a2feeacf9af0c733ddd447b9e4a33d685656",
+    ".gitignore": "b844df88aaac41e8ca00135b2b238c0f0ad4bd71df1602a610fa5f6958545b3d",
+    ".mvn/wrapper/maven-wrapper.properties": "bb0b8f16b2661c3676ed5a6a15f5b11d864460c4e77cfb50c583f54708f944e7",
+    "api/examples/orders-contract-v1.json": "d69a7ad447f877236e0340401c8a5662a77ce9aed98c1a12d1fd43a8e7e0e51a",
+    "api/examples/orders-v1.json": "7715c12e5ac65657b5f6f6a3c8e234e677694008ab4b7f9313c7888b0aefbec0",
+    "api/nexus.openapi.json": "aee9ea211f995d09a31b99e103967a57927fa20c914a5ad7455b91449c2e4737",
+    "backend/README.md": "5a561ec7cb54aeccaf20689b82d703488878552aea3163584683a7581214fbab",
+    "backend/pom.xml": "19a86ecc705e978193b4cb06e842a71c0e7b24811a0d04d127b1e1cb1f0732cf",
+    "backend/src/main/java/dev/nexus/NexusApplication.java": "8603202b6994abbf44c7626300f82309e4bfad4cb6b1db2d2072b9eaae60a6e9",
+    "backend/src/main/java/dev/nexus/compatibility/AnalysisController.java": "8dae9fc33e3f7b7b0783841ec63b3c231fc84040e1b30d40d1d665c31795ce44",
+    "backend/src/main/java/dev/nexus/compatibility/AnalysisService.java": "67fca41f0c08db1d27233892390cc141d79d0323e8c7097653c48e48a11d8697",
+    "backend/src/main/java/dev/nexus/compatibility/MigrationAdvice.java": "f04d6faee172fe9874e0e386f53e85f055aa9222c37237f43c645f93db779df6",
+    "backend/src/main/java/dev/nexus/config/NexusConfiguration.java": "d69a156f9bd8fee7c0e11ad8d70ee8089d41f7d0d37443dc3eb150167785a610",
+    "backend/src/main/java/dev/nexus/config/NexusProperties.java": "9a2e4284b11b0c0298309d811498010e3783c647314aac6957c9d4a58f3032fe",
+    "backend/src/main/java/dev/nexus/contracts/ContractController.java": "ca3e063fd68afee7ea33b8ddfe4951bb8322ad33e54fa3ac10095eee026df135",
+    "backend/src/main/java/dev/nexus/contracts/ContractService.java": "31ff6ddc1976abb469d878d0bd968d79c138f1429bec8a0bc80f8b206bc5e40b",
+    "backend/src/main/java/dev/nexus/registry/RegistryController.java": "a65076647ed15795501a86343dbf15cbe74da179a832b8f564189252c43e5ef2",
+    "backend/src/main/java/dev/nexus/registry/RegistryFailure.java": "0a0c76ebc189ad45698dda1e9cb1a2e2565c69e5da7ddf1c2eafb46b30c4ce0c",
+    "backend/src/main/java/dev/nexus/registry/SpecificationValidator.java": "86e7e60eb2124d9d0f403dbc54a574eb2a70a0aa24d554545c7932a0cbb9e9a1",
+    "backend/src/main/java/dev/nexus/releases/ReleaseController.java": "0a7fa6f0b83856cf38d8f7f5b8b50a8f9c1c3a73a8ef92a1d02cfaf4dfa35aed",
+    "backend/src/main/java/dev/nexus/releases/ReleaseService.java": "07de87eeea0294794564802ec40be145f08049058dd9514fa62e51082b41bcaf",
+    "backend/src/main/java/dev/nexus/releases/RunnerAuthorization.java": "f2289c54007f9e094d39e3efeea5848b2eb2f3c588710e941294420d4d796d37",
+    "backend/src/main/java/dev/nexus/specification/OasdiffEngine.java": "e4a8f5121f896091b1a6d3015a5b43d598fe0d7dc97512560cd676c17d3f0fe7",
+    "backend/src/main/java/dev/nexus/specification/SpecProfile.java": "e0c2267113c5b03789584ff85b02a5291abd0c80ef2a49fe1c16ad26fdb355a0",
+    "backend/src/main/java/dev/nexus/system/SystemController.java": "d8bba8189c700eb2860d0650c60ca33a4f6f6d07ab0ccc4db543c83d806c8857",
+    "backend/src/main/java/dev/nexus/web/ApiExceptionHandler.java": "7091949d852028ce1f11b3c81398dd5e5b8d020e971af4f82dcfd5238573df3b",
+    "backend/src/main/java/dev/nexus/web/ApiProblem.java": "cfb065d40206b4c0322f9ec0fc0895e1f1f3e15e85fd98608f16725afff40f37",
+    "backend/src/main/java/dev/nexus/web/MutationProtectionFilter.java": "0c0dd95acaf33f770d8a9006f5adc3bedd624834ca301bacc6dedfc34074af9e",
+    "backend/src/main/java/dev/nexus/web/RequestIdFilter.java": "ebaa3c4cbcb8ef178e4f1483c7cbccf4eabac270bebca9281a6745c924d355c8",
+    "backend/src/main/resources/application.properties": "39d2caebc5c743dea4f7f31ac0e5ea27524ee3d55123d299acb9bb1f647cdd6e",
+    "backend/src/main/resources/db/migration/V1__platform_installation.sql": "ecd4e8bc637bd88e8cec1feb204b1aa53ef26d3357565fba2823f72d767b4ef7",
+    "backend/src/main/resources/db/migration/V2__registry.sql": "185f753b7baf95aee7e918247c0adb07ed531b12f36103b946c57221b46d2729",
+    "backend/src/main/resources/db/migration/V3__compatibility_analysis.sql": "4fdbc8316a2843311fd8f02de0ee563416e720269faad23448693187d97cf507",
+    "backend/src/main/resources/db/migration/V4__contracts_and_verifications.sql": "975762d06411b91df5abd8177546ad1104befbed6342c36d548936cffaba5536",
+    "backend/src/main/resources/db/migration/V5__release_policy.sql": "d9e6567519f6351b0a2370288d6502f91a7bf96518084f9551f0c5422fa83ebb",
+    "backend/src/test/java/dev/nexus/AnalysisIntegrationTest.java": "2dc980fccf3c3422f7f1ac5b39d53ee3ceeb310a5cb37f053a108ae5c5d2cf4e",
+    "backend/src/test/java/dev/nexus/ConfigurationValidationTest.java": "c6fc4baf605b0449bca35c4862af086f0250403935bdef2ef2a72ce6631924ca",
+    "backend/src/test/java/dev/nexus/ContractIntegrationTest.java": "d15847bdb7630b97fb9c7a274974d1cdbd74f776da6b18ad10a8c2dddc0d931b",
+    "backend/src/test/java/dev/nexus/FoundationIntegrationTest.java": "81cc2c8bdc5481a7ce7b0daa3af49a95a326ebf9a8a0fbef14ff499c44f88ac4",
+    "backend/src/test/java/dev/nexus/RegistryIntegrationTest.java": "11a77871ca883a19cb24a79709a6abdbc33fd78a5c59fbdbe90d479322554b3c",
+    "backend/src/test/java/dev/nexus/ReleaseIntegrationTest.java": "238fd88fc0cf2f083037c480e5ba55ebb8da022207818aa0826d382e532c2ced",
+    "backend/src/test/java/dev/nexus/specification/OasdiffEngineTest.java": "c13fe863d7de4db91ce6c125e657bbc37f482f536b2d63afd3cde9608f212d12",
+    "backend/src/test/resources/fixtures/orders-v1.yaml": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+    "examples/consumers/README.md": "cf158f52de1ead85288903393239af932c37524766cc145688131a5777ce6cf6",
+    "examples/consumers/consumer-test.log": "e277e7c719872f7c953739d9dc0ec5e6f281e025707bc22f9c358e3228fb0c22",
+    "examples/consumers/dependency-tree.log": "a03a9c59b091f6a2514c68ca861d77f79af529dc07e2da9d465e9669484c9cc6",
+    "examples/consumers/first-test.log": "6faca7c535a2339338a2d52855040f70680f8599bb7108988e2cb93b94f27210",
+    "examples/consumers/pom.xml": "3a7064539f081dac35f5301f0e5239fdf99adbf2ca3ee41e1d2ce2961d449855",
+    "examples/consumers/provider-broken.log": "fe2938ae4dcf7bbdff651fe78e56d38e3917d50a058b08ea3b7fda97dc5dcf34",
+    "examples/consumers/provider-normal.log": "e9f32e6b260da368a88dff244982bdeb59e4a0db8ea2f1178c11b0a737249d1f",
+    "examples/consumers/provider-positive.log": "e3225c4695e13e09fa12693369dd6713cd9756bcde5ff5f0246d507a8e3447c8",
+    "examples/consumers/src/main/java/dev/nexus/examples/consumers/FulfillmentClient.java": "e59aaa53c53fe1a0e2f81458afd433da9e660dc9d82c396ab229359537222652",
+    "examples/consumers/src/main/java/dev/nexus/examples/consumers/InvoiceClient.java": "7e2f2a22c42fabf97bf016ac7718bf7ceebdaaa58eca4dd338fddad33bb6be84",
+    "examples/consumers/src/main/java/dev/nexus/examples/consumers/OrdersTransport.java": "463a6396a89d07471e7ad373f1743c555dcc72dfe1fa295846a397460b137175",
+    "examples/consumers/src/test/java/dev/nexus/examples/consumers/ContractInventory.java": "a3a1a741191475ea43fc1fce01469ba6870ee5f6a0dad9a9f15406d12909345d",
+    "examples/consumers/src/test/java/dev/nexus/examples/consumers/ContractInventoryTest.java": "a17355b24a463acc2ece1ed1982cde58d1c68f8d5159c1d85da874cea8fe29f6",
+    "examples/consumers/src/test/java/dev/nexus/examples/consumers/FulfillmentConsumerTest.java": "f5ad40e4f902f7ba7cd8d27d8e3d240f643ac042b75921f6ff8f5bab103f14bf",
+    "examples/consumers/src/test/java/dev/nexus/examples/consumers/InvoiceConsumerTest.java": "64e9fe04283d91fdfc510218a9857f9861c5b25e92e23c3478690be5b8c7ac5d",
+    "examples/consumers/src/test/java/dev/nexus/examples/consumers/ProviderVerificationIT.java": "87cae093c3ce2bef674588f35b86bac77f72f02ace8bfd522f6885989270811a",
+    "examples/orders-provider/README.md": "360d8071d74297606d397787eb7a85dcde4c8f19f0d668749453535d1ef7779f",
+    "examples/orders-provider/pom.xml": "25f409d03d781a30bc10734f1d35df0a25d6e4212ac1b64af4d72668d47e1664",
+    "examples/orders-provider/src/main/java/dev/nexus/examples/provider/OrdersController.java": "d2ff1cca055e12cacc1a15bb5414f998cf7dbbd92f2bcb13ed7e202084160e34",
+    "examples/orders-provider/src/main/java/dev/nexus/examples/provider/ProviderApplication.java": "d28382efa630b4084684c1cd02bfa8ffa67880a48cd4d971fba1fef5098fd1ee",
+    "examples/orders-provider/src/main/resources/application.properties": "362b080a98ab1fa65038c5526548dd8fe5f56b2fc3f122ead10dcdcba17ab6ab",
+    "examples/orders-provider/src/test/java/dev/nexus/examples/provider/OrdersControllerTest.java": "9e282b3345985d010dcf124e7946c0878c19dcedd91edadd197324e2e8c8d644",
+    "examples/sdk-usage/pom.xml": "af370e49575cc76d8768494c302e96fa7b7a8e6b02dc9ea5490d225d27c27200",
+    "examples/sdk-usage/src/main/java/dev/nexus/examples/sdk/ManagementExample.java": "b8ac057936f346eaa482317af3534c5b8fb5f26b4765578a7fff06435305d197",
+    "infra/ContainerHealthcheck.java": "4f39da807de946b84b00580c09d58fe7ee23a7fcd082747807057feb6b194b17",
+    "infra/Dockerfile": "f8e6ddbe00f1758f1f843175ac5ef4869402972b281b55670e756b0733b75194",
+    "infra/OrdersProvider.Dockerfile": "d81618cb5299cdf6da3a161c1e47cd3e62148e09e11cc42369a5ffe59c370c71",
+    "infra/README.md": "b99036b3844235939a13cd414082500206e19d39e050c13803ca6044018e944a",
+    "infra/compose.dev.yaml": "4fe07e13b9829351375b868caeb73268bfd4448df5edd75798d49f6b35c8ccda",
+    "infra/compose.yaml": "515eeb035e1dd15cf84c265fa5c52ae135ae11cc3a09547e625004ffa92ec7f0",
+    "infra/images.lock.json": "0fd8b68aa34562090b5319667898f5406bcc55b131c175d8545b3df148c9f3dd",
+    "mvnw": "9802d1b208d425eb7137dc76943102ae03d21374ee3bdb4a5f18ed5ba2a4e354",
+    "mvnw.cmd": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c",
+    "pom.xml": "8932a3148132a41fc8a20c4a0524efb1f44009531ef984de60c16a9a2c4c51dc",
+    "scripts/bootstrap-local.py": "82028bae4bc1703e46c3a38b1a452b050b5e0828a28d907cfdc925bf1aaa9a38",
+    "scripts/bootstrap-phase1.py": "912b8845f0df415a07b7ef6b44a95052b0ae867cafbcb6ae811e01e31ff77148",
+    "scripts/dev.py": "ccc85e1d8f9b19e640cd5d9d0c7ef682cd9f10f9527087f4178da79687b98924",
+    "scripts/dev.sh": "4ae5455b5c88c3886995addbef8bb4097b60120a02a061ea0cec9f3c6ffeab35",
+    "scripts/generate-sdk.py": "9b2fea84f88177f7ec44c87fabc111af94bb1abf27375e7199ab7d3b2cc70afd",
+    "scripts/local-env.sh": "990556cfcbb3e79c184bb9d1ee03df471ae12708bb06cea700b2bc749aa6f7ed",
+    "scripts/mvn-local.sh": "b74d9f3af6207d4bc93b2b2b3d194a5839a5de7045a2b2f09c4212e4064ac3dc",
+    "scripts/mvn-phase1.sh": "af85e2de9dbbb4077e12236b6a3eb714b9afa1b8b7adc0a67553c2982853e358",
+    "scripts/npm-local.sh": "8655f49548300a50523af47cc8b2acae4942237af919757ae4e5c6ab33908016",
+    "scripts/pact_runner.py": "ba6e7b31bf5eef333f80a15327ff2c3d1ec5c5f447eacc34d7d9b3d77c7fab71",
+    "scripts/sdk-example.sh": "4b159816a4f1703c7fa8335d6df86cee1ebe9df182c74a6968bba8d58406a28a",
+    "scripts/toolchain-env.sh": "bd29c27a77a9362433bf341db5e4957a3deb63c104535da04d36a3e13bd570be",
+    "scripts/verify-phase1.py": "e85c31fab56605511d9666f75cf1792d6a2ae0b3d0c82e8f25a4775667e06be7",
+    "scripts/verify-phase1.sh": "605023e351aa213bbec1f8ce3d14a9d57b64f7ac583faf4a63fbbfc202bc7988",
+    "scripts/verify-phase2.py": "9cd825c922863f9412676bf838347f0c9883a01d358f1db9b5ce364a700c1c36",
+    "scripts/verify-phase2.sh": "17de9c518ea28df60d012c40740b987dadc2ea5d0f26843a99c66a928d09fe4a",
+    "scripts/verify-phase3.py": "077e35d0edddce6046759185ad694b9c72094fa331d13cfdb098c7b80324ba26",
+    "scripts/verify-phase3.sh": "51b1b669bf23c977545c5fb676a7e8b409843a5195ce47f485b4a42d98ddcdb0",
+    "scripts/verify-phase4.py": "9de8e87901b26de57e53fb51c78b632e352bc3697d10e87ccf8aacb6237976aa",
+    "scripts/verify-phase4.sh": "c43e8368422a49ad12529e8b6af3db6a90211aebb08771dd8d6e34d93c0b5dd5",
+    "scripts/verify-phase5.py": "c690d09aac9b236bf09c7192ddd03c876a8fc4ff67271c81a6ead9183e88ceb4",
+    "scripts/verify-phase5.sh": "7bf02edbb8a36b393b1ac6e4abd2b1ef016eb23fa27d7c581488c137243eae06",
+    "scripts/verify-phase6.py": "9fc1e4e8f3e62b020defa09a163e900e2c953449055d5f30e31d210f622d83dc",
+    "scripts/verify-phase6.sh": "214d3550620ff743b39de890c03da9f68fc6874474bc14c4c7fcf68a135abf6b",
+    "scripts/verify-phase7.py": "47dda55dc10b05ba143467304daa40df137c0449a63d866248524890900bd825",
+    "scripts/verify-phase7.sh": "709e9199c1034ca9166320e6ef9cbd092965378a5d80687c47dc77e2f5df4c03",
+    "scripts/verify-phase8.py": "3917f6b9c808ca10007b8a180f43dbe014ca55fb3e5e1e649355a4a33c9cbc6e",
+    "scripts/verify-phase8.sh": "33efff4ff93847101d24d3b25d2b8f5317c61631648ad5b8cdd0fd9b5ffced54",
+    "sdk/java/pom.xml": "2b53ee62b875451c5d82caf7a43dc18baa25ffaab29594d53b865bffa967f33e",
+    "sdk/java/src/main/java/dev/nexus/sdk/NexusClients.java": "383940b2b3f4d3a1da789ad5c25bfec8f89fd864200b87015cf4dbf9de3dae5e",
+    "sdk/java/src/test/java/dev/nexus/sdk/ClientTransportTest.java": "b60fe81e56289bbb9fd24068fb6cd9339169098516538faf86903f4fc49842d1",
+    "tests/browser/README.md": "a677bae5c18041cf463655222cae232f4e72b6e87b73cddb2ac4a7ba8606b59d",
+    "tests/browser/package-lock.json": "5936bf29b44be88284e918eeda7876baf1c28f502673e76b9caa3574321af19b",
+    "tests/browser/package.json": "880d39a212bfb74b2ef28f358c6a3be42ad75e283ba01b253ee0a083a1eb1f72",
+    "tests/browser/phase2.mjs": "07ced899d5c42aae489b88892a1b39fe8a2581b9f46975c30ae7ca1f3b6c319c",
+    "tests/browser/phase8.mjs": "d2a1cedf8b73ce7c14320ec4527eabaf7653ae4d78bcb7f35997290dc1ce202e",
+    "tests/local/test_dev.py": "ef52abe0af2cce6a14e059e3fcbde1498c29735b0a1b019ab39ce4167daeb534",
+    "tools/toolchain-lock.json": "dba7fec1b41ba699b9324fccc65f53ad5b447ae9331273a8764b7be84d6f6760",
+    "web/.gitignore": "e6ac8b3ee056d192c7cbdb60dea24c8400b3cc4b3a3519b55c50d360fe802828",
+    "web/.npmrc": "70ff5f1350d231f2e010e6abb9c7f9d5e3e4a75c709331731b9c317634f5113f",
+    "web/README.md": "0be05a37bc664af5c39044de36383559dc6337b4645a086dfd9dc24de3d7520b",
+    "web/index.html": "2d10d5543ba3738c5fa59c01b379ec30f269d9ed57668f19513832d6056312b8",
+    "web/package-lock.json": "12d483c2f49b27f9aefa973707b4611ec2652f8a60971caef9917d5951754230",
+    "web/package.json": "6111d2428240b3a4838e6120264468f5d43a97457c0f5924ca655b82130f2745",
+    "web/src/App.test.tsx": "5bf226a90917b93a9eee5d838150ec678fa27ec3ce178e129d32ab4d3b7e92dc",
+    "web/src/App.tsx": "2fce2c431b106fee9393bea2ec87c1e33e3a7718d22de7b83ec4887cc010f4aa",
+    "web/src/Compare.tsx": "8cc1b4afe74d52917360217fc698b435dda112cfc83d61e85eae7ea0df23f7cb",
+    "web/src/Consumers.tsx": "51917175c03b2cc818d20b9134506b249a027f46ad70a0f5c48b9d8ca873e61b",
+    "web/src/Overview.tsx": "9c7b3ec2951bf7fffda3f4cfb0a96dd74e5f3175b10927d27326d02433d45850",
+    "web/src/Registry.tsx": "6207701be7356b64d4b4d4476b24de70642e8e77dbcd7262d4212e0665881c8c",
+    "web/src/Releases.tsx": "39846c8e4de36b8bd7d7c79ea75f3f9fbf580b502a66bc13d7064def194f2b80",
+    "web/src/api.ts": "dc2fcb1e4c37a2a127e2862dde01b3837235ab9f5ca2b9ee435c55913b1abb6a",
+    "web/src/main.tsx": "055735c1f2a805ceeca8a1376b884c7a8ae1b9d69ad42753b2d23b4e277bfebb",
+    "web/src/management.test.tsx": "3be6aab845767490d583b47bb62a5dfa90878b2781253043cab65137da09659f",
+    "web/src/management.ts": "0379eda8c02295b527859d1aff5a36cca450ec199f4234ada99ed59b9a7a14be",
+    "web/src/styles.css": "ab28d9b3bd93dacc26bb81bdb9db7785e5287fb5d3e197ad2df083106f5daf25",
+    "web/src/test/setup.ts": "8fec89d69677fad9717bef0806dcce7343d3e4e5e2a404332824551072aed2fc",
+    "web/src/ui.tsx": "8918de194550ac46931ae8beaba50a991fb69d7527253276e2ae777d1705f656",
+    "web/tsconfig.json": "217b6a9d06f747c340bba9cbe8ea309cd572646d180e901ac69d6139d8b00964",
+    "web/vite.config.ts": "a567c48f8f609cfbe7af83401d0149b4806a311bd89635f0532a52aad50ef104",
+    "web/vitest.config.ts": "cef7c04c58c792fb38a8e97ecf2c63f8fa1562dc67da84bb6939e3e7ff488099"
+  },
+  "cleanup": "PASS",
+  "finishedAt": "2026-11-29T02:09:55.483023+00:00",
+  "workspaceUpgrade": {
+    "status": "PASS",
+    "before": {
+      "name": "Nexus",
+      "version": "0.1.0",
+      "status": "UP",
+      "installationId": "dbac37ea-cd45-4b78-ac6c-c81c8d2d7a9e",
+      "startedAt": "2026-11-29T01:41:26.080525001Z",
+      "database": {
+        "status": "UP"
+      },
+      "schemaVersion": "5"
+    },
+    "after": {
+      "name": "Nexus",
+      "version": "0.1.0",
+      "status": "UP",
+      "installationId": "dbac37ea-cd45-4b78-ac6c-c81c8d2d7a9e",
+      "startedAt": "2026-11-29T02:10:22.407697555Z",
+      "database": {
+        "status": "UP"
+      },
+      "schemaVersion": "5"
+    },
+    "imageId": "sha256:7bc2b141274d70e7de417b31680a1899e7f044bf0e86a3dd61564701969ad326",
+    "installationPreserved": true,
+    "registryApiCountPreserved": 0,
+    "consumerCountPreserved": 0,
+    "databaseReset": false,
+    "schemaChanged": false,
+    "frontendMatchesVerifiedBuild": true,
+    "credentialsAbsentFromFrontend": true
+  },
+  "browser": {
+    "status": "PASS",
+    "startedAt": "2026-11-29T02:09:24.940Z",
+    "baseUrl": "http://127.0.0.1:59248",
+    "browser": "Chromium",
+    "checks": [
+      {
+        "name": "real-backend-response",
+        "status": "PASS",
+        "installationId": "c9f9999c-dbd6-4448-b677-bf80f9a027fa"
+      },
+      {
+        "name": "desktop-live-status-and-installation",
+        "status": "PASS"
+      },
+      {
+        "name": "refresh-uses-real-backend",
+        "status": "PASS"
+      },
+      {
+        "name": "mobile-layout-without-horizontal-overflow",
+        "status": "PASS",
+        "width": {
+          "viewport": 390,
+          "document": 390,
+          "body": 390
+        }
+      },
+      {
+        "name": "http-503-shows-unverified-state-and-request-id",
+        "status": "PASS"
+      },
+      {
+        "name": "retry-recovers-to-real-backend",
+        "status": "PASS"
+      },
+      {
+        "name": "no-unexpected-javascript-or-console-errors",
+        "status": "PASS"
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "Desktop live workspace at 1440 by 960",
+        "path": "work/evidence/phase8/20261129T020725Z-209b45/browser/desktop.png",
+        "sha256": "f96aee3a9d57b0d22b7c93fc4a37792f620c70cd6d6c6f5e9a46eca29be5e0be"
+      },
+      {
+        "label": "Mobile live workspace at 390 by 844",
+        "path": "work/evidence/phase8/20261129T020725Z-209b45/browser/mobile.png",
+        "sha256": "443cf887b5f85d82e95e34024353ce741a55c77f579232c909fc0707f5d9f86d"
+      },
+      {
+        "label": "Controlled unavailable state",
+        "path": "work/evidence/phase8/20261129T020725Z-209b45/browser/unavailable.png",
+        "sha256": "c33f275cd5e1324f1acf81d45b2ef8d728034edf6f2db9fa29d2024edfed536b"
+      }
+    ],
+    "unexpectedErrors": [],
+    "browserVersion": "159.0.8154.6",
+    "installationId": "c9f9999c-dbd6-4448-b677-bf80f9a027fa",
+    "finishedAt": "2026-11-29T02:09:26.510Z"
+  },
+  "frontendTests": {
+    "tests": 12,
+    "status": "PASS"
+  },
+  "launcherTests": {
+    "tests": 5,
+    "status": "PASS"
+  },
+  "automatedTestTotal": 103,
+  "browserCheckTotal": 18,
+  "sourceStability": "Inventoried sources unchanged throughout final verification and rechecked before workspace upgrade.",
+  "screenshotsVisuallyReviewed": true,
+  "previewCleanup": {
+    "status": "PASS",
+    "vite5173Stopped": true,
+    "composeProject": "nexus-ui-p8",
+    "containersAndVolumeRemoved": true,
+    "privatePreviewEnvironmentRemoved": true
+  }
+}

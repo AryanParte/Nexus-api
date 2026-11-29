@@ -1,0 +1,24 @@
+{
+  "verifiedOn": "2026-11-28",
+  "node": {
+    "tag": "node:24.22.3-bookworm-slim",
+    "digest": "sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530"
+  },
+  "mavenDistribution": {
+    "tag": "maven:3.9.11-eclipse-temurin-25",
+    "digest": "sha256:407c4423cec0cf2981055bc2c6c0dc211d9605b6669279b95997f2d1c7e91e2c",
+    "usage": "Only /usr/share/maven is copied; this image's JDK is not used."
+  },
+  "buildJdk": {
+    "tag": "eclipse-temurin:25.0.5.1_2-jdk-noble",
+    "digest": "sha256:c7eef3dfeb81468533ea48c67bddaa8c7ca916454259e4d0d734d12bcff8e125"
+  },
+  "runtimeJre": {
+    "tag": "eclipse-temurin:25.0.5.1_2-jre-noble",
+    "digest": "sha256:2ec98aa522c472deadfd2b7c5b39bca680e33ef522a53a72f10789bdf89a6bb5"
+  },
+  "postgres": {
+    "tag": "postgres:17.12-alpine",
+    "digest": "sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73"
+  }
+}

@@ -1,0 +1,14 @@
+# Nexus working rules
+
+Read `outputs/PROJECT_STATE.md` and the current phase report before changing code.
+
+- Development stays local by default. The original no-Git/publication restriction was superseded by the user's explicit instruction after Phase 8 to commit and push the current project to https://github.com/AryanParte/Nexus-api.
+- That authorization covers initial repository setup, staging, committing, and pushing this snapshot. Future publication or unrelated remote changes require applicable user authorization. Never commit private `.env` files, credentials, caches, or generated build output.
+- Work within the phase currently authorized by the user. Record completed checks and remaining work accurately; a roadmap is not a claim of completion.
+- Interview walkthrough preparation is excluded. Keep functional acceptance, reproducibility, and developer documentation.
+- Do not touch unrelated Docker projects. Verification must use its own project/container names and clean only its own disposable resources.
+- Use workspace-local tool and package caches. Prefer `scripts/mvn-local.sh`, `scripts/npm-local.sh`, and the documented verification command.
+- Keep Spring Boot dependency management scoped to backend modules. Pact/SDK modules retain their independently verified dependency sets.
+- Do not silently treat failed, missing, or stale compatibility/contract evidence as success.
+
+Update the project state and relevant documentation at the end of each phase. Preserve the planning and verification artifacts under `outputs/`.

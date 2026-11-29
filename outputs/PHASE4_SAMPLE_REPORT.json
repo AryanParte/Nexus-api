@@ -1,0 +1,48 @@
+{
+  "id": "f22076f5-01a1-403f-a827-e1a724aa979f",
+  "baselineRevisionId": "f2344280-018a-469c-a284-9e14fb995858",
+  "candidateRevisionId": "2a4b33f1-5f41-489b-9316-3828a7f71d87",
+  "baselineLineId": "ffab65ee-19f0-4854-b256-c88f785d1b87",
+  "candidateLineId": "ffab65ee-19f0-4854-b256-c88f785d1b87",
+  "comparisonKind": "WITHIN_LINE",
+  "status": "COMPLETE",
+  "structuralDecision": "BLOCK",
+  "releaseAuthorized": false,
+  "message": "Analysis completed",
+  "baselineHash": "7715c12e5ac65657b5f6f6a3c8e234e677694008ab4b7f9313c7888b0aefbec0",
+  "candidateHash": "87813092e67e0445ca3bb233b1ada00273dbcb03dc5d918860c5e1714110cd3d",
+  "baselineAnalysisHash": "ce21a17b4c767b818b6d63594cdfc74f4b8f063ee89e6906032a1157659cd513",
+  "candidateAnalysisHash": "ecd1c420a5015d348f07202f4de18ec323a9aada616c5499d6d608745cb0ce75",
+  "engineVersion": "1.41.0",
+  "policyVersion": "nexus-conservative-v1",
+  "normalizationVersion": "nexus-oas30-normalization-v1",
+  "adviceVersion": "nexus-migration-advice-v1",
+  "elapsedMillis": 21,
+  "completedAt": "2026-11-29T01:15:56.696116418Z",
+  "consumerSnapshotAt": "2026-11-29T01:15:56.673248626Z",
+  "consumers": [
+    {
+      "binding_id": "452e723e-ca18-4f41-ab27-2291c874962e",
+      "consumer_id": "6beae35f-1436-4281-a02d-1a051c7b3974",
+      "consumer_name": "invoice",
+      "status": "ACTIVE",
+      "revision": 0,
+      "assessment": "POTENTIALLY_AFFECTED",
+      "scope": "WHOLE_BASELINE_LINE",
+      "contractVerification": "NOT_VERIFIED"
+    }
+  ],
+  "findings": [
+    {
+      "ruleId": "api-path-removed-without-deprecation",
+      "nativeLevel": 3,
+      "severity": "ERROR",
+      "blocking": true,
+      "message": "API path removed without deprecation",
+      "method": "GET",
+      "path": "/orders",
+      "guidance": "Retain the existing operation on the supported line. Introduce a replacement on a new line and migrate registered consumers before retirement."
+    }
+  ],
+  "rawReportAvailable": true
+}

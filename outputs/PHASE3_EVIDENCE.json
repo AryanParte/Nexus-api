@@ -1,0 +1,410 @@
+{
+  "phase": 3,
+  "runId": "20261129T010707Z-74c8c8",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "management-openapi-validation",
+      "exitCode": 0,
+      "seconds": 0.18,
+      "log": "management-openapi-validation.log"
+    },
+    {
+      "name": "local-config-tests",
+      "exitCode": 0,
+      "seconds": 0.13,
+      "log": "local-config-tests.log"
+    },
+    {
+      "name": "frontend-install",
+      "exitCode": 0,
+      "seconds": 1.87,
+      "log": "frontend-install.log"
+    },
+    {
+      "name": "frontend-tests",
+      "exitCode": 0,
+      "seconds": 1.52,
+      "log": "frontend-tests.log"
+    },
+    {
+      "name": "frontend-build",
+      "exitCode": 0,
+      "seconds": 1.04,
+      "log": "frontend-build.log"
+    },
+    {
+      "name": "backend-verify",
+      "exitCode": 0,
+      "seconds": 11.34,
+      "log": "backend-verify.log"
+    },
+    {
+      "name": "backend-dependencies",
+      "exitCode": 0,
+      "seconds": 2.1,
+      "log": "backend-dependencies.log"
+    },
+    {
+      "name": "browser-install",
+      "exitCode": 0,
+      "seconds": 0.67,
+      "log": "browser-install.log"
+    },
+    {
+      "name": "chromium-install",
+      "exitCode": 0,
+      "seconds": 0.71,
+      "log": "chromium-install.log"
+    },
+    {
+      "name": "compose-up",
+      "exitCode": 0,
+      "seconds": 18.18,
+      "log": "compose-up.log"
+    },
+    {
+      "name": "inspect-database-ports",
+      "exitCode": 0,
+      "seconds": 0.13,
+      "log": "inspect-database-ports.log"
+    },
+    {
+      "name": "database-port-bindings",
+      "exitCode": 0,
+      "seconds": 0.02,
+      "log": "database-port-bindings.log"
+    },
+    {
+      "name": "inspect-app-id",
+      "exitCode": 0,
+      "seconds": 0.07,
+      "log": "inspect-app-id.log"
+    },
+    {
+      "name": "app-runtime-boundary",
+      "exitCode": 0,
+      "seconds": 0.02,
+      "log": "app-runtime-boundary.log"
+    },
+    {
+      "name": "runtime-boundaries",
+      "status": "PASS",
+      "evidence": {
+        "databasePorts": {},
+        "appUser": "10001:10001",
+        "readOnly": true,
+        "loopbackOnly": true
+      }
+    },
+    {
+      "name": "http-contracts",
+      "status": "PASS",
+      "evidence": {
+        "staticUi": true,
+        "safeErrors": true,
+        "mutationBoundary": true,
+        "actuatorEnvExposed": false
+      }
+    },
+    {
+      "name": "browser-checks",
+      "exitCode": 0,
+      "seconds": 1.77,
+      "log": "browser-checks.log"
+    },
+    {
+      "name": "compose-stop-preserving-volume",
+      "exitCode": 0,
+      "seconds": 0.7,
+      "log": "compose-stop-preserving-volume.log"
+    },
+    {
+      "name": "compose-recreate",
+      "exitCode": 0,
+      "seconds": 11.52,
+      "log": "compose-recreate.log"
+    },
+    {
+      "name": "durable-installation-after-recreation",
+      "status": "PASS",
+      "installationId": "4c75aefc-b4d3-42dc-81d0-cf074d81dc8e"
+    },
+    {
+      "name": "database-outage",
+      "exitCode": 0,
+      "seconds": 0.23,
+      "log": "database-outage.log"
+    },
+    {
+      "name": "database-restart",
+      "exitCode": 0,
+      "seconds": 0.17,
+      "log": "database-restart.log"
+    },
+    {
+      "name": "database-recovery-without-app-restart",
+      "status": "PASS"
+    },
+    {
+      "name": "image-identity",
+      "exitCode": 0,
+      "seconds": 0.04,
+      "log": "image-identity.log"
+    },
+    {
+      "name": "runtime-logs",
+      "exitCode": 0,
+      "seconds": 0.07,
+      "log": "runtime-logs.log"
+    },
+    {
+      "name": "cleanup-disposable-project",
+      "exitCode": 0,
+      "seconds": 0.6,
+      "log": "cleanup-disposable-project.log"
+    }
+  ],
+  "project": "nexus-check-p3-20261129t010707z-74c8c8",
+  "backendTests": {
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "initialSystem": {
+    "name": "Nexus",
+    "version": "0.1.0",
+    "status": "UP",
+    "installationId": "4c75aefc-b4d3-42dc-81d0-cf074d81dc8e",
+    "startedAt": "2026-11-29T01:07:41.887246883Z",
+    "database": {
+      "status": "UP"
+    },
+    "schemaVersion": "2"
+  },
+  "registry": {
+    "apiId": "04b209a0-74aa-438c-b2d3-d7609e334e9a",
+    "lineId": "16b6200b-589d-4961-b815-0727a84d2687",
+    "revisionId": "b1391c43-e218-4af0-b1c9-74aa892c6dc9",
+    "sha256": "7715c12e5ac65657b5f6f6a3c8e234e677694008ab4b7f9313c7888b0aefbec0"
+  },
+  "outage": {
+    "readiness": 503,
+    "liveness": 200,
+    "system": 503,
+    "problemCode": "DATABASE_UNAVAILABLE"
+  },
+  "imageId": "sha256:af586261b5f3cc133c6dc4a9546d1bdf5713cd1502e00bff27eb8f93dd64c314",
+  "toolchain": {
+    "java": {
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+      "sha256": "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b",
+      "archive": "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+      "platform": "darwin-arm64",
+      "version": "25.0.5.1+2-LTS"
+    },
+    "maven": {
+      "version": "3.9.11",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.11/apache-maven-3.9.11-bin.tar.gz",
+      "sha512": "bcfe4fe305c962ace56ac7b5fc7a08b87d5abd8b7e89027ab251069faebee516b0ded8961445d6d91ec1985dfe30f8153268843c89aa392733d1a3ec956c9978",
+      "archive": "apache-maven-3.9.11-bin.tar.gz"
+    },
+    "oasdiff": {
+      "version": "1.41.0",
+      "assets": [
+        {
+          "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.41.0/oasdiff_1.41.0_darwin_all.tar.gz",
+          "archive": "oasdiff_1.41.0_darwin_all.tar.gz",
+          "sha256": "0452671a98a290ab7c5e49b274fdc77b34c5cdb595b4305cfdb64ae011f7f1ee"
+        },
+        {
+          "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.41.0/oasdiff_1.41.0_linux_amd64.tar.gz",
+          "archive": "oasdiff_1.41.0_linux_amd64.tar.gz",
+          "sha256": "96365453163118e6503eb71742643d9ee67f91aedbaadd1a1ce9c6213e3b71c7"
+        },
+        {
+          "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.41.0/oasdiff_1.41.0_linux_arm64.tar.gz",
+          "archive": "oasdiff_1.41.0_linux_arm64.tar.gz",
+          "sha256": "8d4b8ddd467440885675db918e229ab8db330111c6428eb864e7eb766a7f4071"
+        }
+      ]
+    },
+    "postgres": {
+      "version": "17.12",
+      "tag": "postgres:17.12-alpine",
+      "image": "postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73"
+    },
+    "node": {
+      "version": "24.22.3",
+      "npmVersion": "11.19.1",
+      "url": "https://nodejs.org/dist/v24.22.3/node-v24.22.3-darwin-arm64.tar.gz",
+      "archive": "node-v24.22.3-darwin-arm64.tar.gz",
+      "sha256": "ff6e17d4874b76d272212b908cc020d6e815fba5a6c7eaaa06add725840307fd",
+      "platform": "darwin-arm64"
+    }
+  },
+  "sourceHashes": {
+    ".dockerignore": "94b98e688223f75033ff9dd207e5e7174ee8a812880f13d82763076c3f2d8883",
+    ".env.example": "89bd9c228ffab4eb7d289bc8c7a4ea7050309ca4bf09dc9ffa933c9e5e4f08aa",
+    ".gitignore": "b844df88aaac41e8ca00135b2b238c0f0ad4bd71df1602a610fa5f6958545b3d",
+    ".mvn/wrapper/maven-wrapper.properties": "bb0b8f16b2661c3676ed5a6a15f5b11d864460c4e77cfb50c583f54708f944e7",
+    "api/examples/orders-v1.json": "7715c12e5ac65657b5f6f6a3c8e234e677694008ab4b7f9313c7888b0aefbec0",
+    "api/nexus.openapi.json": "a21c6f5305c56cd8e19eb9de0d56078b39f8bca0ac243d1ce9637d5be679ee70",
+    "backend/README.md": "8640df120332e4a27334bd9055afd39ef7feb3375bbdfc673f024befe7f75a54",
+    "backend/pom.xml": "19a86ecc705e978193b4cb06e842a71c0e7b24811a0d04d127b1e1cb1f0732cf",
+    "backend/src/main/java/dev/nexus/NexusApplication.java": "8603202b6994abbf44c7626300f82309e4bfad4cb6b1db2d2072b9eaae60a6e9",
+    "backend/src/main/java/dev/nexus/config/NexusConfiguration.java": "d69a156f9bd8fee7c0e11ad8d70ee8089d41f7d0d37443dc3eb150167785a610",
+    "backend/src/main/java/dev/nexus/config/NexusProperties.java": "9a2e4284b11b0c0298309d811498010e3783c647314aac6957c9d4a58f3032fe",
+    "backend/src/main/java/dev/nexus/registry/RegistryController.java": "a65076647ed15795501a86343dbf15cbe74da179a832b8f564189252c43e5ef2",
+    "backend/src/main/java/dev/nexus/registry/RegistryFailure.java": "0a0c76ebc189ad45698dda1e9cb1a2e2565c69e5da7ddf1c2eafb46b30c4ce0c",
+    "backend/src/main/java/dev/nexus/registry/SpecificationValidator.java": "86e7e60eb2124d9d0f403dbc54a574eb2a70a0aa24d554545c7932a0cbb9e9a1",
+    "backend/src/main/java/dev/nexus/specification/OasdiffEngine.java": "1f335e0889279688c3e38d8eb5b217f2de1485e233dc21a74db11da6cf5675d3",
+    "backend/src/main/java/dev/nexus/specification/SpecProfile.java": "e0c2267113c5b03789584ff85b02a5291abd0c80ef2a49fe1c16ad26fdb355a0",
+    "backend/src/main/java/dev/nexus/system/SystemController.java": "d8bba8189c700eb2860d0650c60ca33a4f6f6d07ab0ccc4db543c83d806c8857",
+    "backend/src/main/java/dev/nexus/web/ApiExceptionHandler.java": "912ed14f46487de34bd4e8b856e908db3c755b629b66432017e46a97be611827",
+    "backend/src/main/java/dev/nexus/web/ApiProblem.java": "cfb065d40206b4c0322f9ec0fc0895e1f1f3e15e85fd98608f16725afff40f37",
+    "backend/src/main/java/dev/nexus/web/MutationProtectionFilter.java": "0c0dd95acaf33f770d8a9006f5adc3bedd624834ca301bacc6dedfc34074af9e",
+    "backend/src/main/java/dev/nexus/web/RequestIdFilter.java": "ebaa3c4cbcb8ef178e4f1483c7cbccf4eabac270bebca9281a6745c924d355c8",
+    "backend/src/main/resources/application.properties": "39d2caebc5c743dea4f7f31ac0e5ea27524ee3d55123d299acb9bb1f647cdd6e",
+    "backend/src/main/resources/db/migration/V1__platform_installation.sql": "ecd4e8bc637bd88e8cec1feb204b1aa53ef26d3357565fba2823f72d767b4ef7",
+    "backend/src/main/resources/db/migration/V2__registry.sql": "185f753b7baf95aee7e918247c0adb07ed531b12f36103b946c57221b46d2729",
+    "backend/src/test/java/dev/nexus/ConfigurationValidationTest.java": "c6fc4baf605b0449bca35c4862af086f0250403935bdef2ef2a72ce6631924ca",
+    "backend/src/test/java/dev/nexus/FoundationIntegrationTest.java": "722cbbe7600754614de57d7927406e92c40f6a738e0a2a6dca2825df1aef7850",
+    "backend/src/test/java/dev/nexus/RegistryIntegrationTest.java": "11a77871ca883a19cb24a79709a6abdbc33fd78a5c59fbdbe90d479322554b3c",
+    "infra/ContainerHealthcheck.java": "4f39da807de946b84b00580c09d58fe7ee23a7fcd082747807057feb6b194b17",
+    "infra/Dockerfile": "f8e6ddbe00f1758f1f843175ac5ef4869402972b281b55670e756b0733b75194",
+    "infra/README.md": "f846adbff64c9bf203c7d763aae9edd73856be00dbef0c53ffa5df508752a3a1",
+    "infra/compose.dev.yaml": "4fe07e13b9829351375b868caeb73268bfd4448df5edd75798d49f6b35c8ccda",
+    "infra/compose.yaml": "627a052cc6f2fde815495818eed886d98b467a073f45bf52cb201fc254b546f6",
+    "infra/images.lock.json": "0fd8b68aa34562090b5319667898f5406bcc55b131c175d8545b3df148c9f3dd",
+    "mvnw": "9802d1b208d425eb7137dc76943102ae03d21374ee3bdb4a5f18ed5ba2a4e354",
+    "mvnw.cmd": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c",
+    "pom.xml": "257e4c3d8af3a3ae56fad41e7e32b07b4ea10a215f2b5cefb71e8d36940ce48d",
+    "scripts/bootstrap-local.py": "82028bae4bc1703e46c3a38b1a452b050b5e0828a28d907cfdc925bf1aaa9a38",
+    "scripts/bootstrap-phase1.py": "912b8845f0df415a07b7ef6b44a95052b0ae867cafbcb6ae811e01e31ff77148",
+    "scripts/dev.py": "1a9e81263f79221757063495557ccf5dce72e9f358848dec028a38ce929ac751",
+    "scripts/dev.sh": "4ae5455b5c88c3886995addbef8bb4097b60120a02a061ea0cec9f3c6ffeab35",
+    "scripts/local-env.sh": "990556cfcbb3e79c184bb9d1ee03df471ae12708bb06cea700b2bc749aa6f7ed",
+    "scripts/mvn-local.sh": "b74d9f3af6207d4bc93b2b2b3d194a5839a5de7045a2b2f09c4212e4064ac3dc",
+    "scripts/mvn-phase1.sh": "af85e2de9dbbb4077e12236b6a3eb714b9afa1b8b7adc0a67553c2982853e358",
+    "scripts/npm-local.sh": "8655f49548300a50523af47cc8b2acae4942237af919757ae4e5c6ab33908016",
+    "scripts/toolchain-env.sh": "bd29c27a77a9362433bf341db5e4957a3deb63c104535da04d36a3e13bd570be",
+    "scripts/verify-phase1.py": "e85c31fab56605511d9666f75cf1792d6a2ae0b3d0c82e8f25a4775667e06be7",
+    "scripts/verify-phase1.sh": "605023e351aa213bbec1f8ce3d14a9d57b64f7ac583faf4a63fbbfc202bc7988",
+    "scripts/verify-phase2.py": "c9de325617a21cce96f0938265ee5675fdd016eae77737224827cad551240135",
+    "scripts/verify-phase2.sh": "17de9c518ea28df60d012c40740b987dadc2ea5d0f26843a99c66a928d09fe4a",
+    "scripts/verify-phase3.py": "a5e826da5ea27c2d358710ff9109c718e23285c1901d3ec6a820906dd08398ba",
+    "scripts/verify-phase3.sh": "51b1b669bf23c977545c5fb676a7e8b409843a5195ce47f485b4a42d98ddcdb0",
+    "tests/browser/README.md": "d143d6df19d88fd7703132463f599575f8794d0f8759fb54831fb0f1ec7e7089",
+    "tests/browser/package-lock.json": "5936bf29b44be88284e918eeda7876baf1c28f502673e76b9caa3574321af19b",
+    "tests/browser/package.json": "49daa216a258acf5b39689ab3db14b6f45f9455c2be8b71add929b4d69f92f28",
+    "tests/browser/phase2.mjs": "07ced899d5c42aae489b88892a1b39fe8a2581b9f46975c30ae7ca1f3b6c319c",
+    "tests/local/test_dev.py": "c50ce2bfedf3fe96377c086ad332997e29bdd27075d9eb3a5decea009619b032",
+    "tools/toolchain-lock.json": "dba7fec1b41ba699b9324fccc65f53ad5b447ae9331273a8764b7be84d6f6760",
+    "web/.gitignore": "e6ac8b3ee056d192c7cbdb60dea24c8400b3cc4b3a3519b55c50d360fe802828",
+    "web/.npmrc": "70ff5f1350d231f2e010e6abb9c7f9d5e3e4a75c709331731b9c317634f5113f",
+    "web/README.md": "7bff350a07a849b46a087033c953a300750207bfa56b6b4440a587ae59616561",
+    "web/index.html": "2d10d5543ba3738c5fa59c01b379ec30f269d9ed57668f19513832d6056312b8",
+    "web/package-lock.json": "12d483c2f49b27f9aefa973707b4611ec2652f8a60971caef9917d5951754230",
+    "web/package.json": "6111d2428240b3a4838e6120264468f5d43a97457c0f5924ca655b82130f2745",
+    "web/src/App.test.tsx": "5bf226a90917b93a9eee5d838150ec678fa27ec3ce178e129d32ab4d3b7e92dc",
+    "web/src/App.tsx": "7093b2f98eb00f8b022e424dc47435127ae47e57cdf06d5a7853bda16bf70218",
+    "web/src/api.ts": "dc2fcb1e4c37a2a127e2862dde01b3837235ab9f5ca2b9ee435c55913b1abb6a",
+    "web/src/main.tsx": "055735c1f2a805ceeca8a1376b884c7a8ae1b9d69ad42753b2d23b4e277bfebb",
+    "web/src/styles.css": "36420fd242d4d1e17fc0c15f4699fa7f434fd220595c76bdbb70ecdb82c813de",
+    "web/src/test/setup.ts": "8fec89d69677fad9717bef0806dcce7343d3e4e5e2a404332824551072aed2fc",
+    "web/tsconfig.json": "217b6a9d06f747c340bba9cbe8ea309cd572646d180e901ac69d6139d8b00964",
+    "web/vite.config.ts": "a567c48f8f609cfbe7af83401d0149b4806a311bd89635f0532a52aad50ef104",
+    "web/vitest.config.ts": "cef7c04c58c792fb38a8e97ecf2c63f8fa1562dc67da84bb6939e3e7ff488099"
+  },
+  "cleanup": "PASS",
+  "finishedAt": "2026-11-29T01:08:04.164007+00:00",
+  "browser": {
+    "status": "PASS",
+    "startedAt": "2026-11-29T01:07:46.468Z",
+    "baseUrl": "http://127.0.0.1:53627",
+    "browser": "Chromium",
+    "checks": [
+      {
+        "name": "real-backend-response",
+        "status": "PASS",
+        "installationId": "4c75aefc-b4d3-42dc-81d0-cf074d81dc8e"
+      },
+      {
+        "name": "desktop-live-status-and-installation",
+        "status": "PASS"
+      },
+      {
+        "name": "refresh-uses-real-backend",
+        "status": "PASS"
+      },
+      {
+        "name": "mobile-layout-without-horizontal-overflow",
+        "status": "PASS",
+        "width": {
+          "viewport": 390,
+          "document": 390,
+          "body": 390
+        }
+      },
+      {
+        "name": "http-503-shows-unverified-state-and-request-id",
+        "status": "PASS"
+      },
+      {
+        "name": "retry-recovers-to-real-backend",
+        "status": "PASS"
+      },
+      {
+        "name": "no-unexpected-javascript-or-console-errors",
+        "status": "PASS"
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "Desktop live workspace at 1440 by 960",
+        "path": "work/evidence/phase3/20261129T010707Z-74c8c8/browser/desktop.png",
+        "sha256": "91416e24e24ebdbe84ea72526960b383301bc9b6f2640cdf072d15c0bbcc1e9a"
+      },
+      {
+        "label": "Mobile live workspace at 390 by 844",
+        "path": "work/evidence/phase3/20261129T010707Z-74c8c8/browser/mobile.png",
+        "sha256": "36d3819f7dc0df958b9fd31bc037f4a472710df91a00b286a171d5bd2bfc4907"
+      },
+      {
+        "label": "Controlled unavailable state",
+        "path": "work/evidence/phase3/20261129T010707Z-74c8c8/browser/unavailable.png",
+        "sha256": "e585c7dd32967c80edb9d90b57d89a131bdad1b6ed4ead6088d61ca07ba708d5"
+      }
+    ],
+    "unexpectedErrors": [],
+    "browserVersion": "159.0.8154.6",
+    "installationId": "4c75aefc-b4d3-42dc-81d0-cf074d81dc8e",
+    "finishedAt": "2026-11-29T01:07:47.633Z"
+  },
+  "frontendTests": {
+    "tests": 4,
+    "failures": 0
+  },
+  "launcherTests": {
+    "tests": 4,
+    "failures": 0
+  },
+  "upgrade": {
+    "system": {
+      "name": "Nexus",
+      "version": "0.1.0",
+      "status": "UP",
+      "installationId": "dbac37ea-cd45-4b78-ac6c-c81c8d2d7a9e",
+      "startedAt": "2026-11-29T01:08:29.758700836Z",
+      "database": {
+        "status": "UP"
+      },
+      "schemaVersion": "2"
+    },
+    "matchesVerifiedImage": true,
+    "preservedInstallation": true
+  },
+  "promotedAdapterMatchesSpike": true
+}

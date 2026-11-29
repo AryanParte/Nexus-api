@@ -1,0 +1,22 @@
+# The production image only needs application source and build inputs.
+work/
+spikes/
+outputs/
+docs/
+scripts/
+.git/
+**/.git/
+**/target/
+**/node_modules/
+**/dist/
+**/coverage/
+**/test-results/
+**/playwright-report/
+**/__pycache__/
+.env
+.env.*
+**/.env
+**/.env.*
+*.log
+**/*.log
+.DS_Store

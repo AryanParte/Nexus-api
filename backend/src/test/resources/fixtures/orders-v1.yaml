@@ -1,0 +1,52 @@
+openapi: 3.0.4
+info:
+  title: Orders
+  version: 1.0.0
+paths:
+  /orders/{id}:
+    get:
+      operationId: getOrder
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: state
+          in: query
+          schema:
+            type: string
+            enum: [PAID, SHIPPED]
+      responses:
+        '200':
+          description: An order
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+components:
+  schemas:
+    Order:
+      type: object
+      required: [id, status, totalCents, currency]
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+          enum: [PAID, SHIPPED]
+        totalCents:
+          type: integer
+          format: int64
+        currency:
+          type: string
+        note:
+          type: string
+        deprecated:
+          type: boolean
+      example:
+        id: '42'
+        status: PAID
+        totalCents: 1299
+        currency: USD
+        deprecated: true

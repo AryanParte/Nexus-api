@@ -1,0 +1,48 @@
+{
+  "java": {
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+    "sha256": "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b",
+    "archive": "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+    "platform": "darwin-arm64",
+    "version": "25.0.5.1+2-LTS"
+  },
+  "maven": {
+    "version": "3.9.11",
+    "url": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.11/apache-maven-3.9.11-bin.tar.gz",
+    "sha512": "bcfe4fe305c962ace56ac7b5fc7a08b87d5abd8b7e89027ab251069faebee516b0ded8961445d6d91ec1985dfe30f8153268843c89aa392733d1a3ec956c9978",
+    "archive": "apache-maven-3.9.11-bin.tar.gz"
+  },
+  "oasdiff": {
+    "version": "1.41.0",
+    "assets": [
+      {
+        "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.41.0/oasdiff_1.41.0_darwin_all.tar.gz",
+        "archive": "oasdiff_1.41.0_darwin_all.tar.gz",
+        "sha256": "0452671a98a290ab7c5e49b274fdc77b34c5cdb595b4305cfdb64ae011f7f1ee"
+      },
+      {
+        "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.41.0/oasdiff_1.41.0_linux_amd64.tar.gz",
+        "archive": "oasdiff_1.41.0_linux_amd64.tar.gz",
+        "sha256": "96365453163118e6503eb71742643d9ee67f91aedbaadd1a1ce9c6213e3b71c7"
+      },
+      {
+        "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.41.0/oasdiff_1.41.0_linux_arm64.tar.gz",
+        "archive": "oasdiff_1.41.0_linux_arm64.tar.gz",
+        "sha256": "8d4b8ddd467440885675db918e229ab8db330111c6428eb864e7eb766a7f4071"
+      }
+    ]
+  },
+  "postgres": {
+    "version": "17.12",
+    "tag": "postgres:17.12-alpine",
+    "image": "postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73"
+  },
+  "node": {
+    "version": "24.22.3",
+    "npmVersion": "11.19.1",
+    "url": "https://nodejs.org/dist/v24.22.3/node-v24.22.3-darwin-arm64.tar.gz",
+    "archive": "node-v24.22.3-darwin-arm64.tar.gz",
+    "sha256": "ff6e17d4874b76d272212b908cc020d6e815fba5a6c7eaaa06add725840307fd",
+    "platform": "darwin-arm64"
+  }
+}

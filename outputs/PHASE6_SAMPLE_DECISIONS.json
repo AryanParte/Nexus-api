@@ -1,0 +1,249 @@
+{
+  "normal": {
+    "id": "cbcc90cc-decc-4a28-b0dd-6cce3dae7045",
+    "action": "RELEASE",
+    "decision": "ALLOW",
+    "policyVersion": "nexus-release-v1",
+    "engineVersion": "1.41.0",
+    "structuralPolicyVersion": "nexus-conservative-v1",
+    "normalizationVersion": "nexus-oas30-normalization-v1",
+    "verifierVersion": "4.6.15",
+    "registryEpoch": 21,
+    "providerImageId": "sha256:df5f43e95b48225d72db8388ea27e9b0a3ecc8bc7da2c7ff2668aed7859b4397",
+    "configurationHash": "dc47d09de36d18ffe39f5a052c580838e4824e518fa1ba4170a7bd08a93dbb2b",
+    "manifest": {
+      "34ed17aa-36d2-40d0-a173-8f94ac32f4ad": "91f391e6-138a-4bc6-b876-6a77aaff15a3"
+    },
+    "manifestHash": "c8f50b505f46404ba22eea902d99771255f1549a200405174f4f7f0a2c176d6a",
+    "retireLineIds": [],
+    "requiredChecks": [
+      {
+        "candidateHash": "d69a7ad447f877236e0340401c8a5662a77ce9aed98c1a12d1fd43a8e7e0e51a",
+        "baselineHash": "d69a7ad447f877236e0340401c8a5662a77ce9aed98c1a12d1fd43a8e7e0e51a",
+        "candidateId": "91f391e6-138a-4bc6-b876-6a77aaff15a3",
+        "baselineId": "91f391e6-138a-4bc6-b876-6a77aaff15a3"
+      },
+      {
+        "lineAction": "NEW_LINE",
+        "protectedBindings": [
+          {
+            "id": "521c1958-c77a-41d0-8d27-7532bbbc7a54",
+            "consumer_id": "439da62e-c730-4157-88be-4771edda4a0b",
+            "line_id": "34ed17aa-36d2-40d0-a173-8f94ac32f4ad",
+            "status": "ACTIVE",
+            "revision": 2,
+            "required_contract_id": "9b43d94a-88e1-4774-aba0-952ad9a1d3a4",
+            "requiredContract": {
+              "id": "9b43d94a-88e1-4774-aba0-952ad9a1d3a4",
+              "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+              "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+            }
+          },
+          {
+            "id": "99877c22-03e6-49be-8d2a-bc64dd9e86d1",
+            "consumer_id": "55a1421f-40b2-4e90-80d4-24b200239c53",
+            "line_id": "34ed17aa-36d2-40d0-a173-8f94ac32f4ad",
+            "status": "ACTIVE",
+            "revision": 2,
+            "required_contract_id": "1357daeb-af1a-43fb-93a2-70e997a8ad0b",
+            "requiredContract": {
+              "id": "1357daeb-af1a-43fb-93a2-70e997a8ad0b",
+              "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+              "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+            }
+          }
+        ],
+        "lineId": "34ed17aa-36d2-40d0-a173-8f94ac32f4ad"
+      }
+    ],
+    "reasons": [],
+    "request": {
+      "id": "cbcc90cc-decc-4a28-b0dd-6cce3dae7045",
+      "action": "RELEASE",
+      "providerImageId": "sha256:df5f43e95b48225d72db8388ea27e9b0a3ecc8bc7da2c7ff2668aed7859b4397",
+      "configurationHash": "dc47d09de36d18ffe39f5a052c580838e4824e518fa1ba4170a7bd08a93dbb2b",
+      "surfaces": [
+        {
+          "lineId": "34ed17aa-36d2-40d0-a173-8f94ac32f4ad",
+          "revisionId": "91f391e6-138a-4bc6-b876-6a77aaff15a3",
+          "analysisIds": [
+            "da1f41e4-4333-4d6a-9bee-c96a7358a7d0"
+          ],
+          "verificationIds": [
+            "f10d5510-eeea-421c-9f8a-9f5ac85e7cca"
+          ]
+        }
+      ],
+      "retireLineIds": []
+    },
+    "activationCompleted": false
+  },
+  "removed-money": {
+    "id": "b6ddc2d2-8f59-44c5-a76f-dc7d061ea630",
+    "action": "RELEASE",
+    "decision": "BLOCK",
+    "policyVersion": "nexus-release-v1",
+    "engineVersion": "1.41.0",
+    "structuralPolicyVersion": "nexus-conservative-v1",
+    "normalizationVersion": "nexus-oas30-normalization-v1",
+    "verifierVersion": "4.6.15",
+    "registryEpoch": 21,
+    "providerImageId": "sha256:df5f43e95b48225d72db8388ea27e9b0a3ecc8bc7da2c7ff2668aed7859b4397",
+    "configurationHash": "b8b4e9cd4ad3d7c1df47a9d982f50707b173b24ab9335e888ca251a11db5b48d",
+    "manifest": {
+      "34ed17aa-36d2-40d0-a173-8f94ac32f4ad": "dbe942ed-5a5f-4ee7-b8c8-d58d46c14ac5"
+    },
+    "manifestHash": "72fcb8bb69fa94c10eeab263e1f5bec6c828b1d217940c975b856f122ed6cd19",
+    "retireLineIds": [],
+    "requiredChecks": [
+      {
+        "candidateHash": "dac896445a143869f69182b06d552a88352e3a99c6dd648ef251e33201543b85",
+        "baselineHash": "dac896445a143869f69182b06d552a88352e3a99c6dd648ef251e33201543b85",
+        "candidateId": "dbe942ed-5a5f-4ee7-b8c8-d58d46c14ac5",
+        "baselineId": "dbe942ed-5a5f-4ee7-b8c8-d58d46c14ac5"
+      },
+      {
+        "lineAction": "NEW_LINE",
+        "protectedBindings": [
+          {
+            "id": "521c1958-c77a-41d0-8d27-7532bbbc7a54",
+            "consumer_id": "439da62e-c730-4157-88be-4771edda4a0b",
+            "line_id": "34ed17aa-36d2-40d0-a173-8f94ac32f4ad",
+            "status": "ACTIVE",
+            "revision": 2,
+            "required_contract_id": "9b43d94a-88e1-4774-aba0-952ad9a1d3a4",
+            "requiredContract": {
+              "id": "9b43d94a-88e1-4774-aba0-952ad9a1d3a4",
+              "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+              "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+            }
+          },
+          {
+            "id": "99877c22-03e6-49be-8d2a-bc64dd9e86d1",
+            "consumer_id": "55a1421f-40b2-4e90-80d4-24b200239c53",
+            "line_id": "34ed17aa-36d2-40d0-a173-8f94ac32f4ad",
+            "status": "ACTIVE",
+            "revision": 2,
+            "required_contract_id": "1357daeb-af1a-43fb-93a2-70e997a8ad0b",
+            "requiredContract": {
+              "id": "1357daeb-af1a-43fb-93a2-70e997a8ad0b",
+              "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+              "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+            }
+          }
+        ],
+        "lineId": "34ed17aa-36d2-40d0-a173-8f94ac32f4ad"
+      }
+    ],
+    "reasons": [
+      {
+        "code": "TRUSTED_CONTRACT_EVIDENCE_REQUIRED",
+        "detail": "34ed17aa-36d2-40d0-a173-8f94ac32f4ad"
+      }
+    ],
+    "request": {
+      "id": "b6ddc2d2-8f59-44c5-a76f-dc7d061ea630",
+      "action": "RELEASE",
+      "providerImageId": "sha256:df5f43e95b48225d72db8388ea27e9b0a3ecc8bc7da2c7ff2668aed7859b4397",
+      "configurationHash": "b8b4e9cd4ad3d7c1df47a9d982f50707b173b24ab9335e888ca251a11db5b48d",
+      "surfaces": [
+        {
+          "lineId": "34ed17aa-36d2-40d0-a173-8f94ac32f4ad",
+          "revisionId": "dbe942ed-5a5f-4ee7-b8c8-d58d46c14ac5",
+          "analysisIds": [
+            "79fb165f-a3c8-4ca1-aaf8-82fc1b2cd591"
+          ],
+          "verificationIds": [
+            "e25e246e-ffb3-409c-9c7d-3621f78b358d"
+          ]
+        }
+      ],
+      "retireLineIds": []
+    },
+    "activationCompleted": false
+  },
+  "wrong-type": {
+    "id": "c6f8e642-d54e-4cfe-923d-4b82037e5219",
+    "action": "RELEASE",
+    "decision": "BLOCK",
+    "policyVersion": "nexus-release-v1",
+    "engineVersion": "1.41.0",
+    "structuralPolicyVersion": "nexus-conservative-v1",
+    "normalizationVersion": "nexus-oas30-normalization-v1",
+    "verifierVersion": "4.6.15",
+    "registryEpoch": 21,
+    "providerImageId": "sha256:df5f43e95b48225d72db8388ea27e9b0a3ecc8bc7da2c7ff2668aed7859b4397",
+    "configurationHash": "34ba2ce4217aa5c0abb8bfa86a89d8c5b3ccf54b634ac29c3ceb9a2b3a6c7f27",
+    "manifest": {
+      "34ed17aa-36d2-40d0-a173-8f94ac32f4ad": "91f391e6-138a-4bc6-b876-6a77aaff15a3"
+    },
+    "manifestHash": "c8f50b505f46404ba22eea902d99771255f1549a200405174f4f7f0a2c176d6a",
+    "retireLineIds": [],
+    "requiredChecks": [
+      {
+        "candidateHash": "d69a7ad447f877236e0340401c8a5662a77ce9aed98c1a12d1fd43a8e7e0e51a",
+        "baselineHash": "d69a7ad447f877236e0340401c8a5662a77ce9aed98c1a12d1fd43a8e7e0e51a",
+        "candidateId": "91f391e6-138a-4bc6-b876-6a77aaff15a3",
+        "baselineId": "91f391e6-138a-4bc6-b876-6a77aaff15a3"
+      },
+      {
+        "lineAction": "NEW_LINE",
+        "protectedBindings": [
+          {
+            "id": "521c1958-c77a-41d0-8d27-7532bbbc7a54",
+            "consumer_id": "439da62e-c730-4157-88be-4771edda4a0b",
+            "line_id": "34ed17aa-36d2-40d0-a173-8f94ac32f4ad",
+            "status": "ACTIVE",
+            "revision": 2,
+            "required_contract_id": "9b43d94a-88e1-4774-aba0-952ad9a1d3a4",
+            "requiredContract": {
+              "id": "9b43d94a-88e1-4774-aba0-952ad9a1d3a4",
+              "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+              "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+            }
+          },
+          {
+            "id": "99877c22-03e6-49be-8d2a-bc64dd9e86d1",
+            "consumer_id": "55a1421f-40b2-4e90-80d4-24b200239c53",
+            "line_id": "34ed17aa-36d2-40d0-a173-8f94ac32f4ad",
+            "status": "ACTIVE",
+            "revision": 2,
+            "required_contract_id": "1357daeb-af1a-43fb-93a2-70e997a8ad0b",
+            "requiredContract": {
+              "id": "1357daeb-af1a-43fb-93a2-70e997a8ad0b",
+              "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+              "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+            }
+          }
+        ],
+        "lineId": "34ed17aa-36d2-40d0-a173-8f94ac32f4ad"
+      }
+    ],
+    "reasons": [
+      {
+        "code": "TRUSTED_CONTRACT_EVIDENCE_REQUIRED",
+        "detail": "34ed17aa-36d2-40d0-a173-8f94ac32f4ad"
+      }
+    ],
+    "request": {
+      "id": "c6f8e642-d54e-4cfe-923d-4b82037e5219",
+      "action": "RELEASE",
+      "providerImageId": "sha256:df5f43e95b48225d72db8388ea27e9b0a3ecc8bc7da2c7ff2668aed7859b4397",
+      "configurationHash": "34ba2ce4217aa5c0abb8bfa86a89d8c5b3ccf54b634ac29c3ceb9a2b3a6c7f27",
+      "surfaces": [
+        {
+          "lineId": "34ed17aa-36d2-40d0-a173-8f94ac32f4ad",
+          "revisionId": "91f391e6-138a-4bc6-b876-6a77aaff15a3",
+          "analysisIds": [
+            "237b5490-d957-44a7-ac96-1e37471147cf"
+          ],
+          "verificationIds": [
+            "7afaac30-8e74-4d89-b120-078f5d7b24fd"
+          ]
+        }
+      ],
+      "retireLineIds": []
+    },
+    "activationCompleted": false
+  }
+}

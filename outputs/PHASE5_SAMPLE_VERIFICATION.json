@@ -1,0 +1,72 @@
+{
+  "structuralDecision": "ALLOW",
+  "verification": {
+    "id": "25c6365b-3004-4b66-a59f-bcc13ec9ee49",
+    "lineId": "38f2af6a-9c23-4427-a5d2-93c53b025203",
+    "status": "FAIL",
+    "evidenceTrust": "LOCAL_RUNNER_ATTESTATION",
+    "nativeEvidence": {
+      "kind": "local-pact-verification",
+      "status": "FAIL",
+      "outcomes": [
+        {
+          "status": "PASS",
+          "consumer": "fulfillment-worker",
+          "interaction": "fulfillment reads order 42 dispatch status"
+        },
+        {
+          "status": "FAIL",
+          "consumer": "invoice-worker",
+          "failureType": "AssertionError",
+          "interaction": "invoice reads order 42 money",
+          "failureMessage": "invoice-worker - Upon invoice reads order 42 money \nFailures:\n\n1) Verifying a pact between invoice-worker and OrdersProvider - invoice reads order 42 money has a matching body\n\n    1.1) body: $.totalCents Expected 'not-a-number' (String) to be an integer\n\n"
+        }
+      ],
+      "contracts": [
+        {
+          "file": "fulfillment-worker-OrdersProvider.json",
+          "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+          "consumer": "fulfillment-worker",
+          "interactions": 1
+        },
+        {
+          "file": "invoice-worker-OrdersProvider.json",
+          "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+          "consumer": "invoice-worker",
+          "interactions": 1
+        }
+      ],
+      "recordedAt": "2026-11-29T01:26:05.746969Z",
+      "javaVersion": "25.0.5.1",
+      "pactVersion": "4.6.15",
+      "providerUrl": "http://127.0.0.1:55403",
+      "junitVersion": "5.12.2",
+      "providerName": "OrdersProvider",
+      "providerIdentity": "sha256:07f2c5a6110ecdd1bd0f5503c386eaef38766484c2f599c8fe7fdd9c0d53dbd1@34ba2ce4217aa5c0abb8bfa86a89d8c5b3ccf54b634ac29c3ceb9a2b3a6c7f27",
+      "passedInteractions": 1,
+      "executedInteractions": 2,
+      "expectedInteractions": 2
+    },
+    "providerImageId": "sha256:07f2c5a6110ecdd1bd0f5503c386eaef38766484c2f599c8fe7fdd9c0d53dbd1",
+    "configurationHash": "34ba2ce4217aa5c0abb8bfa86a89d8c5b3ccf54b634ac29c3ceb9a2b3a6c7f27",
+    "releaseAuthorized": false,
+    "selectedContracts": [
+      {
+        "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+        "bindingId": "b4dfe0b3-9ec8-4df6-86b9-60cf6ab4b06e",
+        "contractId": "dd31331a-6545-4acb-be5c-f1f29b444170",
+        "bindingStatus": "ACTIVE",
+        "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+        "bindingRevision": 1
+      },
+      {
+        "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+        "bindingId": "74efb8c7-ac2e-47f1-80c5-6b33440a883e",
+        "contractId": "b9dc5bc3-51a7-4161-a245-b04e3d0e26dd",
+        "bindingStatus": "ACTIVE",
+        "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+        "bindingRevision": 1
+      }
+    ]
+  }
+}

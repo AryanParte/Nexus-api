@@ -1,0 +1,53 @@
+openapi: 3.0.3
+info:
+  title: Nexus Phase 1 Integration Probe
+  version: 0.1.0
+  description: A small API used solely to validate Java client generation and actual HTTP integration.
+servers:
+  - url: http://127.0.0.1:18081
+paths:
+  /spike/health:
+    get:
+      operationId: getHealth
+      tags: [Probe]
+      responses:
+        '200':
+          description: The Java HTTP application is running.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /spike/database:
+    get:
+      operationId: getDatabaseProbe
+      tags: [Probe]
+      responses:
+        '200':
+          description: A real PostgreSQL query succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatabaseProbe'
+        '503':
+          description: PostgreSQL is unavailable or the database probe is not configured.
+components:
+  schemas:
+    Health:
+      type: object
+      required: [status, javaVersion]
+      properties:
+        status:
+          type: string
+        javaVersion:
+          type: string
+    DatabaseProbe:
+      type: object
+      required: [status, databaseVersion, probeValue]
+      properties:
+        status:
+          type: string
+        databaseVersion:
+          type: string
+        probeValue:
+          type: integer
+          format: int32

@@ -67,7 +67,7 @@ Backend-specific pool, timeout, upload, and allowed-origin settings are document
 
 Unsafe HTTP methods require `X-Nexus-Request: 1`, an allowed `Origin` when present, a concrete JSON or multipart media type, and a known `Content-Length` within the configured limit. Unknown-length/chunked mutations return 411; oversized declared lengths return 413. Registry mutations are available in Phase 3; see [registry guide](registry.md) for bounded uploads, immutable revisions, and validation.
 
-The application logs structured request IDs, status, method, and duration without request bodies, query strings, or credentials. Only Actuator health is exposed. `/actuator/health/liveness` is independent of the database; `/actuator/health/readiness` includes it. `/api/v1/system` queries PostgreSQL on each request and returns a safe 503 on failure.
+The application logs structured request IDs, status, method, and duration without request bodies, query strings, or credentials. Only Actuator health and Prometheus metrics are exposed. `/actuator/health/liveness` is independent of the database; `/actuator/health/readiness` includes it. `/api/v1/system` queries PostgreSQL on each request and returns a safe 503 on failure.
 
 ## Build and verification
 
@@ -80,15 +80,15 @@ The application logs structured request IDs, status, method, and duration withou
 
 Build the frontend first so its assets are packaged into `backend/target/nexus-backend-0.1.0-SNAPSHOT.jar`. Maven tests need Docker: a missing Docker runtime fails instead of silently skipping database integration tests. The Unix Maven wrapper uses the bootstrapped JDK when available and keeps its distribution/dependency cache under `work/m2/`. The unmodified Windows wrapper is not part of the verified host workflow.
 
-For complete Phase 8 acceptance:
+For complete current acceptance:
 
 ```sh
-./scripts/verify-phase9.sh
+./scripts/verify.sh
 ```
 
 The command installs locked npm dependencies and local Chromium if missing, runs the tests, then creates a uniquely named `nexus-check-*` project on an available loopback port. Only this disposable project's containers/network/volume are removed at the end. No Git command is used. A failed prerequisite or check produces a nonzero exit code and a failed evidence report; it cannot count as a pass.
 
-Each run writes logs, a machine-readable report, hashes of relevant source files, resolved backend dependencies, runtime image identity, and browser screenshots under `work/evidence/phase9/<run>/`. Browser checks verify the actual served production UI, desktop/mobile layout, refresh/details, and error/retry states. The controlled browser 503 is distinct from the real database outage/recovery checks in the Compose workflow.
+Each run writes logs, a machine-readable report, hashes of relevant source files, resolved backend dependencies, runtime image identity, and browser screenshots under `work/evidence/phase11/<run>/`. Browser checks verify the actual served production UI, desktop/mobile layout, refresh/details, and error/retry states. The controlled browser 503 is distinct from the real database outage/recovery checks in the Compose workflow.
 
 Focused commands:
 
@@ -110,19 +110,19 @@ docker compose --env-file .env -p nexus-local -f infra/compose.yaml down --volum
 ./scripts/dev.sh up
 ```
 
-This deletes `nexus-local_postgres_data`, including the installation identity and any future registered data. Do not use global Docker prune commands. Retain `.env` unless deliberately replacing credentials for the new volume.
+This deletes `nexus-local_postgres_data`, including the installation identity and registered data. Do not use global Docker prune commands. Retain `.env` unless deliberately replacing credentials for the new volume.
 
 If startup fails, use `./scripts/dev.sh status` and `./scripts/dev.sh logs`. A password mismatch often indicates an existing volume initialized with different credentials. Restore the original `.env` or intentionally reset only disposable data. A busy 9080 port can be changed with `NEXUS_HTTP_PORT` in `.env`; a busy 5173 port makes Vite fail clearly rather than silently move.
 
 If host tests cannot find Docker, ensure Docker is running and `docker context show` selects the intended daemon. The helpers derive `DOCKER_HOST` from that context when it is not explicitly set. If Java/Node versions are wrong, run the bootstrap and use the helpers rather than global binaries. For a failed verification run, start with its `report.json` and the log named in the failing check.
 
-Full Windows/Linux host development and deployment outside the local machine remain unverified. Database-backed status is the current observability surface; Prometheus/Grafana and API usage data are later work.
+Full Windows/Linux host development and deployment outside the local machine remain unverified. Database-backed status, bounded Micrometer metrics, and the local Prometheus/Grafana dashboards are implemented.
 
 Compatibility analysis and report semantics are documented in [compatibility.md](compatibility.md). Migration V3 adds immutable analysis records; do not modify applied V1/V2/V3 migrations.
 
 Phase 5 adds immutable Pact contracts and verification evidence through migration V4. See [contracts.md](contracts.md). The root Maven aggregator also builds/tests the independently managed example consumer/verifier and provider modules.
 
-Phase 6 migration V5 adds release decisions, required contract pins, fenced reservations, published baselines, and an immutable event journal. Do not edit applied migrations V1–V5. [Release policy and recovery](releases.md) documents the privileged runner endpoints, conservative registration freeze, idempotency, and explicit recovery. Automated provider activation remains Phase 10.
+Phase 6 migration V5 adds release decisions, required contract pins, fenced reservations, published baselines, and an immutable event journal. Do not edit applied migrations V1–V5. [Release policy and recovery](releases.md) documents the privileged runner endpoints, conservative registration freeze, idempotency, and explicit recovery. The fixed host runner implements automated provider activation and explicit recovery; see [demo.md](demo.md).
 
 Phase 7 adds `sdk/java` and `examples/sdk-usage` to the Maven reactor without changing the database schema. See [the Java SDK guide](sdk.md) for deterministic regeneration, independent builds, real HTTP usage, and error handling. The full verifier executes the example on its disposable stack; standalone example runs create draft registry data on the selected instance.
 
@@ -130,8 +130,8 @@ Phase 8 adds the functional management interface and bounded release history rea
 
 ## Monitoring
 
-Run `./scripts/monitor.sh up` for the optional local Prometheus/Grafana stack and independent reference-provider sandbox. `./scripts/monitor.sh traffic` records a bounded real workload. `./scripts/monitor.sh down` removes only monitoring containers and preserves volumes. See [monitoring.md](monitoring.md) for ports, logs, metric definitions, and measured verification. The full Phase 9 verifier includes the prior phase regressions and uses its own disposable resources.
+Run `./scripts/monitor.sh up` for the optional local Prometheus/Grafana stack and independent reference-provider sandbox. `./scripts/monitor.sh traffic` records a bounded real workload. `./scripts/monitor.sh down` removes only monitoring containers and preserves volumes. See [monitoring.md](monitoring.md) for ports, logs, metric definitions, and measured verification. The current full verifier includes these monitoring regressions and uses its own disposable resources.
 
 ## Phase 10 release demo
 
-Use `./scripts/verify-phase10.sh` for the current full suite. It adds the real fixed deployment runner and CLI scenario to the Phase 9 checks, with isolated `nexus-check-p10-*` resources and logs in `work/evidence/phase10/`. Use `./scripts/demo.sh up`, `seed`, and `scenario` for a persistent independent installation. See [demo.md](demo.md) and [migration.md](migration.md).
+Use `./scripts/verify.sh` for the current full suite. It adds the real fixed deployment runner and CLI scenario to the Phase 9 checks, with isolated `nexus-check-p11-*` resources and logs in `work/evidence/phase11/`. Use `./scripts/demo.sh up`, `seed`, and `scenario` for a persistent independent installation. See [demo.md](demo.md) and [migration.md](migration.md).

@@ -84,10 +84,12 @@ An explicit reset deletes only this owned demo's containers, volumes, and runner
 ./scripts/demo.sh reset --confirm-reset nexus-demo
 ```
 
-Run `./scripts/verify-phase10.sh` for full isolated acceptance: existing backend/SDK/interface/monitoring checks plus real activation, rejected replacement, actual CLI scenario/repeat, migration, gated restore, interruption/backend restart, failed activation, fresh-process recovery, measured version traffic, and browser evidence. Raw output lives in `work/evidence/phase10/<run>/`. Disposable runtimes are removed on completion; their reports describe observed historical checks, not a currently running deployment.
+Run `./scripts/verify.sh` for full isolated acceptance: existing backend/SDK/interface/monitoring checks plus real activation, rejected replacement, actual CLI scenario/repeat, migration, gated restore, interruption/backend restart, failed activation, fresh-process recovery, measured version traffic, and browser evidence. Raw output lives in `work/evidence/phase11/<run>/`. Disposable runtimes are removed on completion; their reports describe observed historical checks, not a currently running deployment.
 
 ## Trust and limitations
 
 The runner inspects Docker image ID, full environment/default command, read-only mounts, loopback binding, health, and the provider's declared routing manifest before admitting evidence and completing activation. Selected contracts execute against that exact candidate. The provider enforces fixed v1/coexist profiles; legacy routes and test delay/error controls are disabled for managed releases. The manifest links immutable specifications to fixed implemented routes, but is not a proof of every response conforming to the spec.
 
 The private runner credential authenticates a trusted local caller. Nexus checks evidence consistency, current registry epoch, and required coverage; it cannot independently attest that Docker/Pact executed. A local credential holder or Docker/database owner remains trusted. There is no signed provenance, distributed runner coordination, arbitrary-provider support, automatic canary routing, or public hosting claim.
+
+The final acceptance suite additionally proves that a proposed retirement is rejected while fulfillment is protected, a real ALLOW becomes unclaimable after a registry edit, and actual client traffic continues during a control-plane outage while new release attempts fail. The retirement probe is a policy evaluation only; no provider is stopped by that probe.

@@ -17,7 +17,7 @@ A synchronous request returns 201 and a Location header when an immutable termin
 | INVALID / UNSUPPORTED | ERROR | Inputs cannot be analyzed under the supported profile |
 | ERROR | ERROR | Engine execution or output validation did not complete reliably |
 
-Every report has `releaseAuthorized: false`. ALLOW does not mean contracts passed, consumers are safe, or a provider may be released. Phase 6 will combine all required evidence. The registration API normally rejects invalid/unsupported specifications, but analysis independently checks them again rather than trusting stored input.
+Every report has `releaseAuthorized: false`. ALLOW does not mean contracts passed, consumers are safe, or a provider may be released. The release gate combines all required evidence; see [releases.md](releases.md). The registration API normally rejects invalid/unsupported specifications, but analysis independently checks them again rather than trusting stored input.
 
 ## Retrieval and history
 
@@ -43,9 +43,9 @@ Before engine execution, one database query snapshots ACTIVE and MIGRATING bindi
 - A completed report with any finding labels every protected baseline consumer `POTENTIALLY_AFFECTED`, including informational findings.
 - A completed empty report labels them `NO_STRUCTURAL_FINDINGS`.
 - An incomplete/errored analysis labels them `NOT_ASSESSED`.
-- Contract verification is always `NOT_VERIFIED` in this phase.
+- Contract verification is always `NOT_VERIFIED` in a structural analysis; inspect the separate Pact report for observed interaction results.
 
-No label claims an observed application failure or successful runtime verification. Cross-line impact concerns consumers of the baseline line. Later registrations do not rewrite old reports; create a new analysis to refresh the snapshot. At most 1000 protected bindings are accepted per analysis; larger snapshots return 422 `IMPACT_LIMIT` without running the engine. Operation-level binding metadata and contract evidence are future work.
+No label claims an observed application failure or successful runtime verification. Cross-line impact concerns consumers of the baseline line. Later registrations do not rewrite old reports; create a new analysis to refresh the snapshot. At most 1000 protected bindings are accepted per analysis; larger snapshots return 422 `IMPACT_LIMIT` without running the engine. Operation-level binding metadata is deferred. Contract evidence is implemented separately and is selected again by the release gate.
 
 ## Execution and limits
 
@@ -59,4 +59,4 @@ Native output is persisted only after its full structure and severity values pas
 
 Run `python3 scripts/bootstrap-local.py` then `./scripts/verify-phase4.sh` with Docker running. The suite runs the original 30 engine/profile cases against the promoted production adapter, plus database-backed report integration tests. It covers breaking/unchanged comparisons, exact native JSON, deterministic findings, migrating consumers, immutable snapshots, unrelated/missing revision rejection, unavailable-engine evidence, persistence, malformed output, timeout, unknown severity, and unsupported/reference fixtures.
 
-The disposable Compose scenario registers a real baseline and removed-endpoint candidate, registers a consumer, obtains BLOCK with potential impact and guidance, retrieves raw output, and recreates containers to verify the report survives. It then checks database outage/recovery and the existing browser shell. The analysis/report editor remains Phase 8; these operations are currently available through HTTP and JSON downloads.
+The disposable Compose scenario registers a real baseline and removed-endpoint candidate, registers a consumer, obtains BLOCK with potential impact and guidance, retrieves raw output, and recreates containers to verify the report survives. It then checks database outage/recovery and the existing browser shell. The functional interface provides comparison, report inspection, and JSON downloads; see [interface.md](interface.md). Use `./scripts/verify.sh` for current full acceptance.

@@ -1,5 +1,7 @@
 """Real release/consumer/recovery acceptance in the full verifier's disposable stack."""
 import json
+import os
+import uuid
 from pathlib import Path
 import socket
 import subprocess
@@ -7,7 +9,7 @@ import time
 import urllib.parse
 import urllib.error
 import urllib.request
-from release_runner import Runner, initialize, atomic_json, runner_lock
+from release_runner import ApiError, Runner, initialize, atomic_json, runner_lock
 from monitoring_check import wait_for, get
 
 
@@ -30,6 +32,13 @@ def verify(root,out,env,compose,run,base_url,project):
         seed=r.seed(already_built=True);epoch=r.api.call('/releases/deployment')['registry_epoch'];again=r.seed(already_built=True)
         assert seed==again and epoch==r.api.call('/releases/deployment')['registry_epoch'];result['seed']=seed
         check('idempotent-seed',{'epochUnchanged':True,'image':r.state['image'],'consumerBuild':r.state['consumerBuild']})
+        cli('failed-first-activation',['release','v1','--fail-activation'],3)
+        r=reload();first_attempt=r.state['pending']['attemptId']
+        assert r.api.call('/releases/deployment')['active_attempt'] is None
+        assert r.api.call('/releases/attempts/'+first_attempt)['state']=='RECOVERY_REQUIRED'
+        cli('failed-first-recovery',['recover']);r=reload()
+        assert r.inspect(r.active_name) is None and r.api.call('/releases/deployment')['reserved_attempt'] is None
+        check('failed-first-deployment-recovers-by-confirming-absence',{'attemptId':first_attempt,'events':r.api.call('/releases/attempts/'+first_attempt+'/events')})
         initial=r.deploy('v1');assert initial['state']=='SUCCEEDED';result['initial']=initial
         r.assert_active_matches();result['v1Traffic']=r.traffic('v1',20)
         assert result['v1Traffic']['requests']==40
@@ -77,6 +86,31 @@ def verify(root,out,env,compose,run,base_url,project):
         assert fulfillment['status']=='ACTIVE' and target['status']=='ACTIVE'
         result['migration']={'oldInvoice':migrated,'fulfillment':fulfillment,'newInvoice':target}
         check('verified-consumer-migration-keeps-fulfillment-on-v1',result['migration'])
+        epoch=r.api.call('/releases/deployment')['registry_epoch']
+        cli('repeat-seed-after-migration',['seed']);r=reload()
+        assert r.api.call('/releases/deployment')['registry_epoch']==epoch
+        check('seed-after-migration-preserves-registry-epoch',{'epoch':epoch})
+        # Public policy evaluation of a proposed shutdown: no provider is stopped or claimed.
+        slot=r.api.call('/releases/deployment');container=r.inspect(r.active_name)['Id']
+        retirement=r.api.call('/releases/decisions',{'id':str(uuid.uuid4()),'action':'RELEASE',
+            'providerImageId':coexist['decision']['providerImageId'],'configurationHash':coexist['decision']['configurationHash'],
+            'surfaces':[],'retireLineIds':[r.state['lines']['v1'],r.state['lines']['v2']]})
+        assert retirement['decision']=='BLOCK'
+        assert any(reason['code']=='PROTECTED_CONSUMERS' and reason.get('detail')==r.state['lines']['v1'] for reason in retirement['reasons'])
+        assert slot==r.api.call('/releases/deployment') and container==r.inspect(r.active_name)['Id']
+        check('retirement-rejected-while-fulfillment-remains-protected',retirement)
+        # A metadata edit invalidates a real ALLOW before claim; no reservation is acquired.
+        eligible=r.prepare(r.descriptor('coexist'),'RELEASE');assert eligible['decision']=='ALLOW'
+        metadata=r.api.call('/apis/'+r.state['apiId'])
+        r.api.call('/apis/'+r.state['apiId'],{'description':metadata['description']+' (freshness check)',
+            'owner':metadata['owner'],'expectedRevision':metadata['revision']},method='PATCH')
+        current_epoch=r.api.call('/releases/deployment')['registry_epoch']
+        assert current_epoch>eligible['registryEpoch'], 'Registry mutation did not advance the policy epoch'
+        try:r.api.call('/runner/releases/claims',{'attemptId':str(uuid.uuid4()),'decisionId':eligible['id']})
+        except ApiError as error:assert error.status==409 and error.code=='STALE_DECISION'
+        else:raise AssertionError('Stale release was claimed')
+        assert r.api.call('/releases/deployment')['reserved_attempt'] is None
+        check('registry-edit-invalidates-real-allow-before-claim',{'decisionId':eligible['id'],'decisionEpoch':eligible['registryEpoch'],'currentEpoch':current_epoch,'rejection':'STALE_DECISION'})
         protected=r.deploy('v1',action='RESTORE');assert protected['state']=='BLOCKED'
         assert 'OMITTED_SUPPORTED_LINE' in {reason['code'] for reason in protected['decision']['reasons']}
         result['protectedRestore']=protected
@@ -104,6 +138,24 @@ def verify(root,out,env,compose,run,base_url,project):
         before=r.api.call('/system')['installationId'];run('active-deployment-backend-restart',compose+['restart','app'])
         wait_for(lambda:get(base_url+'/api/v1/system')['status']=='UP',60);r=reload();r.assert_active_matches();assert r.api.call('/system')['installationId']==before
         check('confirmed-active-provider-survives-control-plane-restart',{'activeAttempt':r.api.call('/releases/deployment')['active_attempt']})
+        active=r.inspect(r.active_name)['Id']
+        run('control-plane-outage',compose+['stop','app'])
+        try:
+            try:r.deploy('coexist')
+            except OSError:pass
+            else:raise AssertionError('Release proceeded without the control plane')
+            r.verify_consumer_artifacts()
+            traffic=out/'control-plane-outage-traffic.json'
+            classpath=str(home/'consumers/classes')+os.pathsep+str(home/'consumers/lib/*')
+            run('consumers-during-control-plane-outage',[str(Path(env['JAVA_HOME'])/'bin/java'),'-cp',classpath,
+                'dev.nexus.examples.consumers.ConsumerTraffic',r.active_origin,'v2','8',str(traffic)])
+            observed=json.loads(traffic.read_text());assert observed['status']=='PASS' and observed['requests']==16
+            assert r.inspect(r.active_name)['Id']==active
+        finally:
+            run('control-plane-restart',compose+['start','app'])
+            wait_for(lambda:get(base_url+'/api/v1/system')['status']=='UP',60)
+        r.assert_active_matches()
+        check('consumer-traffic-continues-while-control-plane-is-down',observed)
         # Exercise repeatable scenario completion as a new command without seeding duplicate resources.
         repeated=json.loads(cli('repeat-scenario',['scenario']));assert repeated['status']=='ALREADY_COMPLETE'
         r=reload();r.assert_active_matches()

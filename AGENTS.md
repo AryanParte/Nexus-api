@@ -5,6 +5,7 @@ Read `outputs/PROJECT_STATE.md` and the current phase report before changing cod
 - Development stays local by default. The original no-Git/publication restriction was superseded by the user's explicit instruction after Phase 8 to commit and push the current project to https://github.com/AryanParte/Nexus-api.
 - That authorization covers initial repository setup, staging, committing, and pushing this snapshot. Future publication or unrelated remote changes require applicable user authorization. Never commit private `.env` files, credentials, caches, or generated build output.
 - The user authorized Phase 10 implementation and a local commit of the completed Phase 9/10 changes. This does not request a new push.
+- The user authorized Phase 11 final acceptance/documentation and a local commit. No new push is requested.
 - Work within the phase currently authorized by the user. Record completed checks and remaining work accurately; a roadmap is not a claim of completion.
 - Interview walkthrough preparation is excluded. Keep functional acceptance, reproducibility, and developer documentation.
 - Do not touch unrelated Docker projects. Verification must use its own project/container names and clean only its own disposable resources.

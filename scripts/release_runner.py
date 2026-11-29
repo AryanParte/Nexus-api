@@ -113,7 +113,7 @@ class Runner:
         self.state_path = self.home / 'runner.json'
         self.state = json.loads(self.state_path.read_text())
         self.project = self.config['project']
-        if not re.fullmatch(r'nexus-demo|nexus-check-p10-[a-z0-9-]+', self.project):
+        if not re.fullmatch(r'nexus-demo|nexus-check-p(?:10|11)-[a-z0-9-]+', self.project):
             raise ValueError('Unexpected Docker project scope.')
         if self.config['network'] != self.project + '_default':
             raise ValueError('Unexpected Docker network.')

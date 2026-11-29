@@ -58,7 +58,7 @@ Deprecation is available for ACTIVE lines and preserves all support checks. Draf
 
 ```sh
 python3 scripts/bootstrap-local.py
-./scripts/verify-phase9.sh
+./scripts/verify.sh
 ```
 
 The full verifier uses its own disposable local stack. In addition to prior backend/SDK/Pact/health checks, it runs the UI through registration, upload, contract pinning, migration start, comparison, filters, JSON exports, a blocked release, concurrent edits, stale evidence, keyboard navigation, and mobile layout. It also inspects a real wrong-type Pact failure and injects a controlled registry 503 to verify explicit recovery. Browser requests are confined to the local origin and checked for accidental runner headers.

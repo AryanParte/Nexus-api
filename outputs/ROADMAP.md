@@ -1,6 +1,6 @@
 # Nexus implementation roadmap
 
-Phases 1–5 are complete under the user's approvals. See [Phase 1 results](PHASE1_REPORT.md) and [Phase 2 results](PHASE2_REPORT.md). See [Phase 3 results](PHASE3_REPORT.md). See [Phase 4 results](PHASE4_REPORT.md). See [Phase 5 results](PHASE5_REPORT.md). Chunks 6–11 have not started. The sequence below reduces uncertainty early and produces working vertical slices. Each chunk ends with a runnable result, focused verification, and updated project-state notes. No chunk authorizes Git operations or publication.
+All eleven phases are complete. Phase 11 run `20261129T202651Z-aaece5` passed final acceptance; see [the report](PHASE11_REPORT.md). The numbered scopes below preserve the approved sequence and original exit criteria. [Project state](PROJECT_STATE.md) and the phase reports carry current evidence. The user authorized the initial Phase 8 commit/push and later local commits; the current Phase 11 authorization includes a local commit, with no new push.
 
 There are eleven chunks. A chunk may span several sessions; completion means its exit conditions are observed, not merely that files exist. Do not begin a dependent chunk while its prerequisite remains uncertain. Effort estimates should be revised after the initial integration spike rather than treating this research as a delivery-time guarantee.
 
@@ -142,7 +142,7 @@ Instrument management and provider HTTP requests, diff duration/outcomes, and re
 
 ## Chunk 10 Automate the gated release and coexistence scenario
 
-**Status:** Complete; verified in `20261129T031137Z-aef069`. See `PHASE10_REPORT.md`. See `../docs/demo.md` and `../docs/migration.md`.
+**Status:** Complete with combined full-run and focused browser evidence; the final journal timing check was rerun after correction. See `PHASE10_REPORT.md` for the exact history. See `../docs/demo.md` and `../docs/migration.md`.
 
 **Depends on:** 6 and 9.
 
@@ -156,47 +156,45 @@ Add repeatable seed, scenario, migration, status, and reset commands. The candid
 
 ## Chunk 11 Finish acceptance and publication-ready documentation
 
+**Status:** Complete. One stable-source full run passed 125 automated tests, 25 browser checks, real release/migration/recovery/outage acceptance, and scoped cleanup. README, architecture, developer guides, notices, manual CI configuration, measurements, and handoff state are complete. See `PHASE11_REPORT.md`.
+
 **Depends on:** 7, 8, and 10.
 
 Run the complete acceptance suite from a clean local data directory, repeat it without duplicate-seed failures, and verify state preservation after ordinary restarts. Check that all user-visible claims match the implemented behavior. Fix discovered reliability and usability defects before adding features.
 
 Produce the professional repository README, architecture diagram, supported-feature matrix, API/SDK guide, testing commands, migration walkthrough, monitoring screenshots, limitations, third-party notices. Add a CI configuration that invokes the same local validation commands when the user eventually publishes; no remote execution or publication occurs now.
 
-**Exit:** every mandatory acceptance condition in `DEMO_ACCEPTANCE.md` has observed evidence; no misleading placeholder results; no secrets or unnecessary generated build artifacts; project state identifies remaining optional work. The directory is ready for the user to initialize and publish manually.
+**Exit:** every mandatory acceptance condition in `DEMO_ACCEPTANCE.md` has observed evidence; no misleading placeholder results; no secrets or unnecessary generated build artifacts; project state identifies remaining optional work. The existing repository is ready for the authorized local commit; any later push and selection of a project redistribution license remain owner-controlled.
 
-## Proposed source layout
-
-This is the target layout. The root build, backend, functional web interface, registry, SDK/examples, infra, scripts, tests, and guides exist through Phase 10, including local monitoring and the fixed release runner. The Phase 10 automated release demonstration is implemented; final Phase 11 acceptance/documentation remains later work:
+## Implemented source layout
 
 ```text
 nexus/
   README.md
+  THIRD_PARTY_NOTICES.md
   pom.xml
-  backend/
-  web/
-  sdk/java/
-  examples/sdk-usage/
-  examples/orders-provider/
-  examples/consumers/
-  tests/contract-verifier/
-  tests/compatibility-fixtures/
-  tests/acceptance/
-  api/nexus.openapi.json
-  api/examples/
-  infra/compose.yaml
-  infra/prometheus/
-  infra/grafana/
-  scripts/
-  docs/architecture.md
-  docs/decisions.md
-  docs/demo.md
-  docs/migration.md
-  docs/project-state.md
-  .github/workflows/ci.yml
+  backend/                         Control plane and PostgreSQL integration tests
+  web/                             Functional React interface
+  sdk/java/                        Generated SDK build and transport helpers
+  examples/sdk-usage/              Independent SDK consumer
+  examples/orders-provider/        Fixed reference provider
+  examples/consumers/              Actual clients, generated Pacts, verifier
+  tests/browser/                   Chromium acceptance workflows
+  tests/local/                     Local tool/runner configuration checks
+  api/nexus.openapi.json           Canonical management API
+  api/examples/                    Versioned example specifications
+  infra/                          Docker, Compose, Prometheus, Grafana
+  scripts/                        Bootstrap, demo, recovery, verify.sh
+  docs/                           Development, API/SDK, migration, demo guides
+  outputs/ARCHITECTURE.md          Implemented design and decisions
+  outputs/PROJECT_STATE.md         Single current handoff state
+  outputs/DEMO_ACCEPTANCE.md       Final executable acceptance mapping
+  outputs/PHASE*_REPORT.md         Historical scope and observed results
+  .github/workflows/ci.yml         Manual trusted-runner verification
   .gitignore
 ```
 
-Creating a `.github` configuration directory later does not authorize creating a Git repository or executing any Git write operation. Planning documents remain under `outputs/` for now; after approval, preserve their decisions in the source documentation and keep a single current state file.
+Compatibility fixtures live with backend tests; contract verification lives with the consumer module. Generated Java sources, Pacts, builds, caches, credentials, and raw execution artifacts stay under ignored target/work directories. The historical spike remains under `spikes/` as research evidence, outside the production root build. Planning and phase artifacts remain under `outputs/`.
 
 ## Session completion rule
 

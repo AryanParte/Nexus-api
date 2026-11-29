@@ -79,6 +79,7 @@ try {
   await capture("recovery-journal");
   await page.goto(base + "/#attempt/" + evidence.gatedRestore.attempt.id);
   await page.getByText("SUCCEEDED", { exact: true }).waitFor();
+  await page.locator(".timeline li").nth(2).waitFor();
   await capture("active-attempt");
   report.checks.push(
     "Actual recovery and successful activation journals are visible",

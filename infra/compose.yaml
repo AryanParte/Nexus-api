@@ -21,6 +21,9 @@ services:
       context: ..
       dockerfile: infra/Dockerfile
     image: nexus-local:phase2
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
     environment:
       NEXUS_RUNNER_TOKEN: ${NEXUS_RUNNER_TOKEN:-}
       NEXUS_BIND_ADDRESS: 0.0.0.0

@@ -1,0 +1,27 @@
+# Dedicated gate-controlled demo; no Phase 9 sandbox container is started here.
+services:
+  app:
+    labels:
+      dev.nexus.runner.owner: ${NEXUS_DEMO_OWNER:?Demo ownership marker required}
+  postgres:
+    labels:
+      dev.nexus.runner.owner: ${NEXUS_DEMO_OWNER:?Demo ownership marker required}
+  prometheus:
+    extends:
+      file: compose.monitoring.yaml
+      service: prometheus
+    labels:
+      dev.nexus.runner.owner: ${NEXUS_DEMO_OWNER:?Demo ownership marker required}
+    volumes:
+      - ./prometheus/demo.yaml:/etc/prometheus/prometheus.yml:ro
+  grafana:
+    extends:
+      file: compose.monitoring.yaml
+      service: grafana
+    labels:
+      dev.nexus.runner.owner: ${NEXUS_DEMO_OWNER:?Demo ownership marker required}
+    volumes:
+      - ./grafana/demo-dashboards:/var/lib/grafana/dashboards:ro
+volumes:
+  prometheus_data:
+  grafana_data:

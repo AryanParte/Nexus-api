@@ -2,31 +2,25 @@
 
 Last updated: November 28, 2026, America/New_York.
 
-Status: **Phase 8 is complete and verified.** Final run `20261129T020725Z-209b45` passed 103 automated tests, 18 browser checks, deterministic SDK generation, real HTTP SDK usage, real Pact release decisions, persistence, and database recovery. All 57 generated Java sources match across three clean generations and the compiled build. The local workspace serves the functional interface on schema V5 with its installation identity and registry data preserved. See `PHASE8_REPORT.md`, `PHASE8_EVIDENCE.json`, and `../docs/interface.md`. Phase 9 has not started.
+Status: **Phase 10 is complete and verified. Phase 11 is not started.** Verification from `20261129T031137Z-aef069` plus a focused release-browser rerun passed 125 automated tests, 25 browser checks, deterministic SDK generation, real release activation/failure/recovery, coexistence, migration, and monitoring. The persistent demo on port 9180 remains healthy with both version routes and no pending attempt. Main Nexus on 9080 and unrelated Docker projects were preserved.
 
 ## Objective and authorization
 
-Build a focused local portfolio MVP demonstrating shared services, API lifecycle/versioning, backward compatibility, downstream protection, observability, resilience, testing/debugging, secure coding, SDKs, and migration documentation. The user targets an Oracle platform software engineering role and wants Java experience to complement Python/AI infrastructure work.
+Build a focused local portfolio MVP demonstrating platform services, API lifecycle/versioning, compatibility, downstream protection, observability, resilience, developer tooling, and Java engineering. Nexus is a Spring Boot control plane with a fixed Orders provider and two real consumer examples; it is not a commercial gateway or general deployment platform.
 
-Nexus is a compatibility and release control plane with an Orders provider and two real consumer examples. It is not a commercial gateway or general deployment platform. Local operation without paid infrastructure is required.
-
-- Phases 1–8 are authorized and complete. Await user approval before beginning Phase 9.
-- After Phase 8 completion, the user explicitly authorized committing and pushing the current project to https://github.com/AryanParte/Nexus-api. This supersedes the original no-Git/no-publication restriction for that snapshot.
-- Keep development local by default. Future publication and unrelated remote changes require applicable user authorization. Private `.env`, credentials, caches, generated builds, and raw `work/` artifacts remain excluded.
-- Phase reports describe historical local-only verification before this publication request; their no-Git statements refer to those completed phases.
-- Interview walkthrough preparation is excluded.
-- Preserve unrelated Docker projects. Use uniquely scoped test projects and remove only their disposable resources.
-- Keep credentials in private ignored `.env`; never print the database password or runner token.
+- Phases 1–10 are authorized and complete. Phase 11 needs approval.
+- The original no-Git restriction was superseded by the user's explicit Phase 8 commit/push request to https://github.com/AryanParte/Nexus-api.
+- The latest request authorizes a **local commit of completed Phase 9/10 work**, not a new push. Keep subsequent work local unless authorized.
+- Never commit private `.env`, credentials, caches, generated builds, or raw `work/` files. Interview walkthrough preparation is excluded.
+- Preserve unrelated Docker projects, including `relay-local`. Acceptance uses isolated project names and removes only owned resources.
 
 ## Read first
 
-1. `PHASE8_REPORT.md` for current verified scope and limitations; `PHASE7_REPORT.md` for the SDK and `PHASE6_REPORT.md` for release policy.
-2. `NEXUS_PROPOSAL.md` for overall MVP scope.
-3. `ARCHITECTURE.md` for design invariants and the current Phase 8 boundary.
-4. `ROADMAP.md` for dependencies and exit conditions.
-5. `DEMO_ACCEPTANCE.md` for final product acceptance.
-6. `RESEARCH.md` for primary sources and technology decisions.
-7. `../docs/sdk.md`, `../docs/releases.md`, and `../api/nexus.openapi.json` for SDK usage and the concrete management API.
+1. `PHASE10_REPORT.md` and `PHASE10_EVIDENCE.json` for current scope and observed checks.
+2. `../docs/demo.md` for executable commands, failure exits, recovery, and reset; `../docs/migration.md` for the reference schema/client transition.
+3. `ARCHITECTURE.md`, `ROADMAP.md`, and `DEMO_ACCEPTANCE.md` for invariants and remaining final acceptance.
+4. `../docs/releases.md`, `../docs/contracts.md`, `../docs/sdk.md`, and `../api/nexus.openapi.json` for policy and developer contracts.
+5. `NEXUS_PROPOSAL.md` and `RESEARCH.md` for approved scope and primary sources. Phase reports preserve historical evidence.
 
 ## Decisions to preserve
 
@@ -42,9 +36,9 @@ Nexus is a compatibility and release control plane with an Orders provider and t
 | Lifecycle | Required contracts explicitly pinned; deprecation preserves checks; verified migration; zero protected bindings before retirement; restore re-evaluates current checks |
 | Routing | Explicit v1/v2 paths; no gateway or implicit latest route |
 | SDK | Working Java/native OpenAPI Generator 7.28.0 SDK; independent Jackson 2 dependencies, deterministic file comparison, no publication |
-| Monitoring | Micrometer/Prometheus/Grafana and structured logs planned; tracing deferred |
+| Monitoring | Micrometer/Prometheus/Grafana and structured correlation logs implemented; bounded traffic and outage checks; tracing deferred |
 | UI | React/TypeScript/Vite; production static UI served by Nexus; functional registry, compatibility, consumer, and release evidence views plus live health overview |
-| Local runtime | Compose publishes only app loopback 9080; PostgreSQL internal; host development explicitly uses loopback DB 15433 and Vite 5173 |
+| Local runtime | Dedicated release demo 9180/18082/3002/9092; base app loopback 9080; PostgreSQL internal; optional Grafana 3001, Prometheus 9091 in this workspace (default 9090), sandbox 18081; host DB 15433/Vite 5173 |
 | Security | Fixed-length bounded mutations, explicit header/media/exact-origin checks; runner token for privileged operations; no user accounts/public hosting |
 
 Do not import Boot dependency management into the standalone Pact/SDK modules. Backend uses Flyway 12.4.0, PostgreSQL JDBC 42.7.14, JUnit 6.0.3, and Testcontainers 2.0.5. Frontend uses Node 24.22.3, React 19.3.1, Vite 8.4.0, TypeScript 7.0.2, and Vitest 5.1.2. Browser acceptance uses Playwright 1.65.1/Chromium 159.0.8154.6. Pins and checksums live in the toolchain/build files.
@@ -53,7 +47,7 @@ Do not import Boot dependency management into the standalone Pact/SDK modules. B
 
 | Work | State | Evidence |
 | --- | --- | --- |
-| Research, scope, design | Complete; approved through Phase 8 | Research/proposal/architecture documents and user green lights |
+| Research, scope, design | Complete; approved through Phase 10 | Research/proposal/architecture documents and user green lights |
 | 1 Integration proof | Complete | `PHASE1_REPORT.md`; run `20261129T004449Z-72ba89`, 41 passing tests and 20 command checks |
 | 2 Local foundation | Complete | `PHASE2_REPORT.md`; run `20261129T010020Z-3de515`, 17 automated tests plus browser/Compose checks |
 | 3 Registry | Complete | `PHASE3_REPORT.md`; run `20261129T010707Z-74c8c8`, 24 automated tests plus registry/Compose/browser checks |
@@ -62,54 +56,53 @@ Do not import Boot dependency management into the standalone Pact/SDK modules. B
 | 6 Release policy | Complete | `PHASE6_REPORT.md`; run `20261129T013904Z-1644c4`, 88 automated tests plus real gate/Compose/browser checks |
 | 7 Management SDK | Complete | `PHASE7_REPORT.md`; run `20261129T014546Z-e298fe`, 94 automated tests, 56 deterministic generated files, real standalone SDK example |
 | 8 Functional interface | Complete | `PHASE8_REPORT.md`; run `20261129T020725Z-209b45`, 103 automated tests, 18 browser checks, functional desktop/mobile workflows |
-| 9 Monitoring | Not started | Structured logs and health exist; no usage dashboard yet |
-| 10 Automated release demonstration | Not started | Real Pact runner exists; activation runner/coexistence traffic remain |
+| 9 Monitoring | Complete | `PHASE9_REPORT.md`; run `20261129T023857Z-200bfb`, 111 automated tests, 21 browser checks, exact traffic counters, outage/recovery, measured workloads |
+| 10 Automated release demonstration | Complete | `PHASE10_REPORT.md`; run `20261129T031137Z-aef069`, 125 automated tests, 25 browser checks, observed activation/recovery and real migration |
 | 11 Final acceptance/docs | Not started | Phase documentation exists; full final product acceptance remains |
 
-## Implementation and evidence
+## Current implementation and evidence
 
-Root modules are `backend`, `examples/consumers`, `examples/orders-provider`, `sdk/java`, and `examples/sdk-usage`. Phase 1 spikes remain independently reproducible and unchanged. The current management contract is JSON at `api/nexus.openapi.json`; do not create a conflicting YAML source.
+The latest full run reached the final release browser check and hit an asynchronous journal-loading assertion race. The wait was corrected and all four release browser checks passed against the exact tested Nexus image in the persistent demo. The full baseline had passed before the visual corrections; the original timing failure is retained in PHASE10_EVIDENCE.json. This is combined verification evidence, not a claim that the latest full command exited successfully.
 
-Migrations V1–V5 are applied. Future schema changes must use V6 or later. V1 creates installation state, V2 registry/immutable specs, V3 analyses, V4 contracts/verifications, and V5 release policy/required pins/reservations/publication/journal. Do not modify applied migrations.
+Root modules: backend, examples/consumers, examples/orders-provider, sdk/java, and examples/sdk-usage. Flyway migrations V1–V5 are applied; future schema changes must use V6 or later. Canonical management OpenAPI is `api/nexus.openapi.json`; do not introduce a competing YAML source. Phase 10 does not change the database or management API payloads.
 
-The 71 backend tests include 14 release integration tests and 30 promoted engine/profile tests. Six SDK transport tests, seven consumer/selection tests, two provider tests, twelve frontend tests, and five launcher tests bring the total to 103. The standalone Java usage example is an additional real HTTP acceptance check, not a JUnit test. Eighteen browser checks and real Pact/Compose checks are additional. Final evidence includes source hashes taken before and after the stable verification run.
+The 125 automated tests comprise backend 73, SDK 6, consumer/selection 11, provider 6, frontend 12, and local helpers 17. The 25 browser checks comprise health 7, management workflows 11, monitoring 3, and release/migration 4. All 57 generated Java SDK source files match three clean generations and the compiled inventory. Raw acceptance logs are under `work/evidence/phase10/20261129T031137Z-aef069/`; public evidence and screenshots are under outputs. The acceptance provider was removed during whole-stack teardown and is explicitly historical evidence.
 
-Real normal provider behavior passes both consumers and yields ALLOW. Removed-money and unchanged-spec/wrong-type behavior fail invoice, pass fulfillment, and yield BLOCK. Structural ALLOW alone cannot authorize an unsafe runtime. A second release claim fails while the first holds the reservation; the successful real scenario cancels before removing its disposable provider containers.
+The persistent `nexus-demo` installation is separate: app 9180, active provider 18082, Grafana 3002, Prometheus 9092, internal PostgreSQL. It passed failed-first-deployment recovery by confirming absence, the normal CLI scenario, repeated seed with unchanged epoch, repeated scenario with unchanged active container, and 60 measured requests per version. The old invoice binding is RETIRED; new invoice v2 and fulfillment v1 are ACTIVE. Both version lines remain ACTIVE. The final status and exact image/configuration/manifests are recorded in Phase 10 evidence.
 
-Publication, coexistence, migration completion, retirement, restore, interrupted activation, and recovery use synthetic trusted observations in database-backed integration tests. Automated real active-provider inspection/replacement remains Phase 10. Never label a removed acceptance candidate as active.
+`scripts/release_runner.py` holds the fixed protocol implementation; `scripts/demo.py` provides commands. It builds once per seed, freezes consumer binaries/dependencies/Pacts, and verifies source/artifact hashes before new checks. Candidate modes are v1, unsafe, and coexist only. The provider disables undeclared/legacy routes and demo delay/error controls for managed releases. The declared manifest is checked against Docker configuration and HTTP routing metadata; selected Pact interactions exercise the actual candidate.
 
-Decisions and journal entries are immutable. Reports include the exact request and evidence tuple. Exact retries return stored/current state; changed payloads conflict. Only a healthy exact activation observation publishes revisions. Failed/interrupted activation retains its reservation across restart; explicit recovery confirms the prior active artifact or absence after a failed first deployment. Deprecation never removes consumer protection.
+The runner selects every published baseline and current ACTIVE/MIGRATING pinned contract, checks exact native Pact coverage, admits evidence only at an unchanged epoch, obtains a decision, persists intent before claim, begins a fenced attempt, and observes real runtime state before completion. A BLOCK preserves the active container. Atomic state files and a file lock support fresh-process recovery. No Docker socket is mounted into Nexus.
 
-The Java SDK is generated from the canonical OpenAPI contract with five API groups. Maintained source lives in `sdk/java/pom.xml` and `sdk/java/src`; generated Java lives only under `target/generated-sdk`. A model-name mapping changes OpenAPI Consumer to Java RegisteredConsumer to avoid a standard-library import collision. Phase 8 adds bounded read-only decision/attempt history operations and a ReleaseSummary model without changing existing payloads. Small `NexusClients` helpers configure deadlines, preserve problem responses, and scope optional runner credentials to the original authority/runner path with redirects disabled.
+Interrupted or unhealthy activation keeps the reservation. Recovery restores the exact prior artifact or confirms absence after a failed first deployment. A lost success acknowledgement reads the terminal attempt and validates active identity before clearing local intent; it never blindly rolls back. Unknown Docker state and ownership mismatch fail closed. There is no force-unlock or automatic expiry.
 
-`scripts/generate-sdk.py --check` compares three clean Java source inventories without Git; full acceptance confirms the clean compiled inventory matches. `examples/sdk-usage` depends only on the SDK, with no backend/Spring/Pact runtime jars. It creates draft registry data, checks exact upload/download behavior, prints a structural BLOCK and release BLOCK, verifies decision retry/readback, and handles real HTTP 400/403/404/409 responses. `scripts/sdk-example.sh` defaults to the main installation and therefore mutates its registry/epoch; use the full disposable verifier for isolated acceptance. Generated unknown enum sentinels are never interpreted as ALLOW or ACTIVE. There is no automatic mutation retry, runtime `.env` loading, or publication.
+The actual CLI scenario retains v1, adds v2, executes InvoiceV2Client with BigDecimal money, and retires the old invoice binding only after actual target traffic plus backend checks. Fulfillment stays on v1. A v1-only restore is blocked because v2 remains supported. A coexistence restore reruns current evidence, including the reduced v1 consumer selection. Retired pins are displayed as historical evidence in the UI.
 
-The functional interface lives in `web/src/App.tsx`, `Overview.tsx`, `Registry.tsx`, `Compare.tsx`, `Consumers.tsx`, `Releases.tsx`, `management.ts`, and `ui.tsx`. Bookmarkable hash routes support immutable uploads/downloads, comparisons and migration guidance, consumer expectations, Pact evidence, release decisions, and attempt journals. The UI submits ordinary management mutations only; no runner secret or deployment authority is available in browser code. Decisions show stale registry epochs without equating eligibility with activation. HTTP conflicts retain input, reads cancel obsolete requests, and unknown statuses never become positive outcomes.
+Phase 9 Micrometer/Prometheus/Grafana instrumentation remains intact. The main optional sandbox (`orders-monitor`, port 18081) is separate from the demo's `orders-active`. Its controlled error/latency workload is documented in `../docs/monitoring.md`; Phase 10 uses real clients against the active provider. Percentage axes are bounded to 0–100%. Request share is measured traffic, not unique-consumer adoption. Counters reset on provider replacement; release history stays durable in PostgreSQL.
 
-`tests/browser/phase8.mjs` drives the actual production interface through upload, contract protection, migration start, comparison, report export, blocked-release history, stale evidence, concurrent edit conflict, real Pact failure inspection, keyboard navigation, mobile layout, and controlled error recovery. Native invalid-name checks and browser console checks guard the validation fix discovered during development. Screenshots and hashes are preserved in the Phase 8 evidence. Unsaved forms do not survive navigation; collections have bounded pagination, not transactional snapshots. No metrics are fabricated.
+The functional React UI handles registry uploads, reports, consumer pins/migration start, release evidence and journals, and Grafana links. It has no runner credential. State changes use optimistic revisions; stale decisions remain visibly historical. The generated SDK is independently managed, fixed-length, deadline-bounded, credential-scoped, redirect-disabled, and tested over real HTTP. Generated sources remain under target only.
 
-## Reproduction and limitations
-
-With Docker running:
+## Reproduce
 
 ```sh
 python3 scripts/bootstrap-local.py
-./scripts/verify-phase8.sh
-./scripts/dev.sh up
+./scripts/verify-phase10.sh
+./scripts/demo.sh up
+./scripts/demo.sh seed
+./scripts/demo.sh scenario
+./scripts/demo.sh status
 ```
 
-Use `scripts/mvn-local.sh`, `scripts/npm-local.sh`, and the documented verifier to keep toolchains/caches in `work/`. The full verifier uses isolated `nexus-check-p8-*` and Pact containers, preserves logs under `work/evidence/phase8/<run>/`, and cleans only its disposable resources. `dev.sh down` preserves the main database. The existing `nexus-local` stack remains running at http://localhost:9080.
+Use scripts/mvn-local.sh and npm-local.sh to preserve workspace-local toolchains/caches. The full verifier uses `nexus-check-p10-*` resources and cleans only its own containers/volumes. Demo commands store private credentials/ownership/intent under ignored work/demo. Preserve that directory with its database. An explicit reset discards this demo only: `./scripts/demo.sh reset --confirm-reset nexus-demo`.
 
-`dev.sh` adds a private random runner credential to old `.env` files while preserving existing database credentials. Backend runner endpoints are disabled without a configured credential of sufficient length. There is no browser runner token. No Docker socket is mounted in Nexus.
+Main `nexus-local` remains on 9080 with the Phase 9 installation/data; its configured Prometheus port is 9091 because Relay uses 9090. `dev.sh down` preserves the main database. `demo.sh up` preserves demo state and the independently managed active provider. New source changes in reference modules require reset/reseed after resolving pending recovery; recovery itself can still use stored images/descriptors.
 
-The runtime is verified on macOS ARM64. Engine binaries started on ARM64/AMD64 during Phase 1, but full cross-platform acceptance is pending. Unknown-length/chunked mutations are rejected. Unsupported specification constructs fail explicitly. Validation still uses self-comparison with known duplicate-work cost. Full performance/resource measurements are pending.
+## Limits and next action
 
-The global registry epoch/freeze is intentionally conservative. Established contract pins cannot be replaced in place; generic same-line build promotion is deferred. More than 100 historical baselines or protected bindings per line blocks; candidates have at most 20 surfaces. Retired lines cannot be resurrected. Deprecation notice/target metadata is deferred. The fixed real verifier supports invoice-worker and fulfillment-worker for OrdersProvider; expanding providers/consumers needs corresponding runner tests.
+Full host acceptance is macOS ARM64. The original engine binaries were separately checked on ARM64/AMD64; broader full-stack portability remains unverified. Unknown-length/chunked mutations and unsupported OpenAPI constructs fail explicitly. Structural validation retains its documented self-comparison cost; measured small workloads are not capacity claims.
 
-The backend validates evidence consistency and authenticated local caller identity, not actual external execution. A trusted local credential holder or database owner can bypass the intended workflow. No public deployment security, signed provenance, distributed scheduler, automatic lease expiry, or force-release override is claimed.
+The single global registry epoch/freeze is conservative. Required contract pins cannot be overwritten in place; generic same-line promotion is deferred. Limits include 20 surfaces and 100 baselines/protected bindings per line. Retired lines cannot be resurrected. No arbitrary provider runner, gateway, distributed scheduler, automatic lease expiry, public authentication, or signed provenance is claimed. The fixed-port provider replacement has downtime.
 
-## Next action
+Runner credentials and local Docker/database owners remain trusted. Nexus validates authenticated evidence consistency, not independent proof of execution. The routing manifest is declarative for fixed implemented profiles; selected Pact coverage is not exhaustive API behavior proof.
 
-On Phase 9 approval, implement observability and bounded performance checks from Chunk 9. Instrument management/provider HTTP requests, compatibility duration/outcomes, and release decisions with bounded metric labels. Provision local Prometheus/Grafana, deterministic consumer traffic, and a controlled error/latency scenario. Show real request rate, error rate, p95 latency, and version share with accurate no-traffic states. Confirm monitoring outages do not break API calls and record a measured bounded workload before considering optimization.
-
-Add the Grafana link to the existing interface once the dashboard is functional. Preserve the publication authorization boundary above, independently managed SDK/Pact modules, and the distinction between policy tests and real provider activation. Automated active-provider inspection/replacement remains Phase 10. Interview walkthrough preparation remains excluded.
+Next: await Phase 11 approval for the final product acceptance/documentation audit and publication packaging. Do not start an interview walkthrough or push the local Phase 9/10 commit without applicable authorization.

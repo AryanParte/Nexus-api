@@ -41,7 +41,7 @@ The example prints structural BLOCK findings, release BLOCK reasons, and expecte
 For full acceptance with a disposable database/provider and real Pact checks:
 
 ```sh
-./scripts/verify-phase8.sh
+./scripts/verify-phase9.sh
 ```
 
 That command tests all modules and the frontend, validates the OpenAPI contract, proves deterministic generation, executes the Java example over real HTTP, checks persisted results after container recreation, repeats the real Pact release checks, exercises database recovery, and cleans its own disposable resources. Reports live under `work/evidence/phase8/<run>/`.

@@ -76,3 +76,5 @@ Phase 5 adds five contract/evidence integration tests (57 backend tests total), 
 Phase 6 adds thirteen release integration tests (70 backend tests total), required contract selection, authenticated runner evidence, all-baseline policy, fenced attempts, publication, deprecation, migration completion, retirement, restore, and recovery. V5 preserves earlier migrations. See `../docs/releases.md`; actual Docker activation is delegated to the future Phase 10 runner.
 
 Phase 8 adds one bounded release-history integration test (71 backend tests total). Decision and attempt history reads support the functional interface and SDK; schema V5 and all mutation/runner authorization boundaries are unchanged.
+
+Phase 9 adds the read-only Prometheus scrape endpoint, bounded HTTP meter tags, analysis/engine timers, and release-evaluation timers. The backend suite now has 73 tests. See `../docs/monitoring.md` for counter semantics; evaluation counts include retries and are not deployment counts.

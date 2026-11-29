@@ -20,5 +20,13 @@
   "postgres": {
     "tag": "postgres:17.12-alpine",
     "digest": "sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73"
+  },
+  "prometheus": {
+    "tag": "prom/prometheus:v3.16.0",
+    "digest": "sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06"
+  },
+  "grafana": {
+    "tag": "grafana/grafana:13.3.2-ubuntu",
+    "digest": "sha256:968928c8bc1fa005af703eb608676b5942241a7139848d981086ea83ed96e3c1"
   }
 }

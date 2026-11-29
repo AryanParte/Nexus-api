@@ -613,4 +613,28 @@ class ReleaseIntegrationTest {
             List.of()),
         "STRUCTURAL_EVIDENCE_REQUIRED");
   }
+
+  @Test
+  void evaluationMetricsCountBlockedRetriesAndErrorsWithoutAuthorizingRelease() {
+    var meters = app.getBean(io.micrometer.core.instrument.MeterRegistry.class);
+    long before =
+        meters.find("nexus.release.evaluation").tag("outcome", "BLOCK").timer() == null
+            ? 0
+            : meters.get("nexus.release.evaluation").tag("outcome", "BLOCK").timer().count();
+    var input =
+        new ReleaseService.Candidate(
+            UUID.randomUUID(), "RELEASE", IMAGE, CONFIG, List.of(), List.of());
+    assertEquals("BLOCK", service().decide(input).path("decision").asText());
+    assertEquals("BLOCK", service().decide(input).path("decision").asText());
+    assertEquals(
+        before + 2, meters.get("nexus.release.evaluation").tag("outcome", "BLOCK").timer().count());
+    assertThrows(
+        dev.nexus.registry.RegistryFailure.class,
+        () ->
+            service()
+                .decide(
+                    new ReleaseService.Candidate(
+                        input.id(), "RESTORE", IMAGE, CONFIG, List.of(), List.of())));
+    assertTrue(meters.get("nexus.release.evaluation").tag("outcome", "ERROR").timer().count() > 0);
+  }
 }

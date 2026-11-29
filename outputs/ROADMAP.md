@@ -130,6 +130,8 @@ Build the registry/detail, comparison, consumer, and release views described in 
 
 ## Chunk 9 Add observability and bounded performance checks
 
+**Status: complete.** Final run `20261129T023857Z-200bfb` passed 111 automated tests and 21 browser checks. See `PHASE9_REPORT.md`, `PHASE9_EVIDENCE.json`, `PHASE9_MEASUREMENTS.json`, and `../docs/monitoring.md` for real workload, dashboard, outage/recovery, and limitations.
+
 **Depends on:** 5 and the foundation; can overlap 7/8.
 
 Instrument management and provider HTTP requests, diff duration/outcomes, and release decisions. Provision Prometheus and Grafana with a small dashboard. Add deterministic consumer traffic with a controlled error/latency scenario. Use bounded labels and structured correlation logs.
@@ -139,6 +141,8 @@ Instrument management and provider HTTP requests, diff duration/outcomes, and re
 **Documentation:** metric definitions, dashboard guide, scrape window/delay, measured results, and cardinality constraints.
 
 ## Chunk 10 Automate the gated release and coexistence scenario
+
+**Status:** Complete; verified in `20261129T031137Z-aef069`. See `PHASE10_REPORT.md`. See `../docs/demo.md` and `../docs/migration.md`.
 
 **Depends on:** 6 and 9.
 
@@ -162,7 +166,7 @@ Produce the professional repository README, architecture diagram, supported-feat
 
 ## Proposed source layout
 
-This is the target layout. The root build, backend, functional web interface, registry, SDK/examples, infra, scripts, tests, and guides exist through Phase 8. Monitoring, the complete automated release demonstration, and final documentation remain later work:
+This is the target layout. The root build, backend, functional web interface, registry, SDK/examples, infra, scripts, tests, and guides exist through Phase 10, including local monitoring and the fixed release runner. The Phase 10 automated release demonstration is implemented; final Phase 11 acceptance/documentation remains later work:
 
 ```text
 nexus/

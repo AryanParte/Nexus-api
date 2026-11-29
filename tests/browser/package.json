@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "check": "node phase2.mjs",
-    "check:workflow": "node phase8.mjs"
+    "check:workflow": "node phase8.mjs",
+    "check:monitoring": "node phase9.mjs",
+    "check:release": "node phase10.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.1"

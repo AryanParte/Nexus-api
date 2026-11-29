@@ -2,7 +2,7 @@
 
 The local React interface is served by the backend at http://localhost:9080. All registry, analysis, contract, and release data comes from the management API. There are no simulated metrics, external fonts, hosted integrations, or runner credentials in browser code.
 
-Navigation uses URL fragments, so detail pages can be bookmarked or reloaded without a server-side SPA fallback. The five areas are Overview, API registry, Compatibility, Consumers, and Releases.
+Navigation uses URL fragments, so detail pages can be bookmarked or reloaded without a server-side SPA fallback. The six areas are Overview, API registry, Compatibility, Consumers, Releases, and Monitoring.
 
 ## Register and compare an API
 
@@ -52,13 +52,13 @@ The health overview retains its eight-second live check and explicit retry. Inva
 
 Collections load bounded 100-item API pages up to the backend's supported offset ceiling. Exceeding that ceiling produces an explicit error instead of silently truncating selector choices. The application is intended for a small local registry; virtualized large-catalog browsing is deferred. Lists are not transactionally consistent snapshots under concurrent writes, so the server remains authoritative for every mutation and policy decision.
 
-Deprecation is available for ACTIVE lines and preserves all support checks. Draft lines have no deprecate action. Retired lines have no upload control. Monitoring charts and a Grafana link are deferred until real monitoring exists in Phase 9. There is no browser deployment button or hidden runner-token storage.
+Deprecation is available for ACTIVE lines and preserves all support checks. Draft lines have no deprecate action. Retired lines have no upload control. The Monitoring view links to provisioned local Grafana and explains the sandbox and no-traffic semantics; see [monitoring.md](monitoring.md). There is no browser deployment button or hidden runner-token storage.
 
 ## Reproduce the browser checks
 
 ```sh
 python3 scripts/bootstrap-local.py
-./scripts/verify-phase8.sh
+./scripts/verify-phase9.sh
 ```
 
 The full verifier uses its own disposable local stack. In addition to prior backend/SDK/Pact/health checks, it runs the UI through registration, upload, contract pinning, migration start, comparison, filters, JSON exports, a blocked release, concurrent edits, stale evidence, keyboard navigation, and mobile layout. It also inspects a real wrong-type Pact failure and injects a controlled registry 503 to verify explicit recovery. Browser requests are confined to the local origin and checked for accidental runner headers.

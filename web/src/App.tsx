@@ -10,6 +10,7 @@ const tabs = [
   ["compare", "Compatibility", "⇄"],
   ["consumers", "Consumers", "◎"],
   ["releases", "Releases", "◇"],
+  ["monitoring", "Monitoring", "◷"],
 ];
 export default function App() {
   const [route, setRoute] = useState(
@@ -36,6 +37,62 @@ export default function App() {
             : view;
   let content;
   if (view === "overview") content = <Overview />;
+  else if (view === "monitoring")
+    content = (
+      <div className="panel form-panel">
+        <p className="eyebrow">LOCAL OBSERVABILITY</p>
+        <h1>Traffic and platform health</h1>
+        <p>
+          Open Grafana for measured request volume, errors, latency, version
+          usage, and compatibility and release evaluations.
+        </p>
+        <p>
+          <a
+            href="http://localhost:3001/d/nexus-overview/nexus"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open local Grafana ↗
+          </a>
+        </p>
+        <p>
+          <a
+            href="http://localhost:3002/d/nexus-overview/nexus"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open release demo Grafana ↗
+          </a>
+        </p>
+        <p>
+          The release demo has its own dashboard on port 3002. Run{" "}
+          <code>./scripts/demo.sh up</code>, <code>./scripts/demo.sh seed</code>
+          , and <code>./scripts/demo.sh scenario</code> to activate the provider
+          through the gate and observe real consumer migration. Use{" "}
+          <code>./scripts/demo.sh traffic</code> for more requests.
+        </p>
+        <h2>Start sandbox monitoring</h2>
+        <p>
+          Run <code>./scripts/monitor.sh up</code> from the project directory,
+          then <code>./scripts/monitor.sh traffic</code> to generate a bounded
+          workload.
+        </p>
+        <p>
+          The reference provider is a monitoring sandbox serving v1 and v2. Its
+          traffic does not represent a deployment activated by the release gate
+          or registered consumer migration.
+        </p>
+        <p>
+          Dashboards use a two-minute window and five-second scrapes. No traffic
+          produces zero request rates and undefined latency/share, not evidence
+          of health. Stopped monitoring does not stop API calls.
+        </p>
+        <p>
+          The link uses the default Grafana port 3001. If you configure another
+          port, use the URL printed by the monitoring command.
+        </p>
+      </div>
+    );
   else if (view === "registry") content = <Registry />;
   else if (view === "api" && id) content = <ApiDetail id={id} />;
   else if (view === "compare") content = <Compare />;

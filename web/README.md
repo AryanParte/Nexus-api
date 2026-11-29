@@ -26,3 +26,5 @@ Contract pins, migration start, metadata updates, and deprecation use optimistic
 Twelve focused frontend tests cover health behavior, mutation headers, payload size, conflicts, pagination, obsolete responses, unknown states, field descriptions, and clearing prior contents after a rejected file. The real browser workflow additionally exercises registration through blocked-release inspection, mobile/keyboard behavior, exports, and recovery.
 
 The pinned React 19.3.1, Vite 8.4.0, TypeScript 7.0.2, and Vitest 5.1.2 dependencies are unchanged. Use the workspace Node/npm helper. Build output and dependencies remain ignored local artifacts. Monitoring and actual Docker activation are later phases.
+
+The Phase 9 Monitoring route links to local Grafana and explains the independent traffic sandbox, scrape delays, and no-traffic behavior. It does not fetch or invent metric values.

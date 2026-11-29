@@ -83,12 +83,12 @@ Build the frontend first so its assets are packaged into `backend/target/nexus-b
 For complete Phase 8 acceptance:
 
 ```sh
-./scripts/verify-phase8.sh
+./scripts/verify-phase9.sh
 ```
 
 The command installs locked npm dependencies and local Chromium if missing, runs the tests, then creates a uniquely named `nexus-check-*` project on an available loopback port. Only this disposable project's containers/network/volume are removed at the end. No Git command is used. A failed prerequisite or check produces a nonzero exit code and a failed evidence report; it cannot count as a pass.
 
-Each run writes logs, a machine-readable report, hashes of relevant source files, resolved backend dependencies, runtime image identity, and browser screenshots under `work/evidence/phase8/<run>/`. Browser checks verify the actual served production UI, desktop/mobile layout, refresh/details, and error/retry states. The controlled browser 503 is distinct from the real database outage/recovery checks in the Compose workflow.
+Each run writes logs, a machine-readable report, hashes of relevant source files, resolved backend dependencies, runtime image identity, and browser screenshots under `work/evidence/phase9/<run>/`. Browser checks verify the actual served production UI, desktop/mobile layout, refresh/details, and error/retry states. The controlled browser 503 is distinct from the real database outage/recovery checks in the Compose workflow.
 
 Focused commands:
 
@@ -127,3 +127,11 @@ Phase 6 migration V5 adds release decisions, required contract pins, fenced rese
 Phase 7 adds `sdk/java` and `examples/sdk-usage` to the Maven reactor without changing the database schema. See [the Java SDK guide](sdk.md) for deterministic regeneration, independent builds, real HTTP usage, and error handling. The full verifier executes the example on its disposable stack; standalone example runs create draft registry data on the selected instance.
 
 Phase 8 adds the functional management interface and bounded release history reads without changing schema V5. See [interface.md](interface.md). Its browser workflow mutates only the verifier’s disposable registry; the main workspace is not seeded.
+
+## Monitoring
+
+Run `./scripts/monitor.sh up` for the optional local Prometheus/Grafana stack and independent reference-provider sandbox. `./scripts/monitor.sh traffic` records a bounded real workload. `./scripts/monitor.sh down` removes only monitoring containers and preserves volumes. See [monitoring.md](monitoring.md) for ports, logs, metric definitions, and measured verification. The full Phase 9 verifier includes the prior phase regressions and uses its own disposable resources.
+
+## Phase 10 release demo
+
+Use `./scripts/verify-phase10.sh` for the current full suite. It adds the real fixed deployment runner and CLI scenario to the Phase 9 checks, with isolated `nexus-check-p10-*` resources and logs in `work/evidence/phase10/`. Use `./scripts/demo.sh up`, `seed`, and `scenario` for a persistent independent installation. See [demo.md](demo.md) and [migration.md](migration.md).

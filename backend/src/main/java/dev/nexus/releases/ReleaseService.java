@@ -18,14 +18,17 @@ import org.springframework.transaction.support.TransactionTemplate;
 public class ReleaseService {
   public static final String POLICY = "nexus-release-v1";
   private final JdbcTemplate db;
+  private final io.micrometer.core.instrument.MeterRegistry meters;
   private final TransactionTemplate tx;
   private final ContractService contracts;
 
   public ReleaseService(
       JdbcTemplate db,
       org.springframework.transaction.PlatformTransactionManager manager,
-      ContractService contracts) {
+      ContractService contracts,
+      io.micrometer.core.instrument.MeterRegistry meters) {
     this.db = db;
+    this.meters = meters;
     this.tx = new TransactionTemplate(manager);
     this.contracts = contracts;
   }
@@ -180,6 +183,25 @@ public class ReleaseService {
   }
 
   public JsonNode decide(Candidate input) {
+    long start = System.nanoTime();
+    String outcome = "ERROR";
+    try {
+      var result = evaluate(input);
+      outcome = result.path("decision").asText();
+      return result;
+    } finally {
+      meters
+          .timer("nexus.release.evaluation", "outcome", outcome)
+          .record(System.nanoTime() - start, java.util.concurrent.TimeUnit.NANOSECONDS);
+      org.slf4j.LoggerFactory.getLogger(getClass())
+          .atInfo()
+          .addKeyValue("outcome", outcome)
+          .addKeyValue("durationMs", (System.nanoTime() - start) / 1_000_000)
+          .log("Release evaluation completed");
+    }
+  }
+
+  private JsonNode evaluate(Candidate input) {
     return tx.execute(
         t -> {
           var slot = lock();
@@ -431,8 +453,8 @@ public class ReleaseService {
         attempts
             ? "SELECT * FROM release_attempt ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?"
             : "SELECT id,decision,registry_epoch,created_at,report->>'action' AS"
-                  + " action,report->>'providerImageId' AS provider_image_id FROM release_decision"
-                  + " ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?";
+                + " action,report->>'providerImageId' AS provider_image_id FROM release_decision"
+                + " ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?";
     return db.queryForList(query, limit, offset);
   }
 

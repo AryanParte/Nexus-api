@@ -1,6 +1,6 @@
 # Release policy and recovery
 
-Phase 6 implements the release policy API and durable activation state machine. The local runner can submit real Pact evidence, obtain an ALLOW/BLOCK decision, reserve the deployment slot, and cancel that reservation. Automated replacement of the active provider is Phase 10. The backend never mounts the Docker socket or executes deployment commands.
+Phase 6 implements the release policy API and durable activation state machine. The local runner can submit real Pact evidence, obtain an ALLOW/BLOCK decision, reserve the deployment slot, and cancel that reservation. Phase 10 adds the fixed host runner for actual verified activation, coexistence, migration, and recovery; see [demo.md](demo.md). The backend never mounts the Docker socket or executes deployment commands.
 
 ## Required evidence
 
@@ -98,7 +98,7 @@ The local runner must inspect the real container, restore the previous artifact 
 
 Decisions and attempts use caller-supplied UUIDs for retry identity. Reusing a decision UUID with changed inputs gives `IDEMPOTENCY_CONFLICT`; exact requests return the stored decision, even if it is now stale. A claim retry returns the existing attempt. Transition retries with identical payloads return the current attempt state; changed payloads conflict. Array order is part of input identity. Use new IDs for new work. Immutable journal entries preserve transition order and payload hashes, while the attempt records current state.
 
-Read `/releases/deployment`, `/releases/attempts/{id}`, and `/releases/attempts/{id}/events` to reconcile an interrupted request. ALLOW alone never changes line status. Publication and completed migration are tested with synthetic trusted observations; the real Phase 6 Pact scenario only claims/cancels, because its candidate containers are disposable.
+Read `/releases/deployment`, `/releases/attempts/{id}`, and `/releases/attempts/{id}/events` to reconcile an interrupted request. ALLOW alone never changes line status. Database integration tests retain synthetic trusted observations for policy edge cases. Phase 10 additionally exercises real provider inspection/replacement, publication, consumer traffic, migration, and recovery. The historical Phase 6 scenario only claims/cancels its disposable candidates.
 
 ## Reasons and limits
 
@@ -108,6 +108,6 @@ State conflicts include `STALE_DECISION`, `DEPLOYMENT_RESERVED`, `STALE_FENCE`, 
 
 Requests are bounded to 20 served lines and 20 retirements, 100 analyses/verifications per surface, and the existing upload limit. More than 100 historical baselines or protected bindings per line blocks with `BASELINE_LIMIT`/`BINDING_LIMIT`. There is no force-release override, automatic lease expiry, gateway, multi-provider scheduler, or deprecation-notice editor. Retirement is permanent in this MVP. Credential holders and the local database owner are trusted.
 
-Run `./scripts/verify-phase6.sh` for policy/database tests, real Pact allow/block decisions, exclusive reservation, persistence after recreation, UI regression checks, and database recovery. See [development.md](development.md) for prerequisites and evidence locations. The release UI, generated management SDK, and automated activation are separate roadmap phases.
+Run `./scripts/verify-phase6.sh` for policy/database tests, real Pact allow/block decisions, exclusive reservation, persistence after recreation, UI regression checks, and database recovery. See [development.md](development.md) for prerequisites and evidence locations. The release UI, generated management SDK, and fixed automated activation are implemented; use `./scripts/verify-phase10.sh` for current acceptance.
 
 Phase 8 exposes bounded decision and attempt history through `GET /releases/decisions` and `GET /releases/attempts`, ordered by creation time and ID descending. Both accept limit 1–100 (default 50) and offset 0–10000. Decision summaries omit the full report; retrieve the detail by ID. These read-only endpoints support the [functional interface](interface.md) and generated Java SDK. No lifecycle authority or schema changed.

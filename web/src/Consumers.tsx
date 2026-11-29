@@ -150,9 +150,11 @@ export function Consumers() {
               <div className="button-row">
                 <Badge value={b.status} />
                 <span className="subtle">
-                  {b.required_contract_id
-                    ? "Contract protected"
-                    : "Contract not selected"}
+                  {b.status === "RETIRED" && b.required_contract_id
+                    ? "Historical contract"
+                    : b.required_contract_id
+                      ? "Contract protected"
+                      : "Contract not selected"}
                 </span>
               </div>
             </li>
@@ -269,7 +271,9 @@ function BindingView({ id, refresh }: { id: string; refresh: () => void }) {
                     <td>{c.interaction_count}</td>
                     <td>
                       {b.required_contract_id === c.id
-                        ? "Protected"
+                        ? b.status === "RETIRED"
+                          ? "Historical pin"
+                          : "Protected"
                         : "Not selected"}
                     </td>
                   </tr>

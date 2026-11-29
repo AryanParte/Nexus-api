@@ -13,6 +13,7 @@
     <jackson.version>2.18.9</jackson.version>
     <skipConsumerTests>false</skipConsumerTests>
     <provider.url>http://127.0.0.1:18080</provider.url>
+    <pact.required.consumers>invoice-worker,fulfillment-worker</pact.required.consumers>
     <provider.identity>not-provided</provider.identity>
     <pact.verification.dir>${project.build.directory}/pacts</pact.verification.dir>
     <verification.evidence>${project.build.directory}/verification-evidence.json</verification.evidence>
@@ -42,6 +43,11 @@
       <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.0</version></plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.3</version>
+        <executions>
+          <execution><id>default-test</id><configuration><excludes><exclude>**/*Version1Test.java</exclude><exclude>**/*Version2Test.java</exclude></excludes></configuration></execution>
+          <execution><id>version-one-contracts</id><goals><goal>test</goal></goals><configuration><includes><include>**/*Version1Test.java</include></includes><systemPropertyVariables><pact.rootDir>${project.build.directory}/pacts-v1</pact.rootDir></systemPropertyVariables></configuration></execution>
+          <execution><id>version-two-contracts</id><goals><goal>test</goal></goals><configuration><includes><include>**/*Version2Test.java</include></includes><systemPropertyVariables><pact.rootDir>${project.build.directory}/pacts-v2</pact.rootDir></systemPropertyVariables></configuration></execution>
+        </executions>
         <configuration>
           <useSystemClassLoader>false</useSystemClassLoader>
           <skipTests>${skipConsumerTests}</skipTests>
@@ -54,6 +60,7 @@
           <environmentVariables><PACT_DO_NOT_TRACK>true</PACT_DO_NOT_TRACK><pact_do_not_track>true</pact_do_not_track></environmentVariables>
         </configuration>
       </plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-dependency-plugin</artifactId><version>3.8.1</version><executions><execution><id>runtime-libraries</id><phase>package</phase><goals><goal>copy-dependencies</goal></goals><configuration><includeScope>runtime</includeScope><outputDirectory>${project.build.directory}/lib</outputDirectory></configuration></execution></executions></plugin>
     </plugins>
   </build>
   <profiles>
@@ -68,6 +75,7 @@
             <failIfNoTests>true</failIfNoTests>
             <systemPropertyVariables>
               <provider.url>${provider.url}</provider.url>
+              <pact.required.consumers>${pact.required.consumers}</pact.required.consumers>
               <provider.identity>${provider.identity}</provider.identity>
               <pact.verification.dir>${pact.verification.dir}</pact.verification.dir>
               <verification.evidence>${verification.evidence}</verification.evidence>

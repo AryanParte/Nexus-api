@@ -1,0 +1,3583 @@
+{
+  "status": "PASS",
+  "noTraffic": {
+    "requestsPerSecond": 0,
+    "latencyUndefined": true
+  },
+  "dashboardUid": "nexus-overview",
+  "managementWorkload": {
+    "requests": 40,
+    "workers": 4,
+    "errors": 0,
+    "p50Ms": 3.325,
+    "p95Ms": 5.071,
+    "maxMs": 5.227,
+    "rawMs": [
+      5.165,
+      4.978,
+      5.071,
+      5.227,
+      3.657,
+      3.718,
+      3.245,
+      3.191,
+      3.534,
+      3.603,
+      3.44,
+      3.503,
+      3.752,
+      3.815,
+      3.868,
+      3.537,
+      4.497,
+      4.436,
+      4.234,
+      3.932,
+      2.912,
+      2.922,
+      2.79,
+      2.871,
+      3.195,
+      3.02,
+      3.233,
+      2.795,
+      3.174,
+      3.31,
+      3.096,
+      2.695,
+      3.221,
+      3.301,
+      3.25,
+      3.267,
+      3.637,
+      3.674,
+      3.325,
+      3.292
+    ]
+  },
+  "runtimeBoundaries": {
+    "orders-monitor": {
+      "ports": {
+        "18081/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "61469"
+          }
+        ]
+      },
+      "user": "10001:10001",
+      "readOnly": true,
+      "memoryLimit": 402653184
+    },
+    "prometheus": {
+      "ports": {
+        "9090/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "61470"
+          }
+        ]
+      },
+      "user": "nobody",
+      "readOnly": true,
+      "memoryLimit": 536870912
+    },
+    "grafana": {
+      "ports": {
+        "3000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "61471"
+          }
+        ]
+      },
+      "user": "472",
+      "readOnly": true,
+      "memoryLimit": 536870912
+    }
+  },
+  "baseline": {
+    "status": "PASS",
+    "runId": "traffic_9c6387e6e769",
+    "startedAt": "2026-11-29T02:40:34.432857+00:00",
+    "finishedAt": "2026-11-29T02:40:34.633114+00:00",
+    "hardware": {
+      "os": "Darwin",
+      "architecture": "arm64",
+      "logicalCpus": 8
+    },
+    "workload": {
+      "requests": 100,
+      "workers": 4,
+      "workerPauseSeconds": 0,
+      "controlled": false,
+      "transport": "Python urllib HTTP/1.1; new connection per request; closed-loop workers"
+    },
+    "elapsedSeconds": 0.2,
+    "requestsPerSecond": 499.567,
+    "total": {
+      "requests": 100,
+      "httpErrors": 0,
+      "unexpectedResponses": 0,
+      "p50Ms": 4.963,
+      "p95Ms": 30.653,
+      "maxMs": 35.579
+    },
+    "versions": {
+      "v1": {
+        "requests": 60,
+        "httpErrors": 0,
+        "unexpectedResponses": 0,
+        "p50Ms": 5.306,
+        "p95Ms": 30.477,
+        "maxMs": 31.281
+      },
+      "v2": {
+        "requests": 40,
+        "httpErrors": 0,
+        "unexpectedResponses": 0,
+        "p50Ms": 4.687,
+        "p95Ms": 30.699,
+        "maxMs": 35.579
+      }
+    },
+    "scenarios": {
+      "normal": {
+        "requests": 100,
+        "httpErrors": 0,
+        "unexpectedResponses": 0,
+        "p50Ms": 4.963,
+        "p95Ms": 30.653,
+        "maxMs": 35.579
+      },
+      "slow": {
+        "requests": 0,
+        "httpErrors": 0,
+        "unexpectedResponses": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "maxMs": null
+      },
+      "error": {
+        "requests": 0,
+        "httpErrors": 0,
+        "unexpectedResponses": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "maxMs": null
+      }
+    },
+    "rows": [
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 31.281
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.172
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 30.699
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.391
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.957
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.355
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.439
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.926
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.909
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.963
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.73
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.159
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.687
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.118
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.964
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.771
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.871
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.328
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.892
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 10.795
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.834
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 10.248
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 9.07
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 9.659
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.852
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 30.653
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.705
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 30.413
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.16
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.451
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.995
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.55
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.096
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.468
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.253
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.876
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.341
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.922
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.202
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 11.378
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.818
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.445
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.287
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.386
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 8.867
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.086
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.591
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.224
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 11.482
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 9.224
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 30.86
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 35.115
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.017
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.805
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.171
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.43
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.55
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.257
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.544
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.172
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.468
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.679
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.21
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 11.522
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.844
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.909
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.643
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.756
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 10.431
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.418
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 8.912
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 9.787
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 10.809
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.306
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.14
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 30.477
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 35.579
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.944
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.191
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.585
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.963
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.174
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.444
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.068
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.009
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.934
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.49
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.123
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.367
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.825
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.101
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.924
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.151
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 10.602
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.791
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.472
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.944
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 14.089
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.007
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.023
+      }
+    ]
+  },
+  "controlled": {
+    "status": "PASS",
+    "runId": "traffic_d1d79ad38d19",
+    "startedAt": "2026-11-29T02:40:34.633312+00:00",
+    "finishedAt": "2026-11-29T02:41:00.794763+00:00",
+    "hardware": {
+      "os": "Darwin",
+      "architecture": "arm64",
+      "logicalCpus": 8
+    },
+    "workload": {
+      "requests": 240,
+      "workers": 4,
+      "workerPauseSeconds": 0.4,
+      "controlled": true,
+      "transport": "Python urllib HTTP/1.1; new connection per request; closed-loop workers"
+    },
+    "elapsedSeconds": 26.161,
+    "requestsPerSecond": 9.174,
+    "total": {
+      "requests": 240,
+      "httpErrors": 48,
+      "unexpectedResponses": 0,
+      "p50Ms": 5.818,
+      "p95Ms": 128.351,
+      "maxMs": 141.364
+    },
+    "versions": {
+      "v1": {
+        "requests": 144,
+        "httpErrors": 24,
+        "unexpectedResponses": 0,
+        "p50Ms": 5.739,
+        "p95Ms": 127.51,
+        "maxMs": 141.364
+      },
+      "v2": {
+        "requests": 96,
+        "httpErrors": 24,
+        "unexpectedResponses": 0,
+        "p50Ms": 5.914,
+        "p95Ms": 129.095,
+        "maxMs": 132.288
+      }
+    },
+    "scenarios": {
+      "normal": {
+        "requests": 144,
+        "httpErrors": 0,
+        "unexpectedResponses": 0,
+        "p50Ms": 5.382,
+        "p95Ms": 11.834,
+        "maxMs": 35.036
+      },
+      "slow": {
+        "requests": 48,
+        "httpErrors": 0,
+        "unexpectedResponses": 0,
+        "p50Ms": 126.86,
+        "p95Ms": 135.523,
+        "maxMs": 141.364
+      },
+      "error": {
+        "requests": 48,
+        "httpErrors": 48,
+        "unexpectedResponses": 0,
+        "p50Ms": 4.206,
+        "p95Ms": 11.446,
+        "maxMs": 20.996
+      }
+    },
+    "rows": [
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.127
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 11.834
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 14.261
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.796
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 123.95
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 9.013
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.533
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.967
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 10.553
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 127.202
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.935
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.777
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.914
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 8.038
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 126.408
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.818
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.401
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.153
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.817
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 127.537
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.825
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.701
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.091
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.32
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 127.199
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.857
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.729
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.439
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.565
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 126.11
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.902
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.195
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.556
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.911
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 126.081
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.313
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.976
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.276
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.248
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 124.957
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.012
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.861
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.75
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.379
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 127.468
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 1.887
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.158
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 9.567
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.97
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 125.758
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.611
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.501
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.682
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.985
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 129.095
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.405
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.531
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.058
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.126
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 125.597
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 131.801
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.215
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 11.446
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.388
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.366
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 141.364
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.025
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.608
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.436
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.503
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 125.847
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.418
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 20.996
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.933
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.745
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 124.095
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.27
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.206
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.874
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.658
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 126.559
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 12.041
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 1.48
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.381
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.421
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 125.971
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 8.282
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.252
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.012
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.537
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 127.484
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.248
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.271
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.645
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 8.212
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 129.18
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.688
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.52
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.63
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.572
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 136.688
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 9.17
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.415
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.438
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.917
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 123.618
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.371
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.226
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.889
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.569
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 125.601
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 35.036
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.664
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 15.166
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.384
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 126.018
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.295
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.244
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.818
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.737
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.676
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 126.86
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 15.164
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.884
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.949
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 11.444
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 128.166
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.242
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.191
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.086
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.955
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 128.351
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.701
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.442
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.922
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.359
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 128.905
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.739
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.74
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 13.262
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.628
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 132.288
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.446
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 8.692
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.371
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.526
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 129.92
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.154
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.758
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.856
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.313
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 127.785
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.34
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.793
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.264
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 8.646
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 123.954
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.395
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.51
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.705
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 8.352
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 129.568
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.095
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 1.935
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.121
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.05
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 125.373
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.086
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.217
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.522
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.381
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 130.389
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.56
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.27
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.654
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 12.732
+      },
+      {
+        "version": "v2",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 125.444
+      },
+      {
+        "version": "v1",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 1.97
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.269
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.547
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.472
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 12.19
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 135.523
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.271
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.279
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 8.053
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.485
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 128.191
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.306
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.23
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.712
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.193
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 126.935
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.452
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.582
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.474
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.145
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 131.47
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 9.752
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.08
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.53
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.049
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 123.162
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.957
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.26
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.169
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.727
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 124.225
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.004
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.663
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 9.392
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.169
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 126.043
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.178
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.936
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.515
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.208
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 127.134
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.655
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.86
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 8.566
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.804
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 127.51
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.395
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.431
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.619
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.411
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 125.196
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.173
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.27
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 2.666
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.003
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 124.284
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 7.19
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.136
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.25
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.41
+      },
+      {
+        "version": "v1",
+        "scenario": "slow",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 124.238
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.382
+      },
+      {
+        "version": "v2",
+        "scenario": "error",
+        "status": 503,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.407
+      }
+    ]
+  },
+  "exactRequestCounts": {
+    "v1": 204,
+    "v2": 136
+  },
+  "queries": {
+    "Provider request rate": [
+      {
+        "metric": {
+          "api_version": "v1"
+        },
+        "value": [
+          1795920062.828,
+          "1.712013333333333"
+        ]
+      },
+      {
+        "metric": {
+          "api_version": "v2"
+        },
+        "value": [
+          1795920062.828,
+          "1.141342222222222"
+        ]
+      }
+    ],
+    "Provider server error rate": [
+      {
+        "metric": {
+          "api_version": "v1"
+        },
+        "value": [
+          1795920062.83,
+          "0.11764705882352942"
+        ]
+      },
+      {
+        "metric": {
+          "api_version": "v2"
+        },
+        "value": [
+          1795920062.83,
+          "0.17647058823529413"
+        ]
+      }
+    ],
+    "Provider p95 latency": [
+      {
+        "metric": {
+          "api_version": "v1"
+        },
+        "value": [
+          1795920062.831,
+          "0.12874999999999998"
+        ]
+      },
+      {
+        "metric": {
+          "api_version": "v2"
+        },
+        "value": [
+          1795920062.831,
+          "0.1358333333333333"
+        ]
+      }
+    ],
+    "Version request share": [
+      {
+        "metric": {
+          "api_version": "v1"
+        },
+        "value": [
+          1795920062.832,
+          "0.6"
+        ]
+      },
+      {
+        "metric": {
+          "api_version": "v2"
+        },
+        "value": [
+          1795920062.832,
+          "0.39999999999999997"
+        ]
+      }
+    ],
+    "Management API request rate": [
+      {
+        "metric": {
+          "outcome": "CLIENT_ERROR"
+        },
+        "value": [
+          1795920062.833,
+          "0.00892409090909091"
+        ]
+      },
+      {
+        "metric": {
+          "outcome": "SUCCESS"
+        },
+        "value": [
+          1795920062.833,
+          "1.2728736734006734"
+        ]
+      }
+    ],
+    "Management API p95 latency": [
+      {
+        "metric": {},
+        "value": [
+          1795920062.835,
+          "0.03704566117534318"
+        ]
+      }
+    ],
+    "Compatibility analysis outcomes": [
+      {
+        "metric": {
+          "outcome": "ALLOW"
+        },
+        "value": [
+          1795920062.837,
+          "5.354818181818182"
+        ]
+      },
+      {
+        "metric": {
+          "outcome": "BLOCK"
+        },
+        "value": [
+          1795920062.837,
+          "2.1419272727272727"
+        ]
+      }
+    ],
+    "Compatibility engine p95 duration": [
+      {
+        "metric": {},
+        "value": [
+          1795920062.838,
+          "0.19749999999999998"
+        ]
+      }
+    ],
+    "Release evaluation outcomes": [
+      {
+        "metric": {
+          "outcome": "BLOCK"
+        },
+        "value": [
+          1795920062.839,
+          "3.213"
+        ]
+      },
+      {
+        "metric": {
+          "outcome": "ALLOW"
+        },
+        "value": [
+          1795920062.839,
+          "0"
+        ]
+      }
+    ],
+    "Scrape health": [
+      {
+        "metric": {
+          "__name__": "up",
+          "instance": "app:9080",
+          "job": "nexus"
+        },
+        "value": [
+          1795920062.84,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "up",
+          "instance": "orders-monitor:18081",
+          "job": "orders-monitor"
+        },
+        "value": [
+          1795920062.84,
+          "1"
+        ]
+      }
+    ]
+  },
+  "browser": {
+    "status": "PASS",
+    "checks": [
+      "Monitoring navigation and sandbox explanation",
+      "Provisioned dashboard renders real local Prometheus data",
+      "Platform evaluation and scrape-health panels rendered"
+    ],
+    "screenshots": [
+      {
+        "path": "/Users/aryanparte/Documents/Codex/2026-11-28/nexus-api-lifecycle-compatibility-platform-context/work/evidence/phase9/20261129T023857Z-200bfb/monitoring/browser/grafana-dashboard.png",
+        "sha256": "ddbfbe0ce44590e56609bfe57c11ddc7cb0139613fbaae485873c68fddc7a251"
+      },
+      {
+        "path": "/Users/aryanparte/Documents/Codex/2026-11-28/nexus-api-lifecycle-compatibility-platform-context/work/evidence/phase9/20261129T023857Z-200bfb/monitoring/browser/grafana-platform.png",
+        "sha256": "a5dc171febe21c5c03bdc95d62119cde5ca6de316f13f43e70fd548781e7d338"
+      }
+    ]
+  },
+  "structuredCorrelation": {
+    "status": "PASS",
+    "records": [
+      {
+        "@timestamp": "2026-11-29T02:41:17.415276469Z",
+        "@version": "1",
+        "message": "Provider request completed",
+        "logger_name": "dev.nexus.examples.provider.ProviderTelemetryFilter",
+        "thread_name": "http-nio-0.0.0.0-18081-exec-2",
+        "level": "INFO",
+        "level_value": 20000,
+        "requestId": "phase9_log_correlation",
+        "apiVersion": "v1",
+        "status": 200,
+        "durationMs": 2
+      },
+      {
+        "@timestamp": "2026-11-29T02:41:17.426356094Z",
+        "@version": "1",
+        "message": "HTTP request completed",
+        "logger_name": "dev.nexus.web.RequestIdFilter",
+        "thread_name": "http-nio-0.0.0.0-9080-exec-7",
+        "level": "INFO",
+        "level_value": 20000,
+        "requestId": "phase9_log_correlation",
+        "method": "GET",
+        "status": 200,
+        "durationMs": 5
+      }
+    ],
+    "sensitiveQueryAbsent": true
+  },
+  "duringMonitoringOutage": {
+    "status": "PASS",
+    "runId": "traffic_82bffecf51b6",
+    "startedAt": "2026-11-29T02:41:18.201560+00:00",
+    "finishedAt": "2026-11-29T02:41:18.324449+00:00",
+    "hardware": {
+      "os": "Darwin",
+      "architecture": "arm64",
+      "logicalCpus": 8
+    },
+    "workload": {
+      "requests": 30,
+      "workers": 2,
+      "workerPauseSeconds": 0,
+      "controlled": false,
+      "transport": "Python urllib HTTP/1.1; new connection per request; closed-loop workers"
+    },
+    "elapsedSeconds": 0.123,
+    "requestsPerSecond": 244.206,
+    "total": {
+      "requests": 30,
+      "httpErrors": 0,
+      "unexpectedResponses": 0,
+      "p50Ms": 5.595,
+      "p95Ms": 31.171,
+      "maxMs": 33.947
+    },
+    "versions": {
+      "v1": {
+        "requests": 18,
+        "httpErrors": 0,
+        "unexpectedResponses": 0,
+        "p50Ms": 5.595,
+        "p95Ms": 33.947,
+        "maxMs": 33.947
+      },
+      "v2": {
+        "requests": 12,
+        "httpErrors": 0,
+        "unexpectedResponses": 0,
+        "p50Ms": 5.265,
+        "p95Ms": 8.528,
+        "maxMs": 8.528
+      }
+    },
+    "scenarios": {
+      "normal": {
+        "requests": 30,
+        "httpErrors": 0,
+        "unexpectedResponses": 0,
+        "p50Ms": 5.595,
+        "p95Ms": 31.171,
+        "maxMs": 33.947
+      },
+      "slow": {
+        "requests": 0,
+        "httpErrors": 0,
+        "unexpectedResponses": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "maxMs": null
+      },
+      "error": {
+        "requests": 0,
+        "httpErrors": 0,
+        "unexpectedResponses": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "maxMs": null
+      }
+    },
+    "rows": [
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 31.171
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 11.792
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 9.596
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.918
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.534
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 8.91
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.634
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.498
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.14
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.557
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.29
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.26
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.633
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.607
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.265
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 33.947
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 8.74
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 10.077
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.731
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 8.187
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 8.154
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.616
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.839
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 6.606
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.48
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.792
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 5.595
+      },
+      {
+        "version": "v1",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 4.857
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 8.528
+      },
+      {
+        "version": "v2",
+        "scenario": "normal",
+        "status": 200,
+        "valid": true,
+        "correlated": true,
+        "milliseconds": 3.685
+      }
+    ]
+  },
+  "monitoringRecovery": "PASS",
+  "dockerResources": {
+    "NCPU": 8,
+    "MemTotal": 8321798144,
+    "Architecture": "aarch64",
+    "OperatingSystem": "Docker Desktop"
+  },
+  "containerStats": [
+    {
+      "BlockIO": "4.1kB / 0B",
+      "CPUPerc": "58.54%",
+      "Container": "3e2964602122e41493aca84a9f1e8ebe88a9d523870502e327414b5b306298d5",
+      "ID": "3e2964602122",
+      "MemPerc": "3.34%",
+      "MemUsage": "265.2MiB / 7.75GiB",
+      "Name": "nexus-check-p9-20261129t023857z-200bfb-app-1",
+      "NetIO": "516kB / 4.15MB",
+      "PIDs": "45"
+    },
+    {
+      "BlockIO": "167MB / 83.5MB",
+      "CPUPerc": "58.72%",
+      "Container": "fb3ddfe88b2e223ec6ab43e3b45d5404e0864ab82ecc9d24eab22acd55fd8901",
+      "ID": "fb3ddfe88b2e",
+      "MemPerc": "60.72%",
+      "MemUsage": "310.9MiB / 512MiB",
+      "Name": "nexus-check-p9-20261129t023857z-200bfb-grafana-1",
+      "NetIO": "34.1MB / 191kB",
+      "PIDs": "143"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "57.72%",
+      "Container": "005ec78bef0745af42aa5ebb8eacbd7fe87dae6d82d76fd3c7805b8d57d0c040",
+      "ID": "005ec78bef07",
+      "MemPerc": "36.90%",
+      "MemUsage": "141.7MiB / 384MiB",
+      "Name": "nexus-check-p9-20261129t023857z-200bfb-orders-monitor-1",
+      "NetIO": "207kB / 791kB",
+      "PIDs": "29"
+    },
+    {
+      "BlockIO": "242kB / 56.9MB",
+      "CPUPerc": "2.35%",
+      "Container": "66641b4ccc7d4b54da60bcc2d0713025e87650a1ac45281519db06fa586e64c0",
+      "ID": "66641b4ccc7d",
+      "MemPerc": "0.55%",
+      "MemUsage": "43.83MiB / 7.75GiB",
+      "Name": "nexus-check-p9-20261129t023857z-200bfb-postgres-1",
+      "NetIO": "242kB / 292kB",
+      "PIDs": "11"
+    },
+    {
+      "BlockIO": "963kB / 0B",
+      "CPUPerc": "0.12%",
+      "Container": "1ad6d32c22456a37bc7be0febc7a9407fa2eb4f48783b90bf82c0864f22dbc04",
+      "ID": "1ad6d32c2245",
+      "MemPerc": "7.04%",
+      "MemUsage": "36.02MiB / 512MiB",
+      "Name": "nexus-check-p9-20261129t023857z-200bfb-prometheus-1",
+      "NetIO": "2.11kB / 1.77kB",
+      "PIDs": "12"
+    }
+  ]
+}

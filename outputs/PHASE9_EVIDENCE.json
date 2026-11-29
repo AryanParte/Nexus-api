@@ -1,0 +1,5068 @@
+{
+  "phase": 9,
+  "runId": "20261129T023857Z-200bfb",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "management-openapi-validation",
+      "exitCode": 0,
+      "seconds": 0.14,
+      "log": "management-openapi-validation.log"
+    },
+    {
+      "name": "local-config-tests",
+      "exitCode": 0,
+      "seconds": 1.14,
+      "log": "local-config-tests.log"
+    },
+    {
+      "name": "frontend-install",
+      "exitCode": 0,
+      "seconds": 1.78,
+      "log": "frontend-install.log"
+    },
+    {
+      "name": "frontend-tests",
+      "exitCode": 0,
+      "seconds": 1.57,
+      "log": "frontend-tests.log"
+    },
+    {
+      "name": "frontend-build",
+      "exitCode": 0,
+      "seconds": 1.09,
+      "log": "frontend-build.log"
+    },
+    {
+      "name": "sdk-regeneration",
+      "exitCode": 0,
+      "seconds": 6.28,
+      "log": "sdk-regeneration.log"
+    },
+    {
+      "name": "backend-verify",
+      "exitCode": 0,
+      "seconds": 36.16,
+      "log": "backend-verify.log"
+    },
+    {
+      "name": "sdk-dependencies",
+      "exitCode": 0,
+      "seconds": 1.74,
+      "log": "sdk-dependencies.log"
+    },
+    {
+      "name": "consumer-dependencies",
+      "exitCode": 0,
+      "seconds": 1.6,
+      "log": "consumer-dependencies.log"
+    },
+    {
+      "name": "backend-dependencies",
+      "exitCode": 0,
+      "seconds": 1.58,
+      "log": "backend-dependencies.log"
+    },
+    {
+      "name": "browser-install",
+      "exitCode": 0,
+      "seconds": 0.66,
+      "log": "browser-install.log"
+    },
+    {
+      "name": "chromium-install",
+      "exitCode": 0,
+      "seconds": 0.65,
+      "log": "chromium-install.log"
+    },
+    {
+      "name": "compose-up",
+      "exitCode": 0,
+      "seconds": 13.16,
+      "log": "compose-up.log"
+    },
+    {
+      "name": "inspect-database-ports",
+      "exitCode": 0,
+      "seconds": 0.14,
+      "log": "inspect-database-ports.log"
+    },
+    {
+      "name": "database-port-bindings",
+      "exitCode": 0,
+      "seconds": 0.04,
+      "log": "database-port-bindings.log"
+    },
+    {
+      "name": "inspect-app-id",
+      "exitCode": 0,
+      "seconds": 0.14,
+      "log": "inspect-app-id.log"
+    },
+    {
+      "name": "app-runtime-boundary",
+      "exitCode": 0,
+      "seconds": 0.02,
+      "log": "app-runtime-boundary.log"
+    },
+    {
+      "name": "runtime-boundaries",
+      "status": "PASS",
+      "evidence": {
+        "databasePorts": {},
+        "appUser": "10001:10001",
+        "readOnly": true,
+        "loopbackOnly": true
+      }
+    },
+    {
+      "name": "http-contracts",
+      "status": "PASS",
+      "evidence": {
+        "staticUi": true,
+        "safeErrors": true,
+        "mutationBoundary": true,
+        "actuatorEnvExposed": false
+      }
+    },
+    {
+      "name": "sdk-real-http-example",
+      "exitCode": 0,
+      "seconds": 1.2,
+      "log": "sdk-real-http-example.log"
+    },
+    {
+      "name": "browser-checks",
+      "exitCode": 0,
+      "seconds": 1.84,
+      "log": "browser-checks.log"
+    },
+    {
+      "name": "workflow-browser-checks",
+      "exitCode": 0,
+      "seconds": 3.48,
+      "log": "workflow-browser-checks.log"
+    },
+    {
+      "name": "monitoring-browser",
+      "exitCode": 0,
+      "seconds": 14.57,
+      "log": "monitoring-browser.log"
+    },
+    {
+      "name": "monitoring-correlation-logs",
+      "exitCode": 0,
+      "seconds": 0.19,
+      "log": "monitoring-correlation-logs.log"
+    },
+    {
+      "name": "monitoring-stop",
+      "exitCode": 0,
+      "seconds": 0.58,
+      "log": "monitoring-stop.log"
+    },
+    {
+      "name": "monitoring-restart",
+      "exitCode": 0,
+      "seconds": 0.3,
+      "log": "monitoring-restart.log"
+    },
+    {
+      "name": "monitoring-resource-snapshot",
+      "exitCode": 0,
+      "seconds": 2.06,
+      "log": "monitoring-resource-snapshot.log"
+    },
+    {
+      "name": "compose-stop-preserving-volume",
+      "exitCode": 0,
+      "seconds": 1.04,
+      "log": "compose-stop-preserving-volume.log"
+    },
+    {
+      "name": "compose-recreate",
+      "exitCode": 0,
+      "seconds": 11.86,
+      "log": "compose-recreate.log"
+    },
+    {
+      "name": "durable-installation-after-recreation",
+      "status": "PASS",
+      "installationId": "4f52a62a-115e-4fb8-a4cc-7b23332789d6"
+    },
+    {
+      "name": "database-outage",
+      "exitCode": 0,
+      "seconds": 0.29,
+      "log": "database-outage.log"
+    },
+    {
+      "name": "database-restart",
+      "exitCode": 0,
+      "seconds": 0.18,
+      "log": "database-restart.log"
+    },
+    {
+      "name": "database-recovery-without-app-restart",
+      "status": "PASS"
+    },
+    {
+      "name": "image-identity",
+      "exitCode": 0,
+      "seconds": 0.04,
+      "log": "image-identity.log"
+    },
+    {
+      "name": "runtime-logs",
+      "exitCode": 0,
+      "seconds": 0.08,
+      "log": "runtime-logs.log"
+    },
+    {
+      "name": "cleanup-disposable-project",
+      "exitCode": 0,
+      "seconds": 1.19,
+      "log": "cleanup-disposable-project.log"
+    }
+  ],
+  "project": "nexus-check-p9-20261129t023857z-200bfb",
+  "sdkGeneration": {
+    "status": "PASS",
+    "generator": "7.28.0",
+    "library": "native",
+    "mode": "CHECK",
+    "independentGenerations": 3,
+    "inputs": {
+      "api/nexus.openapi.json": "aee9ea211f995d09a31b99e103967a57927fa20c914a5ad7455b91449c2e4737",
+      "sdk/java/pom.xml": "2b53ee62b875451c5d82caf7a43dc18baa25ffaab29594d53b865bffa967f33e"
+    },
+    "sourceFiles": 57,
+    "sourceHashes": {
+      "src/main/java/dev/nexus/sdk/generated/ApiClient.java": "bad09657f4c6b8e6e42bfc0112237864506670a60062e7f1631e38f853f002fb",
+      "src/main/java/dev/nexus/sdk/generated/ApiException.java": "4757f67651d2e59cd010571de403246f2486d0d9343ab6f6c5a28ea5ea7a98a5",
+      "src/main/java/dev/nexus/sdk/generated/ApiResponse.java": "5f5fbbfc29f8e78f3e684a37399e13496377a7b532d78e8c744789f6f80358e4",
+      "src/main/java/dev/nexus/sdk/generated/Configuration.java": "0c975e37c1fe94a60c5a838fcb29eb65af0a9aae3472080e63b4d7f4ad6e8081",
+      "src/main/java/dev/nexus/sdk/generated/JSON.java": "bd4e08d706a0c2379042e694fa34fc37eeabf7e754e06531f76855ace8e32284",
+      "src/main/java/dev/nexus/sdk/generated/Pair.java": "aa20e4b79a65f49b30cad1596b0b4dd8d99e31ce1e3aaeb8afd78ce1574c1221",
+      "src/main/java/dev/nexus/sdk/generated/RFC3339DateFormat.java": "c81b67fcdcf2bb505e140b2e87c746451b74af780fccd1faf64c29859dbf026a",
+      "src/main/java/dev/nexus/sdk/generated/RFC3339InstantDeserializer.java": "f3989fa6d5f19ba4bf01b1351e1b67ac21f68183301c0434fd12512c85c40325",
+      "src/main/java/dev/nexus/sdk/generated/RFC3339JavaTimeModule.java": "334bccf150a0b3cc82ea42d9edc9bb3dfca0e0613218dd090591b1024001655f",
+      "src/main/java/dev/nexus/sdk/generated/ServerConfiguration.java": "b9a4aa7f25bb96fb3ccbd9be58c0309c17684a1fb58b914ca89372656ba17871",
+      "src/main/java/dev/nexus/sdk/generated/ServerVariable.java": "45956dfaae1c8d9a4ccdafe979a46445d0c303b0e361057a5fbec2d660602c93",
+      "src/main/java/dev/nexus/sdk/generated/api/CompatibilityApi.java": "43d5de7ca9911da4db982c6659bb6390e6e76cf1beee75542d003ee245fad188",
+      "src/main/java/dev/nexus/sdk/generated/api/ContractsApi.java": "da3df9fb6202ed486892ab7a75565e2a189f5235037edf19aa5fd1efa1d86b1d",
+      "src/main/java/dev/nexus/sdk/generated/api/RegistryApi.java": "d776406abbc724beaee2c294c8654b88692f4e0f90372eb8932443a83c8d4f34",
+      "src/main/java/dev/nexus/sdk/generated/api/ReleasesApi.java": "26412842158740fd1cc4e0a2e9996c4d3a92cae7d0046e9ed11e571daee818a6",
+      "src/main/java/dev/nexus/sdk/generated/api/RunnerApi.java": "df9e49b5381706673ee7b25374ed390cafa3069ee4b6ac6749d7fa649da78890",
+      "src/main/java/dev/nexus/sdk/generated/model/AbstractOpenApiSchema.java": "ac0e9420cf75a9f659f31c7b898206ecf7c7b889abb5c2e8eab99b9a4d07979d",
+      "src/main/java/dev/nexus/sdk/generated/model/AnalysisInput.java": "e123e4e9b5ca18258c7adb6266427ebb81fc5ad281c3c7f1d7305a83e1113b12",
+      "src/main/java/dev/nexus/sdk/generated/model/AnalysisReport.java": "f72ce7cabc427b9cb617e83eb935a4bc54e6c7fbeb32a98fa4a184a9f2961dc6",
+      "src/main/java/dev/nexus/sdk/generated/model/AnalysisSummary.java": "45a03bf00cddad57912c63fb94e661db2c85765099f0eafcfd269d5b73c939e5",
+      "src/main/java/dev/nexus/sdk/generated/model/Api.java": "e4e666e38863e6250f185c178f41d7d0bf963a3d3c376e63d06b4c9b6b0aedf6",
+      "src/main/java/dev/nexus/sdk/generated/model/ApiInput.java": "830363e21d6e8d170640cfae1e3f2a13d836965bfe5993b824f5eee6440bb1d6",
+      "src/main/java/dev/nexus/sdk/generated/model/ApiUpdate.java": "29837a60046887981348c754b97f6700041f01ba1a21dea83030ead1c4b8429e",
+      "src/main/java/dev/nexus/sdk/generated/model/Binding.java": "30c715cd584c04d48ca586c4140f1f3fb886f475b2acf75560a0655c138f0210",
+      "src/main/java/dev/nexus/sdk/generated/model/BindingInput.java": "7cc4878d99afb08da02a7b56d958fe28f6ac8479be90d6c1bacaef00b0d5e35d",
+      "src/main/java/dev/nexus/sdk/generated/model/ClaimInput.java": "025116acb12f1f9d071006affcd16937546c85865b0856c910a0d65e0fd391f2",
+      "src/main/java/dev/nexus/sdk/generated/model/ConsumerImpact.java": "171e888ca218d1ac940bd1f3bc5d9fa023917f3e79474cb2600ed986b02ebbce",
+      "src/main/java/dev/nexus/sdk/generated/model/ConsumerInput.java": "692aac8e8b0f33c647064880e5afea3d38060098978af780972bfdfd3e73d6c0",
+      "src/main/java/dev/nexus/sdk/generated/model/Contract.java": "1dcb3f487e6959653a2351ca89f7de9b80bc50455f30dc4058052c59fba887b2",
+      "src/main/java/dev/nexus/sdk/generated/model/ContractInput.java": "21acaf4cb87a0e09dcf9d88eb2571b1fab2a660c47793f6243230d0c9fdc32f1",
+      "src/main/java/dev/nexus/sdk/generated/model/DeploymentSlot.java": "5083580727668f1367b1a59d5349656f3375a563d3ac7ed7937293d0806ed9ae",
+      "src/main/java/dev/nexus/sdk/generated/model/FenceInput.java": "61ee4d6b99a1a081bd77c6b83cac3d54e3b4654905c31a62ac1104bdbaf32da7",
+      "src/main/java/dev/nexus/sdk/generated/model/Finding.java": "dd66ccba1f2b996af63683799f8ed21581e1ffc5033e9aa811556480c1037916",
+      "src/main/java/dev/nexus/sdk/generated/model/Line.java": "6edecc668724d691418733fe378fe48a986fb5e5419f6c3fcd43335f7cd42617",
+      "src/main/java/dev/nexus/sdk/generated/model/LineInput.java": "44a899d0505521a81916225b13ea73164516a86ea7804f1d5c127a56e349a20d",
+      "src/main/java/dev/nexus/sdk/generated/model/MigrationInput.java": "91f449e3d2a76c3cd1e9a675e3042315e93233d0ff772d47871a7239390957db",
+      "src/main/java/dev/nexus/sdk/generated/model/Observation.java": "f5ed384f751063956cf82393e29d76a611933a2ff634bfabcd49a8d463ac3dd1",
+      "src/main/java/dev/nexus/sdk/generated/model/Problem.java": "73bbec8094fd8019ceba7e7a6ee831e901becd4e885d8db510b2b86e99071f23",
+      "src/main/java/dev/nexus/sdk/generated/model/RegisteredConsumer.java": "8e770965c74059981849bb1ac027df337ddaa51b9ea547ac1b91b7175727bcef",
+      "src/main/java/dev/nexus/sdk/generated/model/ReleaseAttempt.java": "4d83c6b602971a6ebcb921efb8048db6f3b9b026768f9b02792cc4364c07fb42",
+      "src/main/java/dev/nexus/sdk/generated/model/ReleaseCandidate.java": "bd265d19a8d0b060e360db5f996ea425bb347d16706e61ef8c1272eca342444e",
+      "src/main/java/dev/nexus/sdk/generated/model/ReleaseDecision.java": "0f4d273df4464520b18449f902c4dd16ac4a545de989d809c836b62d24d333b5",
+      "src/main/java/dev/nexus/sdk/generated/model/ReleaseDecisionReasonsInner.java": "c581df2dd94c4837726bcd563de8ef1e5a4f87901b7eb47b0eecc4f2fa7c2faa",
+      "src/main/java/dev/nexus/sdk/generated/model/ReleaseEvent.java": "0e0798cfc0c168915af869e9713fd39f2ea582fbe2caa84f028bb88b0f11b3ab",
+      "src/main/java/dev/nexus/sdk/generated/model/ReleaseSummary.java": "b3faa27aec28fa6083d5bc09109951ca6db0a1e6a8a4f6081f6971d2f6220471",
+      "src/main/java/dev/nexus/sdk/generated/model/RequiredContractInput.java": "2a4b909984c4c9fbf92a7b7c4be197c9bdb4a835621ec4019f6fde468968499b",
+      "src/main/java/dev/nexus/sdk/generated/model/RevisionInput.java": "c02f023b921d3a4838ae9d856e5cda4c65a7d2872b8a95ffb4a9718e6ad72b2e",
+      "src/main/java/dev/nexus/sdk/generated/model/SelectedContract.java": "b8d43f03f9802f5621717f99d91c2a3a647ca319e57118820dd67ebf05574da3",
+      "src/main/java/dev/nexus/sdk/generated/model/SpecInput.java": "beaf9264a4570bb2f568fe04b70f682aaadfe8943d7e3852ee052233d5e23cfd",
+      "src/main/java/dev/nexus/sdk/generated/model/SpecRevision.java": "d55190432adf616b64f3016aa99e549a22101a0ddfba0e4f8e323f84857a911a",
+      "src/main/java/dev/nexus/sdk/generated/model/StateInput.java": "4e0984255359d9ed5af8deb8f3013a146ab9edbb42e27b2a924b4201280b5465",
+      "src/main/java/dev/nexus/sdk/generated/model/Surface.java": "2bdfaa511b8b7d26f6fcc62288c0ceab421ae676a93de507000a1bd97aada938",
+      "src/main/java/dev/nexus/sdk/generated/model/TrustedVerificationInput.java": "3376edef0c8f77a914f5da01afc042cbc0c304eeec05683d608df035b93dbfc1",
+      "src/main/java/dev/nexus/sdk/generated/model/VerificationInput.java": "2861100efd1edcd173c8233183aa90ea675eed2731087038bdc5d17a9affa61c",
+      "src/main/java/dev/nexus/sdk/generated/model/VerificationReceipt.java": "8e959a4790a5ce2aae8c9cf16f76d4eb48686dd43271e2a22e33b7c2b71a40ed",
+      "src/main/java/dev/nexus/sdk/generated/model/VerificationReport.java": "719aad5bca36e2efd1f7b5142f963fe9a43f51c808b4592e8268144bc638707f",
+      "src/main/java/dev/nexus/sdk/generated/model/VerificationSummary.java": "120e4c83c03978de0f2c9814fb53a81854fc3d3e35582c51ff76b2808787edd4"
+    }
+  },
+  "backendTests": {
+    "tests": 73,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "exampleTests": {
+    "consumers": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "orders-provider": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "sdkTests": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "initialSystem": {
+    "name": "Nexus",
+    "version": "0.1.0",
+    "status": "UP",
+    "installationId": "4f52a62a-115e-4fb8-a4cc-7b23332789d6",
+    "startedAt": "2026-11-29T02:40:01.582455628Z",
+    "database": {
+      "status": "UP"
+    },
+    "schemaVersion": "5"
+  },
+  "registry": {
+    "apiId": "b63b36cb-c5ee-464a-8133-66e23996dd8e",
+    "lineId": "2b21da6e-2d37-4fd6-88d6-bf28d905b9ce",
+    "revisionId": "547f8065-0b5b-49b7-bb14-44b40e1f73cf",
+    "sha256": "7715c12e5ac65657b5f6f6a3c8e234e677694008ab4b7f9313c7888b0aefbec0"
+  },
+  "analysis": {
+    "id": "ecc2eaad-0048-4d9e-8c1d-2e413b0e2a1d",
+    "baselineRevisionId": "547f8065-0b5b-49b7-bb14-44b40e1f73cf",
+    "candidateRevisionId": "a868c2fb-2584-4908-9ae8-17c1a73fd0b7",
+    "baselineLineId": "2b21da6e-2d37-4fd6-88d6-bf28d905b9ce",
+    "candidateLineId": "2b21da6e-2d37-4fd6-88d6-bf28d905b9ce",
+    "comparisonKind": "WITHIN_LINE",
+    "status": "COMPLETE",
+    "structuralDecision": "BLOCK",
+    "releaseAuthorized": false,
+    "message": "Analysis completed",
+    "baselineHash": "7715c12e5ac65657b5f6f6a3c8e234e677694008ab4b7f9313c7888b0aefbec0",
+    "candidateHash": "87813092e67e0445ca3bb233b1ada00273dbcb03dc5d918860c5e1714110cd3d",
+    "baselineAnalysisHash": "ce21a17b4c767b818b6d63594cdfc74f4b8f063ee89e6906032a1157659cd513",
+    "candidateAnalysisHash": "ecd1c420a5015d348f07202f4de18ec323a9aada616c5499d6d608745cb0ce75",
+    "engineVersion": "1.41.0",
+    "policyVersion": "nexus-conservative-v1",
+    "normalizationVersion": "nexus-oas30-normalization-v1",
+    "adviceVersion": "nexus-migration-advice-v1",
+    "elapsedMillis": 29,
+    "completedAt": "2026-11-29T02:40:05.395438088Z",
+    "consumerSnapshotAt": "2026-11-29T02:40:05.364456380Z",
+    "consumers": [
+      {
+        "binding_id": "e7e32e64-4c8e-4f90-a555-575fc8073505",
+        "consumer_id": "5aa9e97c-0817-4261-926c-8f88e20a538b",
+        "consumer_name": "invoice",
+        "status": "ACTIVE",
+        "revision": 0,
+        "assessment": "POTENTIALLY_AFFECTED",
+        "scope": "WHOLE_BASELINE_LINE",
+        "contractVerification": "NOT_VERIFIED"
+      }
+    ],
+    "findings": [
+      {
+        "ruleId": "api-path-removed-without-deprecation",
+        "nativeLevel": 3,
+        "severity": "ERROR",
+        "blocking": true,
+        "message": "API path removed without deprecation",
+        "method": "GET",
+        "path": "/orders",
+        "guidance": "Retain the existing operation on the supported line. Introduce a replacement on a new line and migrate registered consumers before retirement."
+      }
+    ],
+    "rawReportAvailable": true
+  },
+  "nativeChangelog": [
+    {
+      "id": "api-path-removed-without-deprecation",
+      "text": "API path removed without deprecation",
+      "level": 3,
+      "operation": "GET",
+      "path": "/orders",
+      "section": "paths",
+      "baseSource": {
+        "file": "baseline.json",
+        "line": 1,
+        "column": 84,
+        "endLine": 1,
+        "endColumn": 143
+      },
+      "fingerprint": "b48543528e80"
+    }
+  ],
+  "sdkExample": {
+    "status": "PASS",
+    "apiId": "5365ac29-b391-44d4-b9f6-8048d3b35a57",
+    "lineId": "e0446c2e-3f91-492d-8cbe-e9f1f73df514",
+    "baselineRevisionId": "525aa21f-6338-4556-9c73-f7fc6ff38087",
+    "candidateRevisionId": "04339cd0-e13a-4982-b112-535a227379a8",
+    "analysis": {
+      "id": "14569fb0-3e00-4bef-9f65-f9f68fed0032",
+      "baselineRevisionId": "525aa21f-6338-4556-9c73-f7fc6ff38087",
+      "candidateRevisionId": "04339cd0-e13a-4982-b112-535a227379a8",
+      "baselineLineId": "e0446c2e-3f91-492d-8cbe-e9f1f73df514",
+      "candidateLineId": "e0446c2e-3f91-492d-8cbe-e9f1f73df514",
+      "comparisonKind": "WITHIN_LINE",
+      "status": "COMPLETE",
+      "structuralDecision": "BLOCK",
+      "releaseAuthorized": false,
+      "message": "Analysis completed",
+      "elapsedMillis": 24,
+      "completedAt": "2026-11-29T02:40:06.158283838Z",
+      "consumerSnapshotAt": "2026-11-29T02:40:06.133521672Z",
+      "consumers": [
+        {
+          "binding_id": "efc95371-b34f-42d9-8a0b-d248b0265086",
+          "consumer_id": "48e81f10-df62-419c-9cf3-95c1da1ff499",
+          "consumer_name": "sdk-invoice-8b17f170-0393-4c5e-af8f-8c7fc38abce2",
+          "status": "ACTIVE",
+          "revision": 0,
+          "assessment": "POTENTIALLY_AFFECTED",
+          "scope": "WHOLE_BASELINE_LINE",
+          "contractVerification": "NOT_VERIFIED"
+        }
+      ],
+      "findings": [
+        {
+          "ruleId": "api-path-removed-without-deprecation",
+          "nativeLevel": 3,
+          "severity": "ERROR",
+          "blocking": true,
+          "message": "API path removed without deprecation",
+          "method": "GET",
+          "path": "/orders",
+          "guidance": "Retain the existing operation on the supported line. Introduce a replacement on a new line and migrate registered consumers before retirement."
+        }
+      ],
+      "rawReportAvailable": true,
+      "baselineHash": "7715c12e5ac65657b5f6f6a3c8e234e677694008ab4b7f9313c7888b0aefbec0",
+      "candidateHash": "ecd1c420a5015d348f07202f4de18ec323a9aada616c5499d6d608745cb0ce75",
+      "baselineAnalysisHash": "ce21a17b4c767b818b6d63594cdfc74f4b8f063ee89e6906032a1157659cd513",
+      "candidateAnalysisHash": "ecd1c420a5015d348f07202f4de18ec323a9aada616c5499d6d608745cb0ce75",
+      "engineVersion": "1.41.0",
+      "policyVersion": "nexus-conservative-v1",
+      "normalizationVersion": "nexus-oas30-normalization-v1",
+      "adviceVersion": "nexus-migration-advice-v1"
+    },
+    "releaseDecision": {
+      "id": "ba910712-2a58-4f47-9413-d0673efc78ed",
+      "action": "RELEASE",
+      "decision": "BLOCK",
+      "policyVersion": "nexus-release-v1",
+      "engineVersion": "1.41.0",
+      "structuralPolicyVersion": "nexus-conservative-v1",
+      "normalizationVersion": "nexus-oas30-normalization-v1",
+      "verifierVersion": "4.6.15",
+      "registryEpoch": 14,
+      "providerImageId": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "configurationHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "manifest": {
+        "e0446c2e-3f91-492d-8cbe-e9f1f73df514": "04339cd0-e13a-4982-b112-535a227379a8"
+      },
+      "manifestHash": "5347a116084e19220cd808f43f8be418b1bb41a6ec4509da9a943c1a57d4fc03",
+      "retireLineIds": [],
+      "requiredChecks": [
+        {
+          "baselineId": "04339cd0-e13a-4982-b112-535a227379a8",
+          "candidateId": "04339cd0-e13a-4982-b112-535a227379a8",
+          "baselineHash": "ecd1c420a5015d348f07202f4de18ec323a9aada616c5499d6d608745cb0ce75",
+          "candidateHash": "ecd1c420a5015d348f07202f4de18ec323a9aada616c5499d6d608745cb0ce75"
+        },
+        {
+          "lineId": "e0446c2e-3f91-492d-8cbe-e9f1f73df514",
+          "protectedBindings": [
+            {
+              "id": "efc95371-b34f-42d9-8a0b-d248b0265086",
+              "consumer_id": "48e81f10-df62-419c-9cf3-95c1da1ff499",
+              "line_id": "e0446c2e-3f91-492d-8cbe-e9f1f73df514",
+              "status": "ACTIVE",
+              "revision": 0,
+              "required_contract_id": null
+            }
+          ],
+          "lineAction": "NEW_LINE"
+        }
+      ],
+      "reasons": [
+        {
+          "code": "INVALID_STRUCTURAL_SELECTION",
+          "detail": "14569fb0-3e00-4bef-9f65-f9f68fed0032"
+        },
+        {
+          "code": "STRUCTURAL_EVIDENCE_REQUIRED",
+          "detail": "04339cd0-e13a-4982-b112-535a227379a8 -> 04339cd0-e13a-4982-b112-535a227379a8"
+        },
+        {
+          "code": "CONTRACT_NOT_SELECTED",
+          "detail": "efc95371-b34f-42d9-8a0b-d248b0265086"
+        },
+        {
+          "code": "INVALID_VERIFICATION_SELECTION",
+          "detail": "e0446c2e-3f91-492d-8cbe-e9f1f73df514"
+        }
+      ],
+      "request": {
+        "id": "ba910712-2a58-4f47-9413-d0673efc78ed",
+        "action": "RELEASE",
+        "providerImageId": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "configurationHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "surfaces": [
+          {
+            "lineId": "e0446c2e-3f91-492d-8cbe-e9f1f73df514",
+            "revisionId": "04339cd0-e13a-4982-b112-535a227379a8",
+            "analysisIds": [
+              "14569fb0-3e00-4bef-9f65-f9f68fed0032"
+            ],
+            "verificationIds": []
+          }
+        ],
+        "retireLineIds": []
+      },
+      "activationCompleted": false
+    },
+    "errors": {
+      "notFound": {
+        "status": 404,
+        "requestId": "66f8f601-9f7e-4a47-beeb-e6a5ffb97230",
+        "code": "NOT_FOUND"
+      },
+      "invalidInput": {
+        "status": 400,
+        "requestId": "5752b9a2-6f14-4d6c-b79d-e280ab67feb3",
+        "code": "INVALID_REQUEST"
+      },
+      "staleRevision": {
+        "status": 409,
+        "requestId": "4ae9fd1f-6201-4f6d-a124-f5fc9e056f46",
+        "code": "STALE_REVISION"
+      },
+      "runnerRequired": {
+        "status": 403,
+        "requestId": "59e71fe2-cca2-4b7f-92e5-88ab3e2018a4",
+        "code": "RUNNER_REQUIRED"
+      }
+    },
+    "downloadExact": true,
+    "idempotentUpload": true,
+    "idempotentDecision": true
+  },
+  "pact": {
+    "status": "PASS",
+    "modes": {
+      "normal": {
+        "structuralDecision": "ALLOW",
+        "verification": {
+          "id": "d5219bd9-68ed-4969-bf2d-1e253bf44d31",
+          "lineId": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+          "status": "PASS",
+          "evidenceTrust": "LOCAL_RUNNER_ATTESTATION",
+          "nativeEvidence": {
+            "kind": "local-pact-verification",
+            "status": "PASS",
+            "outcomes": [
+              {
+                "status": "PASS",
+                "consumer": "fulfillment-worker",
+                "interaction": "fulfillment reads order 42 dispatch status"
+              },
+              {
+                "status": "PASS",
+                "consumer": "invoice-worker",
+                "interaction": "invoice reads order 42 money"
+              }
+            ],
+            "contracts": [
+              {
+                "file": "fulfillment-worker-OrdersProvider.json",
+                "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+                "consumer": "fulfillment-worker",
+                "interactions": 1
+              },
+              {
+                "file": "invoice-worker-OrdersProvider.json",
+                "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+                "consumer": "invoice-worker",
+                "interactions": 1
+              }
+            ],
+            "recordedAt": "2026-11-29T02:40:13.200128Z",
+            "javaVersion": "25.0.5.1",
+            "pactVersion": "4.6.15",
+            "providerUrl": "http://127.0.0.1:61668",
+            "junitVersion": "5.12.2",
+            "providerName": "OrdersProvider",
+            "providerIdentity": "sha256:ea6e5973d520af0503fa7abebbf4bc97dd298b361612545662fadf0f3e8b750b@dc47d09de36d18ffe39f5a052c580838e4824e518fa1ba4170a7bd08a93dbb2b",
+            "passedInteractions": 2,
+            "executedInteractions": 2,
+            "expectedInteractions": 2
+          },
+          "providerImageId": "sha256:ea6e5973d520af0503fa7abebbf4bc97dd298b361612545662fadf0f3e8b750b",
+          "configurationHash": "dc47d09de36d18ffe39f5a052c580838e4824e518fa1ba4170a7bd08a93dbb2b",
+          "releaseAuthorized": false,
+          "selectedContracts": [
+            {
+              "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+              "bindingId": "d1854249-2fe1-41d5-a3fb-4fd060a0fcc0",
+              "contractId": "bf012258-a87c-491b-9026-f7a58176d356",
+              "bindingStatus": "ACTIVE",
+              "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+              "bindingRevision": 2
+            },
+            {
+              "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+              "bindingId": "dbeb4582-adb9-47c0-92cb-2155d80959d9",
+              "contractId": "65b7def6-08fb-460a-9d56-7a04efc3cd33",
+              "bindingStatus": "ACTIVE",
+              "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+              "bindingRevision": 2
+            }
+          ]
+        },
+        "releaseDecision": {
+          "id": "0d742561-f86c-4abd-bd64-6fedbfca29d7",
+          "action": "RELEASE",
+          "decision": "ALLOW",
+          "policyVersion": "nexus-release-v1",
+          "engineVersion": "1.41.0",
+          "structuralPolicyVersion": "nexus-conservative-v1",
+          "normalizationVersion": "nexus-oas30-normalization-v1",
+          "verifierVersion": "4.6.15",
+          "registryEpoch": 29,
+          "providerImageId": "sha256:ea6e5973d520af0503fa7abebbf4bc97dd298b361612545662fadf0f3e8b750b",
+          "configurationHash": "dc47d09de36d18ffe39f5a052c580838e4824e518fa1ba4170a7bd08a93dbb2b",
+          "manifest": {
+            "e7f0df18-d659-4b7b-821a-44b15e98b762": "a6cc74bf-1286-4573-b8d2-b90cc9f28909"
+          },
+          "manifestHash": "10488e4a6363e5f1839ad9f1f7299739d5d1d10b9129ec84fb780958218024e0",
+          "retireLineIds": [],
+          "requiredChecks": [
+            {
+              "baselineId": "a6cc74bf-1286-4573-b8d2-b90cc9f28909",
+              "candidateId": "a6cc74bf-1286-4573-b8d2-b90cc9f28909",
+              "baselineHash": "d69a7ad447f877236e0340401c8a5662a77ce9aed98c1a12d1fd43a8e7e0e51a",
+              "candidateHash": "d69a7ad447f877236e0340401c8a5662a77ce9aed98c1a12d1fd43a8e7e0e51a"
+            },
+            {
+              "lineId": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+              "protectedBindings": [
+                {
+                  "id": "d1854249-2fe1-41d5-a3fb-4fd060a0fcc0",
+                  "consumer_id": "2bbc7ba7-b9d5-4976-aedc-de7897ac73ec",
+                  "line_id": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+                  "status": "ACTIVE",
+                  "revision": 2,
+                  "required_contract_id": "bf012258-a87c-491b-9026-f7a58176d356",
+                  "requiredContract": {
+                    "id": "bf012258-a87c-491b-9026-f7a58176d356",
+                    "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+                    "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+                  }
+                },
+                {
+                  "id": "dbeb4582-adb9-47c0-92cb-2155d80959d9",
+                  "consumer_id": "6851e02c-c53d-4d72-b155-762a54dbdb3d",
+                  "line_id": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+                  "status": "ACTIVE",
+                  "revision": 2,
+                  "required_contract_id": "65b7def6-08fb-460a-9d56-7a04efc3cd33",
+                  "requiredContract": {
+                    "id": "65b7def6-08fb-460a-9d56-7a04efc3cd33",
+                    "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+                    "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+                  }
+                }
+              ],
+              "lineAction": "NEW_LINE"
+            }
+          ],
+          "reasons": [],
+          "request": {
+            "id": "0d742561-f86c-4abd-bd64-6fedbfca29d7",
+            "action": "RELEASE",
+            "providerImageId": "sha256:ea6e5973d520af0503fa7abebbf4bc97dd298b361612545662fadf0f3e8b750b",
+            "configurationHash": "dc47d09de36d18ffe39f5a052c580838e4824e518fa1ba4170a7bd08a93dbb2b",
+            "surfaces": [
+              {
+                "lineId": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+                "revisionId": "a6cc74bf-1286-4573-b8d2-b90cc9f28909",
+                "analysisIds": [
+                  "a44ea2de-1c00-4785-8f54-e3c4ad808077"
+                ],
+                "verificationIds": [
+                  "24cf9131-3ff4-46a1-8dd7-f8c8e82d52f9"
+                ]
+              }
+            ],
+            "retireLineIds": []
+          },
+          "activationCompleted": false
+        }
+      },
+      "removed-money": {
+        "structuralDecision": "BLOCK",
+        "verification": {
+          "id": "9a11432d-fa54-4aa4-aa3a-1f2bdd90395c",
+          "lineId": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+          "status": "FAIL",
+          "evidenceTrust": "LOCAL_RUNNER_ATTESTATION",
+          "nativeEvidence": {
+            "kind": "local-pact-verification",
+            "status": "FAIL",
+            "outcomes": [
+              {
+                "status": "PASS",
+                "consumer": "fulfillment-worker",
+                "interaction": "fulfillment reads order 42 dispatch status"
+              },
+              {
+                "status": "FAIL",
+                "consumer": "invoice-worker",
+                "failureType": "AssertionError",
+                "interaction": "invoice reads order 42 money",
+                "failureMessage": "invoice-worker - Upon invoice reads order 42 money \nFailures:\n\n1) Verifying a pact between invoice-worker and OrdersProvider - invoice reads order 42 money has a matching body\n\n    1.1) body: $ Actual map is missing the following keys: totalCents\n\n        {\n          \"currency\": \"USD\",\n        -  \"totalCents\": 1299\n        +  \"id\": \"42\",\n        +  \"status\": \"PAID\"\n        }\n\n\n"
+              }
+            ],
+            "contracts": [
+              {
+                "file": "fulfillment-worker-OrdersProvider.json",
+                "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+                "consumer": "fulfillment-worker",
+                "interactions": 1
+              },
+              {
+                "file": "invoice-worker-OrdersProvider.json",
+                "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+                "consumer": "invoice-worker",
+                "interactions": 1
+              }
+            ],
+            "recordedAt": "2026-11-29T02:40:18.832828Z",
+            "javaVersion": "25.0.5.1",
+            "pactVersion": "4.6.15",
+            "providerUrl": "http://127.0.0.1:61690",
+            "junitVersion": "5.12.2",
+            "providerName": "OrdersProvider",
+            "providerIdentity": "sha256:ea6e5973d520af0503fa7abebbf4bc97dd298b361612545662fadf0f3e8b750b@b8b4e9cd4ad3d7c1df47a9d982f50707b173b24ab9335e888ca251a11db5b48d",
+            "passedInteractions": 1,
+            "executedInteractions": 2,
+            "expectedInteractions": 2
+          },
+          "providerImageId": "sha256:ea6e5973d520af0503fa7abebbf4bc97dd298b361612545662fadf0f3e8b750b",
+          "configurationHash": "b8b4e9cd4ad3d7c1df47a9d982f50707b173b24ab9335e888ca251a11db5b48d",
+          "releaseAuthorized": false,
+          "selectedContracts": [
+            {
+              "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+              "bindingId": "d1854249-2fe1-41d5-a3fb-4fd060a0fcc0",
+              "contractId": "bf012258-a87c-491b-9026-f7a58176d356",
+              "bindingStatus": "ACTIVE",
+              "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+              "bindingRevision": 2
+            },
+            {
+              "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+              "bindingId": "dbeb4582-adb9-47c0-92cb-2155d80959d9",
+              "contractId": "65b7def6-08fb-460a-9d56-7a04efc3cd33",
+              "bindingStatus": "ACTIVE",
+              "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+              "bindingRevision": 2
+            }
+          ]
+        },
+        "releaseDecision": {
+          "id": "2eb57174-4e3c-4471-a4b3-8c2b63c10aff",
+          "action": "RELEASE",
+          "decision": "BLOCK",
+          "policyVersion": "nexus-release-v1",
+          "engineVersion": "1.41.0",
+          "structuralPolicyVersion": "nexus-conservative-v1",
+          "normalizationVersion": "nexus-oas30-normalization-v1",
+          "verifierVersion": "4.6.15",
+          "registryEpoch": 29,
+          "providerImageId": "sha256:ea6e5973d520af0503fa7abebbf4bc97dd298b361612545662fadf0f3e8b750b",
+          "configurationHash": "b8b4e9cd4ad3d7c1df47a9d982f50707b173b24ab9335e888ca251a11db5b48d",
+          "manifest": {
+            "e7f0df18-d659-4b7b-821a-44b15e98b762": "fda453d4-e0f6-4d7c-9569-c748a0761227"
+          },
+          "manifestHash": "822e22302c3512e9b98eb000f3394cc424d6b570d2ddfb000a06efbd3462a7d5",
+          "retireLineIds": [],
+          "requiredChecks": [
+            {
+              "baselineId": "fda453d4-e0f6-4d7c-9569-c748a0761227",
+              "candidateId": "fda453d4-e0f6-4d7c-9569-c748a0761227",
+              "baselineHash": "dac896445a143869f69182b06d552a88352e3a99c6dd648ef251e33201543b85",
+              "candidateHash": "dac896445a143869f69182b06d552a88352e3a99c6dd648ef251e33201543b85"
+            },
+            {
+              "lineId": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+              "protectedBindings": [
+                {
+                  "id": "d1854249-2fe1-41d5-a3fb-4fd060a0fcc0",
+                  "consumer_id": "2bbc7ba7-b9d5-4976-aedc-de7897ac73ec",
+                  "line_id": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+                  "status": "ACTIVE",
+                  "revision": 2,
+                  "required_contract_id": "bf012258-a87c-491b-9026-f7a58176d356",
+                  "requiredContract": {
+                    "id": "bf012258-a87c-491b-9026-f7a58176d356",
+                    "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+                    "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+                  }
+                },
+                {
+                  "id": "dbeb4582-adb9-47c0-92cb-2155d80959d9",
+                  "consumer_id": "6851e02c-c53d-4d72-b155-762a54dbdb3d",
+                  "line_id": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+                  "status": "ACTIVE",
+                  "revision": 2,
+                  "required_contract_id": "65b7def6-08fb-460a-9d56-7a04efc3cd33",
+                  "requiredContract": {
+                    "id": "65b7def6-08fb-460a-9d56-7a04efc3cd33",
+                    "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+                    "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+                  }
+                }
+              ],
+              "lineAction": "NEW_LINE"
+            }
+          ],
+          "reasons": [
+            {
+              "detail": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+              "code": "TRUSTED_CONTRACT_EVIDENCE_REQUIRED"
+            }
+          ],
+          "request": {
+            "id": "2eb57174-4e3c-4471-a4b3-8c2b63c10aff",
+            "action": "RELEASE",
+            "providerImageId": "sha256:ea6e5973d520af0503fa7abebbf4bc97dd298b361612545662fadf0f3e8b750b",
+            "configurationHash": "b8b4e9cd4ad3d7c1df47a9d982f50707b173b24ab9335e888ca251a11db5b48d",
+            "surfaces": [
+              {
+                "lineId": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+                "revisionId": "fda453d4-e0f6-4d7c-9569-c748a0761227",
+                "analysisIds": [
+                  "ecdced73-036e-43d6-bdd0-dfa2b9cdc5db"
+                ],
+                "verificationIds": [
+                  "dfc7646f-fd58-4a83-8606-70b1f815958e"
+                ]
+              }
+            ],
+            "retireLineIds": []
+          },
+          "activationCompleted": false
+        }
+      },
+      "wrong-type": {
+        "structuralDecision": "ALLOW",
+        "verification": {
+          "id": "097d9214-f91d-44dc-81ae-25147b2cf784",
+          "lineId": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+          "status": "FAIL",
+          "evidenceTrust": "LOCAL_RUNNER_ATTESTATION",
+          "nativeEvidence": {
+            "kind": "local-pact-verification",
+            "status": "FAIL",
+            "outcomes": [
+              {
+                "status": "PASS",
+                "consumer": "fulfillment-worker",
+                "interaction": "fulfillment reads order 42 dispatch status"
+              },
+              {
+                "status": "FAIL",
+                "consumer": "invoice-worker",
+                "failureType": "AssertionError",
+                "interaction": "invoice reads order 42 money",
+                "failureMessage": "invoice-worker - Upon invoice reads order 42 money \nFailures:\n\n1) Verifying a pact between invoice-worker and OrdersProvider - invoice reads order 42 money has a matching body\n\n    1.1) body: $.totalCents Expected 'not-a-number' (String) to be an integer\n\n"
+              }
+            ],
+            "contracts": [
+              {
+                "file": "fulfillment-worker-OrdersProvider.json",
+                "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+                "consumer": "fulfillment-worker",
+                "interactions": 1
+              },
+              {
+                "file": "invoice-worker-OrdersProvider.json",
+                "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+                "consumer": "invoice-worker",
+                "interactions": 1
+              }
+            ],
+            "recordedAt": "2026-11-29T02:40:24.150328Z",
+            "javaVersion": "25.0.5.1",
+            "pactVersion": "4.6.15",
+            "providerUrl": "http://127.0.0.1:61712",
+            "junitVersion": "5.12.2",
+            "providerName": "OrdersProvider",
+            "providerIdentity": "sha256:ea6e5973d520af0503fa7abebbf4bc97dd298b361612545662fadf0f3e8b750b@34ba2ce4217aa5c0abb8bfa86a89d8c5b3ccf54b634ac29c3ceb9a2b3a6c7f27",
+            "passedInteractions": 1,
+            "executedInteractions": 2,
+            "expectedInteractions": 2
+          },
+          "providerImageId": "sha256:ea6e5973d520af0503fa7abebbf4bc97dd298b361612545662fadf0f3e8b750b",
+          "configurationHash": "34ba2ce4217aa5c0abb8bfa86a89d8c5b3ccf54b634ac29c3ceb9a2b3a6c7f27",
+          "releaseAuthorized": false,
+          "selectedContracts": [
+            {
+              "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+              "bindingId": "d1854249-2fe1-41d5-a3fb-4fd060a0fcc0",
+              "contractId": "bf012258-a87c-491b-9026-f7a58176d356",
+              "bindingStatus": "ACTIVE",
+              "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+              "bindingRevision": 2
+            },
+            {
+              "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+              "bindingId": "dbeb4582-adb9-47c0-92cb-2155d80959d9",
+              "contractId": "65b7def6-08fb-460a-9d56-7a04efc3cd33",
+              "bindingStatus": "ACTIVE",
+              "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+              "bindingRevision": 2
+            }
+          ]
+        },
+        "releaseDecision": {
+          "id": "3d1d8edf-a5e5-4efc-9ca2-eebcd27e6968",
+          "action": "RELEASE",
+          "decision": "BLOCK",
+          "policyVersion": "nexus-release-v1",
+          "engineVersion": "1.41.0",
+          "structuralPolicyVersion": "nexus-conservative-v1",
+          "normalizationVersion": "nexus-oas30-normalization-v1",
+          "verifierVersion": "4.6.15",
+          "registryEpoch": 29,
+          "providerImageId": "sha256:ea6e5973d520af0503fa7abebbf4bc97dd298b361612545662fadf0f3e8b750b",
+          "configurationHash": "34ba2ce4217aa5c0abb8bfa86a89d8c5b3ccf54b634ac29c3ceb9a2b3a6c7f27",
+          "manifest": {
+            "e7f0df18-d659-4b7b-821a-44b15e98b762": "a6cc74bf-1286-4573-b8d2-b90cc9f28909"
+          },
+          "manifestHash": "10488e4a6363e5f1839ad9f1f7299739d5d1d10b9129ec84fb780958218024e0",
+          "retireLineIds": [],
+          "requiredChecks": [
+            {
+              "baselineId": "a6cc74bf-1286-4573-b8d2-b90cc9f28909",
+              "candidateId": "a6cc74bf-1286-4573-b8d2-b90cc9f28909",
+              "baselineHash": "d69a7ad447f877236e0340401c8a5662a77ce9aed98c1a12d1fd43a8e7e0e51a",
+              "candidateHash": "d69a7ad447f877236e0340401c8a5662a77ce9aed98c1a12d1fd43a8e7e0e51a"
+            },
+            {
+              "lineId": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+              "protectedBindings": [
+                {
+                  "id": "d1854249-2fe1-41d5-a3fb-4fd060a0fcc0",
+                  "consumer_id": "2bbc7ba7-b9d5-4976-aedc-de7897ac73ec",
+                  "line_id": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+                  "status": "ACTIVE",
+                  "revision": 2,
+                  "required_contract_id": "bf012258-a87c-491b-9026-f7a58176d356",
+                  "requiredContract": {
+                    "id": "bf012258-a87c-491b-9026-f7a58176d356",
+                    "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+                    "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+                  }
+                },
+                {
+                  "id": "dbeb4582-adb9-47c0-92cb-2155d80959d9",
+                  "consumer_id": "6851e02c-c53d-4d72-b155-762a54dbdb3d",
+                  "line_id": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+                  "status": "ACTIVE",
+                  "revision": 2,
+                  "required_contract_id": "65b7def6-08fb-460a-9d56-7a04efc3cd33",
+                  "requiredContract": {
+                    "id": "65b7def6-08fb-460a-9d56-7a04efc3cd33",
+                    "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+                    "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2"
+                  }
+                }
+              ],
+              "lineAction": "NEW_LINE"
+            }
+          ],
+          "reasons": [
+            {
+              "detail": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+              "code": "TRUSTED_CONTRACT_EVIDENCE_REQUIRED"
+            }
+          ],
+          "request": {
+            "id": "3d1d8edf-a5e5-4efc-9ca2-eebcd27e6968",
+            "action": "RELEASE",
+            "providerImageId": "sha256:ea6e5973d520af0503fa7abebbf4bc97dd298b361612545662fadf0f3e8b750b",
+            "configurationHash": "34ba2ce4217aa5c0abb8bfa86a89d8c5b3ccf54b634ac29c3ceb9a2b3a6c7f27",
+            "surfaces": [
+              {
+                "lineId": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+                "revisionId": "a6cc74bf-1286-4573-b8d2-b90cc9f28909",
+                "analysisIds": [
+                  "c5505bb6-b2f3-41e3-bfd5-8b153ab04dc7"
+                ],
+                "verificationIds": [
+                  "23a88d1a-e2c6-4a08-83cc-270ebbede3ff"
+                ]
+              }
+            ],
+            "retireLineIds": []
+          },
+          "activationCompleted": false
+        }
+      }
+    },
+    "releaseAuthorized": false,
+    "apiId": "fbbb15fb-9576-489b-9edf-1af3673ac7ce",
+    "lineId": "e7f0df18-d659-4b7b-821a-44b15e98b762",
+    "providerImageId": "sha256:ea6e5973d520af0503fa7abebbf4bc97dd298b361612545662fadf0f3e8b750b",
+    "consumerBuild": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+    "contracts": [
+      {
+        "id": "bf012258-a87c-491b-9026-f7a58176d356",
+        "binding_id": "d1854249-2fe1-41d5-a3fb-4fd060a0fcc0",
+        "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+        "provider_name": "OrdersProvider",
+        "consumer_name": "invoice-worker",
+        "sha256": "901191e33b32ef42fd0ff9f72406be91dd0a4ddc27a326f659acd87a1f342e4d",
+        "interaction_count": 1,
+        "created_at": "2026-11-29T02:40:06.783Z"
+      },
+      {
+        "id": "65b7def6-08fb-460a-9d56-7a04efc3cd33",
+        "binding_id": "dbeb4582-adb9-47c0-92cb-2155d80959d9",
+        "consumer_build": "9b9428587c0c5ff3d6522073488d01fd8ac8504fd9c9deb4f40d79b95d967aa2",
+        "provider_name": "OrdersProvider",
+        "consumer_name": "fulfillment-worker",
+        "sha256": "133b295a8fa14c7c2547799407188031fac221fa2f466482e3c777a7a74c81bd",
+        "interaction_count": 1,
+        "created_at": "2026-11-29T02:40:06.807Z"
+      }
+    ],
+    "reservationCheck": "EXCLUSIVE_AND_CANCELLED",
+    "missingAndEmptySelection": "REJECTED"
+  },
+  "workflowBrowser": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "register-api-line-and-upload-through-ui",
+        "status": "PASS"
+      },
+      {
+        "name": "register-consumer-contract-pin-and-start-protected-migration",
+        "status": "PASS"
+      },
+      {
+        "name": "compare-filter-impact-migration-guidance-and-json-export",
+        "status": "PASS"
+      },
+      {
+        "name": "structured-release-evaluation-history-and-reload",
+        "status": "PASS"
+      },
+      {
+        "name": "stale-release-evidence-is-visible",
+        "status": "PASS"
+      },
+      {
+        "name": "optimistic-conflict-retains-form-and-requires-review",
+        "status": "PASS"
+      },
+      {
+        "name": "real-pact-failure-visible-separately-from-structural-impact",
+        "status": "PASS"
+      },
+      {
+        "name": "keyboard-navigation",
+        "status": "PASS"
+      },
+      {
+        "name": "mobile-report-without-page-overflow",
+        "status": "PASS"
+      },
+      {
+        "name": "unavailable-registry-and-explicit-retry",
+        "status": "PASS"
+      },
+      {
+        "name": "no-script-errors-external-requests-or-runner-credentials",
+        "status": "PASS"
+      }
+    ],
+    "screenshots": [
+      {
+        "path": "work/evidence/phase9/20261129T023857Z-200bfb/workflow-browser/consumers.png",
+        "sha256": "4cc51d4c1d58cb7313ba545cd1ee29333cd3522eb2e57dce0e63e82029e93c68"
+      },
+      {
+        "path": "work/evidence/phase9/20261129T023857Z-200bfb/workflow-browser/registry.png",
+        "sha256": "9b72e99917a227f3ece3133ab0cb7dba6f3dd48deea4f10c92cb73146cc7fa12"
+      },
+      {
+        "path": "work/evidence/phase9/20261129T023857Z-200bfb/workflow-browser/compatibility.png",
+        "sha256": "6e7ff972776e641666cc17799d929b8bc5b9699bc2f0218784ddfd60d84bd748"
+      },
+      {
+        "path": "work/evidence/phase9/20261129T023857Z-200bfb/workflow-browser/release-decision.png",
+        "sha256": "f46fd12dafbe581dfad4b52b9473be7aacfdabccd9a78e6f4f0e9a8ffcdaeb14"
+      },
+      {
+        "path": "work/evidence/phase9/20261129T023857Z-200bfb/workflow-browser/verification.png",
+        "sha256": "eaf4298f6b88adc9d4cb6b84c9752c4180e66a1531555f18274eb2ef949762fb"
+      },
+      {
+        "path": "work/evidence/phase9/20261129T023857Z-200bfb/workflow-browser/mobile-report.png",
+        "sha256": "e62a8753cd7ffd0e61ae0b75bc70ff33559fa27256cb02eb67c26dca4221b114"
+      }
+    ],
+    "unexpectedErrors": [],
+    "startedAt": "2026-11-29T02:40:30.856Z",
+    "apiId": "73dc124a-465c-46c0-821c-905f8cd99d99",
+    "analysisId": "9c1db563-27ca-450c-a1f4-2e6a88817348",
+    "decisionId": "575ea8af-640f-4898-bfac-75e08ab438f5",
+    "finishedAt": "2026-11-29T02:40:33.985Z"
+  },
+  "monitoring": {
+    "status": "PASS",
+    "noTraffic": {
+      "requestsPerSecond": 0,
+      "latencyUndefined": true
+    },
+    "dashboardUid": "nexus-overview",
+    "managementWorkload": {
+      "requests": 40,
+      "workers": 4,
+      "errors": 0,
+      "p50Ms": 3.325,
+      "p95Ms": 5.071,
+      "maxMs": 5.227,
+      "rawMs": [
+        5.165,
+        4.978,
+        5.071,
+        5.227,
+        3.657,
+        3.718,
+        3.245,
+        3.191,
+        3.534,
+        3.603,
+        3.44,
+        3.503,
+        3.752,
+        3.815,
+        3.868,
+        3.537,
+        4.497,
+        4.436,
+        4.234,
+        3.932,
+        2.912,
+        2.922,
+        2.79,
+        2.871,
+        3.195,
+        3.02,
+        3.233,
+        2.795,
+        3.174,
+        3.31,
+        3.096,
+        2.695,
+        3.221,
+        3.301,
+        3.25,
+        3.267,
+        3.637,
+        3.674,
+        3.325,
+        3.292
+      ]
+    },
+    "runtimeBoundaries": {
+      "orders-monitor": {
+        "ports": {
+          "18081/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "61469"
+            }
+          ]
+        },
+        "user": "10001:10001",
+        "readOnly": true,
+        "memoryLimit": 402653184
+      },
+      "prometheus": {
+        "ports": {
+          "9090/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "61470"
+            }
+          ]
+        },
+        "user": "nobody",
+        "readOnly": true,
+        "memoryLimit": 536870912
+      },
+      "grafana": {
+        "ports": {
+          "3000/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "61471"
+            }
+          ]
+        },
+        "user": "472",
+        "readOnly": true,
+        "memoryLimit": 536870912
+      }
+    },
+    "baseline": {
+      "status": "PASS",
+      "runId": "traffic_9c6387e6e769",
+      "startedAt": "2026-11-29T02:40:34.432857+00:00",
+      "finishedAt": "2026-11-29T02:40:34.633114+00:00",
+      "hardware": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "logicalCpus": 8
+      },
+      "workload": {
+        "requests": 100,
+        "workers": 4,
+        "workerPauseSeconds": 0,
+        "controlled": false,
+        "transport": "Python urllib HTTP/1.1; new connection per request; closed-loop workers"
+      },
+      "elapsedSeconds": 0.2,
+      "requestsPerSecond": 499.567,
+      "total": {
+        "requests": 100,
+        "httpErrors": 0,
+        "unexpectedResponses": 0,
+        "p50Ms": 4.963,
+        "p95Ms": 30.653,
+        "maxMs": 35.579
+      },
+      "versions": {
+        "v1": {
+          "requests": 60,
+          "httpErrors": 0,
+          "unexpectedResponses": 0,
+          "p50Ms": 5.306,
+          "p95Ms": 30.477,
+          "maxMs": 31.281
+        },
+        "v2": {
+          "requests": 40,
+          "httpErrors": 0,
+          "unexpectedResponses": 0,
+          "p50Ms": 4.687,
+          "p95Ms": 30.699,
+          "maxMs": 35.579
+        }
+      },
+      "scenarios": {
+        "normal": {
+          "requests": 100,
+          "httpErrors": 0,
+          "unexpectedResponses": 0,
+          "p50Ms": 4.963,
+          "p95Ms": 30.653,
+          "maxMs": 35.579
+        },
+        "slow": {
+          "requests": 0,
+          "httpErrors": 0,
+          "unexpectedResponses": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "maxMs": null
+        },
+        "error": {
+          "requests": 0,
+          "httpErrors": 0,
+          "unexpectedResponses": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "maxMs": null
+        }
+      },
+      "rows": [
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 31.281
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.172
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 30.699
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.391
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.957
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.355
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.439
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.926
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.909
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.963
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.73
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.159
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.687
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.118
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.964
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.771
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.871
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.328
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.892
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 10.795
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.834
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 10.248
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 9.07
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 9.659
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.852
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 30.653
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.705
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 30.413
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.16
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.451
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.995
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.55
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.096
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.468
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.253
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.876
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.341
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.922
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.202
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 11.378
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.818
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.445
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.287
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.386
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 8.867
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.086
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.591
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.224
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 11.482
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 9.224
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 30.86
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 35.115
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.017
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.805
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.171
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.43
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.55
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.257
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.544
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.172
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.468
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.679
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.21
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 11.522
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.844
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.909
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.643
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.756
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 10.431
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.418
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 8.912
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 9.787
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 10.809
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.306
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.14
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 30.477
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 35.579
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.944
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.191
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.585
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.963
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.174
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.444
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.068
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.009
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.934
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.49
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.123
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.367
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.825
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.101
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.924
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.151
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 10.602
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.791
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.472
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.944
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 14.089
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.007
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.023
+        }
+      ]
+    },
+    "controlled": {
+      "status": "PASS",
+      "runId": "traffic_d1d79ad38d19",
+      "startedAt": "2026-11-29T02:40:34.633312+00:00",
+      "finishedAt": "2026-11-29T02:41:00.794763+00:00",
+      "hardware": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "logicalCpus": 8
+      },
+      "workload": {
+        "requests": 240,
+        "workers": 4,
+        "workerPauseSeconds": 0.4,
+        "controlled": true,
+        "transport": "Python urllib HTTP/1.1; new connection per request; closed-loop workers"
+      },
+      "elapsedSeconds": 26.161,
+      "requestsPerSecond": 9.174,
+      "total": {
+        "requests": 240,
+        "httpErrors": 48,
+        "unexpectedResponses": 0,
+        "p50Ms": 5.818,
+        "p95Ms": 128.351,
+        "maxMs": 141.364
+      },
+      "versions": {
+        "v1": {
+          "requests": 144,
+          "httpErrors": 24,
+          "unexpectedResponses": 0,
+          "p50Ms": 5.739,
+          "p95Ms": 127.51,
+          "maxMs": 141.364
+        },
+        "v2": {
+          "requests": 96,
+          "httpErrors": 24,
+          "unexpectedResponses": 0,
+          "p50Ms": 5.914,
+          "p95Ms": 129.095,
+          "maxMs": 132.288
+        }
+      },
+      "scenarios": {
+        "normal": {
+          "requests": 144,
+          "httpErrors": 0,
+          "unexpectedResponses": 0,
+          "p50Ms": 5.382,
+          "p95Ms": 11.834,
+          "maxMs": 35.036
+        },
+        "slow": {
+          "requests": 48,
+          "httpErrors": 0,
+          "unexpectedResponses": 0,
+          "p50Ms": 126.86,
+          "p95Ms": 135.523,
+          "maxMs": 141.364
+        },
+        "error": {
+          "requests": 48,
+          "httpErrors": 48,
+          "unexpectedResponses": 0,
+          "p50Ms": 4.206,
+          "p95Ms": 11.446,
+          "maxMs": 20.996
+        }
+      },
+      "rows": [
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.127
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 11.834
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 14.261
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.796
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 123.95
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 9.013
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.533
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.967
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 10.553
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 127.202
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.935
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.777
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.914
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 8.038
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 126.408
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.818
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.401
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.153
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.817
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 127.537
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.825
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.701
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.091
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.32
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 127.199
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.857
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.729
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.439
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.565
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 126.11
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.902
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.195
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.556
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.911
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 126.081
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.313
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.976
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.276
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.248
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 124.957
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.012
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.861
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.75
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.379
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 127.468
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 1.887
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.158
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 9.567
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.97
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 125.758
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.611
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.501
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.682
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.985
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 129.095
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.405
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.531
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.058
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.126
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 125.597
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 131.801
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.215
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 11.446
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.388
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.366
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 141.364
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.025
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.608
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.436
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.503
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 125.847
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.418
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 20.996
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.933
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.745
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 124.095
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.27
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.206
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.874
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.658
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 126.559
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 12.041
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 1.48
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.381
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.421
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 125.971
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 8.282
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.252
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.012
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.537
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 127.484
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.248
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.271
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.645
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 8.212
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 129.18
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.688
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.52
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.63
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.572
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 136.688
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 9.17
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.415
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.438
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.917
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 123.618
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.371
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.226
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.889
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.569
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 125.601
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 35.036
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.664
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 15.166
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.384
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 126.018
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.295
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.244
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.818
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.737
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.676
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 126.86
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 15.164
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.884
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.949
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 11.444
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 128.166
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.242
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.191
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.086
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.955
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 128.351
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.701
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.442
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.922
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.359
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 128.905
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.739
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.74
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 13.262
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.628
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 132.288
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.446
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 8.692
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.371
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.526
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 129.92
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.154
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.758
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.856
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.313
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 127.785
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.34
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.793
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.264
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 8.646
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 123.954
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.395
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.51
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.705
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 8.352
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 129.568
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.095
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 1.935
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.121
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.05
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 125.373
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.086
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.217
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.522
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.381
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 130.389
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.56
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.27
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.654
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 12.732
+        },
+        {
+          "version": "v2",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 125.444
+        },
+        {
+          "version": "v1",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 1.97
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.269
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.547
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.472
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 12.19
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 135.523
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.271
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.279
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 8.053
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.485
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 128.191
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.306
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.23
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.712
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.193
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 126.935
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.452
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.582
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.474
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.145
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 131.47
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 9.752
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.08
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.53
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.049
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 123.162
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.957
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.26
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.169
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.727
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 124.225
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.004
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.663
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 9.392
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.169
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 126.043
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.178
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.936
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.515
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.208
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 127.134
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.655
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.86
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 8.566
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.804
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 127.51
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.395
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.431
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.619
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.411
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 125.196
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.173
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.27
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 2.666
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.003
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 124.284
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 7.19
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.136
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.25
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.41
+        },
+        {
+          "version": "v1",
+          "scenario": "slow",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 124.238
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.382
+        },
+        {
+          "version": "v2",
+          "scenario": "error",
+          "status": 503,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.407
+        }
+      ]
+    },
+    "exactRequestCounts": {
+      "v1": 204,
+      "v2": 136
+    },
+    "queries": {
+      "Provider request rate": [
+        {
+          "metric": {
+            "api_version": "v1"
+          },
+          "value": [
+            1795920062.828,
+            "1.712013333333333"
+          ]
+        },
+        {
+          "metric": {
+            "api_version": "v2"
+          },
+          "value": [
+            1795920062.828,
+            "1.141342222222222"
+          ]
+        }
+      ],
+      "Provider server error rate": [
+        {
+          "metric": {
+            "api_version": "v1"
+          },
+          "value": [
+            1795920062.83,
+            "0.11764705882352942"
+          ]
+        },
+        {
+          "metric": {
+            "api_version": "v2"
+          },
+          "value": [
+            1795920062.83,
+            "0.17647058823529413"
+          ]
+        }
+      ],
+      "Provider p95 latency": [
+        {
+          "metric": {
+            "api_version": "v1"
+          },
+          "value": [
+            1795920062.831,
+            "0.12874999999999998"
+          ]
+        },
+        {
+          "metric": {
+            "api_version": "v2"
+          },
+          "value": [
+            1795920062.831,
+            "0.1358333333333333"
+          ]
+        }
+      ],
+      "Version request share": [
+        {
+          "metric": {
+            "api_version": "v1"
+          },
+          "value": [
+            1795920062.832,
+            "0.6"
+          ]
+        },
+        {
+          "metric": {
+            "api_version": "v2"
+          },
+          "value": [
+            1795920062.832,
+            "0.39999999999999997"
+          ]
+        }
+      ],
+      "Management API request rate": [
+        {
+          "metric": {
+            "outcome": "CLIENT_ERROR"
+          },
+          "value": [
+            1795920062.833,
+            "0.00892409090909091"
+          ]
+        },
+        {
+          "metric": {
+            "outcome": "SUCCESS"
+          },
+          "value": [
+            1795920062.833,
+            "1.2728736734006734"
+          ]
+        }
+      ],
+      "Management API p95 latency": [
+        {
+          "metric": {},
+          "value": [
+            1795920062.835,
+            "0.03704566117534318"
+          ]
+        }
+      ],
+      "Compatibility analysis outcomes": [
+        {
+          "metric": {
+            "outcome": "ALLOW"
+          },
+          "value": [
+            1795920062.837,
+            "5.354818181818182"
+          ]
+        },
+        {
+          "metric": {
+            "outcome": "BLOCK"
+          },
+          "value": [
+            1795920062.837,
+            "2.1419272727272727"
+          ]
+        }
+      ],
+      "Compatibility engine p95 duration": [
+        {
+          "metric": {},
+          "value": [
+            1795920062.838,
+            "0.19749999999999998"
+          ]
+        }
+      ],
+      "Release evaluation outcomes": [
+        {
+          "metric": {
+            "outcome": "BLOCK"
+          },
+          "value": [
+            1795920062.839,
+            "3.213"
+          ]
+        },
+        {
+          "metric": {
+            "outcome": "ALLOW"
+          },
+          "value": [
+            1795920062.839,
+            "0"
+          ]
+        }
+      ],
+      "Scrape health": [
+        {
+          "metric": {
+            "__name__": "up",
+            "instance": "app:9080",
+            "job": "nexus"
+          },
+          "value": [
+            1795920062.84,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "instance": "orders-monitor:18081",
+            "job": "orders-monitor"
+          },
+          "value": [
+            1795920062.84,
+            "1"
+          ]
+        }
+      ]
+    },
+    "browser": {
+      "status": "PASS",
+      "checks": [
+        "Monitoring navigation and sandbox explanation",
+        "Provisioned dashboard renders real local Prometheus data",
+        "Platform evaluation and scrape-health panels rendered"
+      ],
+      "screenshots": [
+        {
+          "path": "/Users/aryanparte/Documents/Codex/2026-11-28/nexus-api-lifecycle-compatibility-platform-context/work/evidence/phase9/20261129T023857Z-200bfb/monitoring/browser/grafana-dashboard.png",
+          "sha256": "ddbfbe0ce44590e56609bfe57c11ddc7cb0139613fbaae485873c68fddc7a251"
+        },
+        {
+          "path": "/Users/aryanparte/Documents/Codex/2026-11-28/nexus-api-lifecycle-compatibility-platform-context/work/evidence/phase9/20261129T023857Z-200bfb/monitoring/browser/grafana-platform.png",
+          "sha256": "a5dc171febe21c5c03bdc95d62119cde5ca6de316f13f43e70fd548781e7d338"
+        }
+      ]
+    },
+    "structuredCorrelation": {
+      "status": "PASS",
+      "records": [
+        {
+          "@timestamp": "2026-11-29T02:41:17.415276469Z",
+          "@version": "1",
+          "message": "Provider request completed",
+          "logger_name": "dev.nexus.examples.provider.ProviderTelemetryFilter",
+          "thread_name": "http-nio-0.0.0.0-18081-exec-2",
+          "level": "INFO",
+          "level_value": 20000,
+          "requestId": "phase9_log_correlation",
+          "apiVersion": "v1",
+          "status": 200,
+          "durationMs": 2
+        },
+        {
+          "@timestamp": "2026-11-29T02:41:17.426356094Z",
+          "@version": "1",
+          "message": "HTTP request completed",
+          "logger_name": "dev.nexus.web.RequestIdFilter",
+          "thread_name": "http-nio-0.0.0.0-9080-exec-7",
+          "level": "INFO",
+          "level_value": 20000,
+          "requestId": "phase9_log_correlation",
+          "method": "GET",
+          "status": 200,
+          "durationMs": 5
+        }
+      ],
+      "sensitiveQueryAbsent": true
+    },
+    "duringMonitoringOutage": {
+      "status": "PASS",
+      "runId": "traffic_82bffecf51b6",
+      "startedAt": "2026-11-29T02:41:18.201560+00:00",
+      "finishedAt": "2026-11-29T02:41:18.324449+00:00",
+      "hardware": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "logicalCpus": 8
+      },
+      "workload": {
+        "requests": 30,
+        "workers": 2,
+        "workerPauseSeconds": 0,
+        "controlled": false,
+        "transport": "Python urllib HTTP/1.1; new connection per request; closed-loop workers"
+      },
+      "elapsedSeconds": 0.123,
+      "requestsPerSecond": 244.206,
+      "total": {
+        "requests": 30,
+        "httpErrors": 0,
+        "unexpectedResponses": 0,
+        "p50Ms": 5.595,
+        "p95Ms": 31.171,
+        "maxMs": 33.947
+      },
+      "versions": {
+        "v1": {
+          "requests": 18,
+          "httpErrors": 0,
+          "unexpectedResponses": 0,
+          "p50Ms": 5.595,
+          "p95Ms": 33.947,
+          "maxMs": 33.947
+        },
+        "v2": {
+          "requests": 12,
+          "httpErrors": 0,
+          "unexpectedResponses": 0,
+          "p50Ms": 5.265,
+          "p95Ms": 8.528,
+          "maxMs": 8.528
+        }
+      },
+      "scenarios": {
+        "normal": {
+          "requests": 30,
+          "httpErrors": 0,
+          "unexpectedResponses": 0,
+          "p50Ms": 5.595,
+          "p95Ms": 31.171,
+          "maxMs": 33.947
+        },
+        "slow": {
+          "requests": 0,
+          "httpErrors": 0,
+          "unexpectedResponses": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "maxMs": null
+        },
+        "error": {
+          "requests": 0,
+          "httpErrors": 0,
+          "unexpectedResponses": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "maxMs": null
+        }
+      },
+      "rows": [
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 31.171
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 11.792
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 9.596
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.918
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.534
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 8.91
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.634
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.498
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.14
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.557
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.29
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.26
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.633
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.607
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.265
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 33.947
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 8.74
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 10.077
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.731
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 8.187
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 8.154
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.616
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.839
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 6.606
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.48
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.792
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 5.595
+        },
+        {
+          "version": "v1",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 4.857
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 8.528
+        },
+        {
+          "version": "v2",
+          "scenario": "normal",
+          "status": 200,
+          "valid": true,
+          "correlated": true,
+          "milliseconds": 3.685
+        }
+      ]
+    },
+    "monitoringRecovery": "PASS",
+    "dockerResources": {
+      "NCPU": 8,
+      "MemTotal": 8321798144,
+      "Architecture": "aarch64",
+      "OperatingSystem": "Docker Desktop"
+    },
+    "containerStats": [
+      {
+        "BlockIO": "4.1kB / 0B",
+        "CPUPerc": "58.54%",
+        "Container": "3e2964602122e41493aca84a9f1e8ebe88a9d523870502e327414b5b306298d5",
+        "ID": "3e2964602122",
+        "MemPerc": "3.34%",
+        "MemUsage": "265.2MiB / 7.75GiB",
+        "Name": "nexus-check-p9-20261129t023857z-200bfb-app-1",
+        "NetIO": "516kB / 4.15MB",
+        "PIDs": "45"
+      },
+      {
+        "BlockIO": "167MB / 83.5MB",
+        "CPUPerc": "58.72%",
+        "Container": "fb3ddfe88b2e223ec6ab43e3b45d5404e0864ab82ecc9d24eab22acd55fd8901",
+        "ID": "fb3ddfe88b2e",
+        "MemPerc": "60.72%",
+        "MemUsage": "310.9MiB / 512MiB",
+        "Name": "nexus-check-p9-20261129t023857z-200bfb-grafana-1",
+        "NetIO": "34.1MB / 191kB",
+        "PIDs": "143"
+      },
+      {
+        "BlockIO": "0B / 0B",
+        "CPUPerc": "57.72%",
+        "Container": "005ec78bef0745af42aa5ebb8eacbd7fe87dae6d82d76fd3c7805b8d57d0c040",
+        "ID": "005ec78bef07",
+        "MemPerc": "36.90%",
+        "MemUsage": "141.7MiB / 384MiB",
+        "Name": "nexus-check-p9-20261129t023857z-200bfb-orders-monitor-1",
+        "NetIO": "207kB / 791kB",
+        "PIDs": "29"
+      },
+      {
+        "BlockIO": "242kB / 56.9MB",
+        "CPUPerc": "2.35%",
+        "Container": "66641b4ccc7d4b54da60bcc2d0713025e87650a1ac45281519db06fa586e64c0",
+        "ID": "66641b4ccc7d",
+        "MemPerc": "0.55%",
+        "MemUsage": "43.83MiB / 7.75GiB",
+        "Name": "nexus-check-p9-20261129t023857z-200bfb-postgres-1",
+        "NetIO": "242kB / 292kB",
+        "PIDs": "11"
+      },
+      {
+        "BlockIO": "963kB / 0B",
+        "CPUPerc": "0.12%",
+        "Container": "1ad6d32c22456a37bc7be0febc7a9407fa2eb4f48783b90bf82c0864f22dbc04",
+        "ID": "1ad6d32c2245",
+        "MemPerc": "7.04%",
+        "MemUsage": "36.02MiB / 512MiB",
+        "Name": "nexus-check-p9-20261129t023857z-200bfb-prometheus-1",
+        "NetIO": "2.11kB / 1.77kB",
+        "PIDs": "12"
+      }
+    ]
+  },
+  "outage": {
+    "readiness": 503,
+    "liveness": 200,
+    "system": 503,
+    "problemCode": "DATABASE_UNAVAILABLE"
+  },
+  "imageId": "sha256:59aeb9e72124a44444224760df7dd58d53df6fc8a093e6281063daf1bb451034",
+  "toolchain": {
+    "java": {
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+      "sha256": "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b",
+      "archive": "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+      "platform": "darwin-arm64",
+      "version": "25.0.5.1+2-LTS"
+    },
+    "maven": {
+      "version": "3.9.11",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.11/apache-maven-3.9.11-bin.tar.gz",
+      "sha512": "bcfe4fe305c962ace56ac7b5fc7a08b87d5abd8b7e89027ab251069faebee516b0ded8961445d6d91ec1985dfe30f8153268843c89aa392733d1a3ec956c9978",
+      "archive": "apache-maven-3.9.11-bin.tar.gz"
+    },
+    "oasdiff": {
+      "version": "1.41.0",
+      "assets": [
+        {
+          "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.41.0/oasdiff_1.41.0_darwin_all.tar.gz",
+          "archive": "oasdiff_1.41.0_darwin_all.tar.gz",
+          "sha256": "0452671a98a290ab7c5e49b274fdc77b34c5cdb595b4305cfdb64ae011f7f1ee"
+        },
+        {
+          "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.41.0/oasdiff_1.41.0_linux_amd64.tar.gz",
+          "archive": "oasdiff_1.41.0_linux_amd64.tar.gz",
+          "sha256": "96365453163118e6503eb71742643d9ee67f91aedbaadd1a1ce9c6213e3b71c7"
+        },
+        {
+          "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.41.0/oasdiff_1.41.0_linux_arm64.tar.gz",
+          "archive": "oasdiff_1.41.0_linux_arm64.tar.gz",
+          "sha256": "8d4b8ddd467440885675db918e229ab8db330111c6428eb864e7eb766a7f4071"
+        }
+      ]
+    },
+    "postgres": {
+      "version": "17.12",
+      "tag": "postgres:17.12-alpine",
+      "image": "postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73"
+    },
+    "node": {
+      "version": "24.22.3",
+      "npmVersion": "11.19.1",
+      "url": "https://nodejs.org/dist/v24.22.3/node-v24.22.3-darwin-arm64.tar.gz",
+      "archive": "node-v24.22.3-darwin-arm64.tar.gz",
+      "sha256": "ff6e17d4874b76d272212b908cc020d6e815fba5a6c7eaaa06add725840307fd",
+      "platform": "darwin-arm64"
+    }
+  },
+  "sourceHashes": {
+    ".dockerignore": "94b98e688223f75033ff9dd207e5e7174ee8a812880f13d82763076c3f2d8883",
+    ".env.example": "b4682c73f710542f2a9c86f4bf7a395f81a9875dd539d5457640666aecb5984b",
+    ".gitignore": "b844df88aaac41e8ca00135b2b238c0f0ad4bd71df1602a610fa5f6958545b3d",
+    ".mvn/wrapper/maven-wrapper.properties": "bb0b8f16b2661c3676ed5a6a15f5b11d864460c4e77cfb50c583f54708f944e7",
+    "api/examples/orders-contract-v1.json": "d69a7ad447f877236e0340401c8a5662a77ce9aed98c1a12d1fd43a8e7e0e51a",
+    "api/examples/orders-v1.json": "7715c12e5ac65657b5f6f6a3c8e234e677694008ab4b7f9313c7888b0aefbec0",
+    "api/nexus.openapi.json": "aee9ea211f995d09a31b99e103967a57927fa20c914a5ad7455b91449c2e4737",
+    "backend/README.md": "dfcb4e4e8714c5c78770768b6170674b9edba9bc469f54d405e60f6e62bbb7ad",
+    "backend/pom.xml": "527793d69b8b3210e1d5c3baf59b5674246945c1e03b58258b340ca5472d3c77",
+    "backend/src/main/java/dev/nexus/NexusApplication.java": "8603202b6994abbf44c7626300f82309e4bfad4cb6b1db2d2072b9eaae60a6e9",
+    "backend/src/main/java/dev/nexus/compatibility/AnalysisController.java": "8dae9fc33e3f7b7b0783841ec63b3c231fc84040e1b30d40d1d665c31795ce44",
+    "backend/src/main/java/dev/nexus/compatibility/AnalysisService.java": "c60502a55fa66997c863c012677a3b83ed60a7214efaa7debf0e69eabab24030",
+    "backend/src/main/java/dev/nexus/compatibility/MigrationAdvice.java": "f04d6faee172fe9874e0e386f53e85f055aa9222c37237f43c645f93db779df6",
+    "backend/src/main/java/dev/nexus/config/MetricsConfiguration.java": "f930e4d7e93e297e86eb6dbef0defbcd10740dda2f04cac88e456e5a0e1e8c95",
+    "backend/src/main/java/dev/nexus/config/NexusConfiguration.java": "d69a156f9bd8fee7c0e11ad8d70ee8089d41f7d0d37443dc3eb150167785a610",
+    "backend/src/main/java/dev/nexus/config/NexusProperties.java": "9a2e4284b11b0c0298309d811498010e3783c647314aac6957c9d4a58f3032fe",
+    "backend/src/main/java/dev/nexus/contracts/ContractController.java": "ca3e063fd68afee7ea33b8ddfe4951bb8322ad33e54fa3ac10095eee026df135",
+    "backend/src/main/java/dev/nexus/contracts/ContractService.java": "31ff6ddc1976abb469d878d0bd968d79c138f1429bec8a0bc80f8b206bc5e40b",
+    "backend/src/main/java/dev/nexus/registry/RegistryController.java": "a65076647ed15795501a86343dbf15cbe74da179a832b8f564189252c43e5ef2",
+    "backend/src/main/java/dev/nexus/registry/RegistryFailure.java": "0a0c76ebc189ad45698dda1e9cb1a2e2565c69e5da7ddf1c2eafb46b30c4ce0c",
+    "backend/src/main/java/dev/nexus/registry/SpecificationValidator.java": "86e7e60eb2124d9d0f403dbc54a574eb2a70a0aa24d554545c7932a0cbb9e9a1",
+    "backend/src/main/java/dev/nexus/releases/ReleaseController.java": "0a7fa6f0b83856cf38d8f7f5b8b50a8f9c1c3a73a8ef92a1d02cfaf4dfa35aed",
+    "backend/src/main/java/dev/nexus/releases/ReleaseService.java": "5491044a623e56baa90e4ee7d2d85976f203fe23d300554f94bef97027620331",
+    "backend/src/main/java/dev/nexus/releases/RunnerAuthorization.java": "f2289c54007f9e094d39e3efeea5848b2eb2f3c588710e941294420d4d796d37",
+    "backend/src/main/java/dev/nexus/specification/OasdiffEngine.java": "e4a8f5121f896091b1a6d3015a5b43d598fe0d7dc97512560cd676c17d3f0fe7",
+    "backend/src/main/java/dev/nexus/specification/SpecProfile.java": "e0c2267113c5b03789584ff85b02a5291abd0c80ef2a49fe1c16ad26fdb355a0",
+    "backend/src/main/java/dev/nexus/system/SystemController.java": "d8bba8189c700eb2860d0650c60ca33a4f6f6d07ab0ccc4db543c83d806c8857",
+    "backend/src/main/java/dev/nexus/web/ApiExceptionHandler.java": "7091949d852028ce1f11b3c81398dd5e5b8d020e971af4f82dcfd5238573df3b",
+    "backend/src/main/java/dev/nexus/web/ApiProblem.java": "cfb065d40206b4c0322f9ec0fc0895e1f1f3e15e85fd98608f16725afff40f37",
+    "backend/src/main/java/dev/nexus/web/MutationProtectionFilter.java": "0c0dd95acaf33f770d8a9006f5adc3bedd624834ca301bacc6dedfc34074af9e",
+    "backend/src/main/java/dev/nexus/web/RequestIdFilter.java": "ebaa3c4cbcb8ef178e4f1483c7cbccf4eabac270bebca9281a6745c924d355c8",
+    "backend/src/main/resources/application.properties": "16825671ec2eee57c70b2ca7946a015c89ff8f11c87d4617a2c82c497208e5b4",
+    "backend/src/main/resources/db/migration/V1__platform_installation.sql": "ecd4e8bc637bd88e8cec1feb204b1aa53ef26d3357565fba2823f72d767b4ef7",
+    "backend/src/main/resources/db/migration/V2__registry.sql": "185f753b7baf95aee7e918247c0adb07ed531b12f36103b946c57221b46d2729",
+    "backend/src/main/resources/db/migration/V3__compatibility_analysis.sql": "4fdbc8316a2843311fd8f02de0ee563416e720269faad23448693187d97cf507",
+    "backend/src/main/resources/db/migration/V4__contracts_and_verifications.sql": "975762d06411b91df5abd8177546ad1104befbed6342c36d548936cffaba5536",
+    "backend/src/main/resources/db/migration/V5__release_policy.sql": "d9e6567519f6351b0a2370288d6502f91a7bf96518084f9551f0c5422fa83ebb",
+    "backend/src/test/java/dev/nexus/AnalysisIntegrationTest.java": "088bf29fe0240db430d04ac91e04766cdefd66dab59977a51dec93b5f8c8f57c",
+    "backend/src/test/java/dev/nexus/ConfigurationValidationTest.java": "c6fc4baf605b0449bca35c4862af086f0250403935bdef2ef2a72ce6631924ca",
+    "backend/src/test/java/dev/nexus/ContractIntegrationTest.java": "d15847bdb7630b97fb9c7a274974d1cdbd74f776da6b18ad10a8c2dddc0d931b",
+    "backend/src/test/java/dev/nexus/FoundationIntegrationTest.java": "81cc2c8bdc5481a7ce7b0daa3af49a95a326ebf9a8a0fbef14ff499c44f88ac4",
+    "backend/src/test/java/dev/nexus/RegistryIntegrationTest.java": "11a77871ca883a19cb24a79709a6abdbc33fd78a5c59fbdbe90d479322554b3c",
+    "backend/src/test/java/dev/nexus/ReleaseIntegrationTest.java": "2b2321070161ae16ece82d14a64db329fd71d0227f573084e29cbbc426027b38",
+    "backend/src/test/java/dev/nexus/specification/OasdiffEngineTest.java": "c13fe863d7de4db91ce6c125e657bbc37f482f536b2d63afd3cde9608f212d12",
+    "backend/src/test/resources/fixtures/orders-v1.yaml": "d0e36197d7a60e763c98a80c09acbab07f7bf4ee4d9772ada07de7bf399bce09",
+    "examples/consumers/README.md": "cf158f52de1ead85288903393239af932c37524766cc145688131a5777ce6cf6",
+    "examples/consumers/consumer-test.log": "e277e7c719872f7c953739d9dc0ec5e6f281e025707bc22f9c358e3228fb0c22",
+    "examples/consumers/dependency-tree.log": "a03a9c59b091f6a2514c68ca861d77f79af529dc07e2da9d465e9669484c9cc6",
+    "examples/consumers/first-test.log": "6faca7c535a2339338a2d52855040f70680f8599bb7108988e2cb93b94f27210",
+    "examples/consumers/pom.xml": "3a7064539f081dac35f5301f0e5239fdf99adbf2ca3ee41e1d2ce2961d449855",
+    "examples/consumers/provider-broken.log": "fe2938ae4dcf7bbdff651fe78e56d38e3917d50a058b08ea3b7fda97dc5dcf34",
+    "examples/consumers/provider-normal.log": "e9f32e6b260da368a88dff244982bdeb59e4a0db8ea2f1178c11b0a737249d1f",
+    "examples/consumers/provider-positive.log": "e3225c4695e13e09fa12693369dd6713cd9756bcde5ff5f0246d507a8e3447c8",
+    "examples/consumers/src/main/java/dev/nexus/examples/consumers/FulfillmentClient.java": "e59aaa53c53fe1a0e2f81458afd433da9e660dc9d82c396ab229359537222652",
+    "examples/consumers/src/main/java/dev/nexus/examples/consumers/InvoiceClient.java": "7e2f2a22c42fabf97bf016ac7718bf7ceebdaaa58eca4dd338fddad33bb6be84",
+    "examples/consumers/src/main/java/dev/nexus/examples/consumers/OrdersTransport.java": "463a6396a89d07471e7ad373f1743c555dcc72dfe1fa295846a397460b137175",
+    "examples/consumers/src/test/java/dev/nexus/examples/consumers/ContractInventory.java": "a3a1a741191475ea43fc1fce01469ba6870ee5f6a0dad9a9f15406d12909345d",
+    "examples/consumers/src/test/java/dev/nexus/examples/consumers/ContractInventoryTest.java": "a17355b24a463acc2ece1ed1982cde58d1c68f8d5159c1d85da874cea8fe29f6",
+    "examples/consumers/src/test/java/dev/nexus/examples/consumers/FulfillmentConsumerTest.java": "f5ad40e4f902f7ba7cd8d27d8e3d240f643ac042b75921f6ff8f5bab103f14bf",
+    "examples/consumers/src/test/java/dev/nexus/examples/consumers/InvoiceConsumerTest.java": "64e9fe04283d91fdfc510218a9857f9861c5b25e92e23c3478690be5b8c7ac5d",
+    "examples/consumers/src/test/java/dev/nexus/examples/consumers/ProviderVerificationIT.java": "87cae093c3ce2bef674588f35b86bac77f72f02ace8bfd522f6885989270811a",
+    "examples/orders-provider/README.md": "2568c488a5b047d18842b88288e9f992330e3e361fde063dd2330c289b49a7f2",
+    "examples/orders-provider/pom.xml": "5a8a51dfa0b8eec6a4e88146984c9467d68e7fc95fc59c612f8f4aa6fe2a61ae",
+    "examples/orders-provider/src/main/java/dev/nexus/examples/provider/MetricsConfiguration.java": "2336f3f2dd2f7cfbd5e8f12e3b1df8c79a1eaa8d4b883c224125938a27fdfcbe",
+    "examples/orders-provider/src/main/java/dev/nexus/examples/provider/OrdersController.java": "6a23e3475611da247837559d7cb9ae8f435669294f066e036d3247cde7079113",
+    "examples/orders-provider/src/main/java/dev/nexus/examples/provider/ProviderApplication.java": "d28382efa630b4084684c1cd02bfa8ffa67880a48cd4d971fba1fef5098fd1ee",
+    "examples/orders-provider/src/main/java/dev/nexus/examples/provider/ProviderTelemetryFilter.java": "5fffd0cc132f2073dd620af3c0c31cd8d86f87d4f834748afdf76d05f519daef",
+    "examples/orders-provider/src/main/resources/application.properties": "a680077afcedcd6917c7be728a924c8f4c93ccecd4f152789b48387be744748b",
+    "examples/orders-provider/src/test/java/dev/nexus/examples/provider/OrdersControllerTest.java": "9e282b3345985d010dcf124e7946c0878c19dcedd91edadd197324e2e8c8d644",
+    "examples/orders-provider/src/test/java/dev/nexus/examples/provider/TelemetryHttpTest.java": "0dfee180910aaf319dcca2d61f32bf005dc58f4c6323ddad7d71c6255943237e",
+    "examples/sdk-usage/pom.xml": "af370e49575cc76d8768494c302e96fa7b7a8e6b02dc9ea5490d225d27c27200",
+    "examples/sdk-usage/src/main/java/dev/nexus/examples/sdk/ManagementExample.java": "b8ac057936f346eaa482317af3534c5b8fb5f26b4765578a7fff06435305d197",
+    "infra/ContainerHealthcheck.java": "73d04087dbb3a38c06294381ad095154ab75e7c39483f09c6fe37a137766e28d",
+    "infra/Dockerfile": "f8e6ddbe00f1758f1f843175ac5ef4869402972b281b55670e756b0733b75194",
+    "infra/MonitoringProvider.Dockerfile": "2779351a136094d7bde0dd8e2241370481bba3e2aa434d32d88db0ba978b3795",
+    "infra/OrdersProvider.Dockerfile": "d81618cb5299cdf6da3a161c1e47cd3e62148e09e11cc42369a5ffe59c370c71",
+    "infra/README.md": "73e9e7658b75a370e5e5c7bb74783d4a5f08d90fc7ac2f27a6abbf88526029c9",
+    "infra/compose.dev.yaml": "4fe07e13b9829351375b868caeb73268bfd4448df5edd75798d49f6b35c8ccda",
+    "infra/compose.monitoring.yaml": "6b1f930a3dcff14bc7f0dc034f6692058f2e10a5f269d6c6fac5355fe7124b89",
+    "infra/compose.yaml": "06a355d065751a8f115f9be577afbc93b115fc8b327d7d79c255a8353d7b1ff8",
+    "infra/grafana/dashboards/nexus.json": "e9959afb0909fa8ef31f7c8ea94ca38445eb2e19e27f2c031db1fd48ed916336",
+    "infra/grafana/provisioning/dashboards/nexus.yaml": "af39a1aba52544844238d72347080396dc973e7967aa18b2876d9cd323299751",
+    "infra/grafana/provisioning/datasources/prometheus.yaml": "46a61174d674ea036f943ead52be044fb0867adb7a39231d716bb5ef51941301",
+    "infra/images.lock.json": "64f2ac2f16a13b48956a2b768f7c6ea1e92534372168ea0f3f97cb9dcbfaf70a",
+    "infra/prometheus/prometheus.yaml": "9d34028f5cf76a05cbd20b5f493c6d66d2aa7a360c23d560bec4f6e38e318a15",
+    "mvnw": "9802d1b208d425eb7137dc76943102ae03d21374ee3bdb4a5f18ed5ba2a4e354",
+    "mvnw.cmd": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c",
+    "pom.xml": "8932a3148132a41fc8a20c4a0524efb1f44009531ef984de60c16a9a2c4c51dc",
+    "scripts/bootstrap-local.py": "82028bae4bc1703e46c3a38b1a452b050b5e0828a28d907cfdc925bf1aaa9a38",
+    "scripts/bootstrap-phase1.py": "912b8845f0df415a07b7ef6b44a95052b0ae867cafbcb6ae811e01e31ff77148",
+    "scripts/dev.py": "ccc85e1d8f9b19e640cd5d9d0c7ef682cd9f10f9527087f4178da79687b98924",
+    "scripts/dev.sh": "4ae5455b5c88c3886995addbef8bb4097b60120a02a061ea0cec9f3c6ffeab35",
+    "scripts/generate-sdk.py": "9b2fea84f88177f7ec44c87fabc111af94bb1abf27375e7199ab7d3b2cc70afd",
+    "scripts/local-env.sh": "990556cfcbb3e79c184bb9d1ee03df471ae12708bb06cea700b2bc749aa6f7ed",
+    "scripts/monitor.py": "97c16fc2954f47c7d63ce09148453b5e2533993ccc947fe6eb22277773425908",
+    "scripts/monitor.sh": "a7abd680d807bbccd43460800db8637dcfef9c123d1e6d05e187e496dd6b8be2",
+    "scripts/monitoring_check.py": "68e6748e83f552accb339a3c73661612d90a4632abf2662e2a277c7f252701ef",
+    "scripts/mvn-local.sh": "b74d9f3af6207d4bc93b2b2b3d194a5839a5de7045a2b2f09c4212e4064ac3dc",
+    "scripts/mvn-phase1.sh": "af85e2de9dbbb4077e12236b6a3eb714b9afa1b8b7adc0a67553c2982853e358",
+    "scripts/npm-local.sh": "8655f49548300a50523af47cc8b2acae4942237af919757ae4e5c6ab33908016",
+    "scripts/pact_runner.py": "ba6e7b31bf5eef333f80a15327ff2c3d1ec5c5f447eacc34d7d9b3d77c7fab71",
+    "scripts/sdk-example.sh": "4b159816a4f1703c7fa8335d6df86cee1ebe9df182c74a6968bba8d58406a28a",
+    "scripts/toolchain-env.sh": "bd29c27a77a9362433bf341db5e4957a3deb63c104535da04d36a3e13bd570be",
+    "scripts/traffic.py": "3a173f8530658ef1b81134516cac2c77971986aa2e6c6ce3293176366c65e324",
+    "scripts/verify-phase1.py": "e85c31fab56605511d9666f75cf1792d6a2ae0b3d0c82e8f25a4775667e06be7",
+    "scripts/verify-phase1.sh": "605023e351aa213bbec1f8ce3d14a9d57b64f7ac583faf4a63fbbfc202bc7988",
+    "scripts/verify-phase2.py": "9cd825c922863f9412676bf838347f0c9883a01d358f1db9b5ce364a700c1c36",
+    "scripts/verify-phase2.sh": "17de9c518ea28df60d012c40740b987dadc2ea5d0f26843a99c66a928d09fe4a",
+    "scripts/verify-phase3.py": "077e35d0edddce6046759185ad694b9c72094fa331d13cfdb098c7b80324ba26",
+    "scripts/verify-phase3.sh": "51b1b669bf23c977545c5fb676a7e8b409843a5195ce47f485b4a42d98ddcdb0",
+    "scripts/verify-phase4.py": "9de8e87901b26de57e53fb51c78b632e352bc3697d10e87ccf8aacb6237976aa",
+    "scripts/verify-phase4.sh": "c43e8368422a49ad12529e8b6af3db6a90211aebb08771dd8d6e34d93c0b5dd5",
+    "scripts/verify-phase5.py": "c690d09aac9b236bf09c7192ddd03c876a8fc4ff67271c81a6ead9183e88ceb4",
+    "scripts/verify-phase5.sh": "7bf02edbb8a36b393b1ac6e4abd2b1ef016eb23fa27d7c581488c137243eae06",
+    "scripts/verify-phase6.py": "9fc1e4e8f3e62b020defa09a163e900e2c953449055d5f30e31d210f622d83dc",
+    "scripts/verify-phase6.sh": "214d3550620ff743b39de890c03da9f68fc6874474bc14c4c7fcf68a135abf6b",
+    "scripts/verify-phase7.py": "47dda55dc10b05ba143467304daa40df137c0449a63d866248524890900bd825",
+    "scripts/verify-phase7.sh": "709e9199c1034ca9166320e6ef9cbd092965378a5d80687c47dc77e2f5df4c03",
+    "scripts/verify-phase8.py": "3917f6b9c808ca10007b8a180f43dbe014ca55fb3e5e1e649355a4a33c9cbc6e",
+    "scripts/verify-phase8.sh": "33efff4ff93847101d24d3b25d2b8f5317c61631648ad5b8cdd0fd9b5ffced54",
+    "scripts/verify-phase9.py": "21bb0cbb28697a4c64530e6f27f2e13b4fcf04828b73d7b7fa2d79708cf2362b",
+    "scripts/verify-phase9.sh": "d9d1a13bbb3f1e710b7fa27d07c5d754b98f9f8739a78cd45633dda51594d699",
+    "sdk/java/pom.xml": "2b53ee62b875451c5d82caf7a43dc18baa25ffaab29594d53b865bffa967f33e",
+    "sdk/java/src/main/java/dev/nexus/sdk/NexusClients.java": "383940b2b3f4d3a1da789ad5c25bfec8f89fd864200b87015cf4dbf9de3dae5e",
+    "sdk/java/src/test/java/dev/nexus/sdk/ClientTransportTest.java": "b60fe81e56289bbb9fd24068fb6cd9339169098516538faf86903f4fc49842d1",
+    "tests/browser/README.md": "73ce00f659b2db7d22c7885d49aefb0037c4c4b29478f92379aeb0fd61035d9f",
+    "tests/browser/package-lock.json": "5936bf29b44be88284e918eeda7876baf1c28f502673e76b9caa3574321af19b",
+    "tests/browser/package.json": "b9824c1812fceba7248973a261c89b1fdd87503a8ae72be04f195009fe9a1aec",
+    "tests/browser/phase2.mjs": "07ced899d5c42aae489b88892a1b39fe8a2581b9f46975c30ae7ca1f3b6c319c",
+    "tests/browser/phase8.mjs": "d2a1cedf8b73ce7c14320ec4527eabaf7653ae4d78bcb7f35997290dc1ce202e",
+    "tests/browser/phase9.mjs": "6d46a7a3795bfcc6eab2f67d1b8010482356bfe677794e60a4195cd0d6fefa05",
+    "tests/local/test_dev.py": "ef52abe0af2cce6a14e059e3fcbde1498c29735b0a1b019ab39ce4167daeb534",
+    "tests/local/test_traffic.py": "66774d61c46a8a3b0c3024364925386a8e09887d6eb9c631de772980306c91ad",
+    "tools/toolchain-lock.json": "dba7fec1b41ba699b9324fccc65f53ad5b447ae9331273a8764b7be84d6f6760",
+    "web/.gitignore": "e6ac8b3ee056d192c7cbdb60dea24c8400b3cc4b3a3519b55c50d360fe802828",
+    "web/.npmrc": "70ff5f1350d231f2e010e6abb9c7f9d5e3e4a75c709331731b9c317634f5113f",
+    "web/README.md": "e89add117385381f0da39f636fd245ce946ee36579f71b275880ab24d63d1c0b",
+    "web/index.html": "2d10d5543ba3738c5fa59c01b379ec30f269d9ed57668f19513832d6056312b8",
+    "web/package-lock.json": "12d483c2f49b27f9aefa973707b4611ec2652f8a60971caef9917d5951754230",
+    "web/package.json": "6111d2428240b3a4838e6120264468f5d43a97457c0f5924ca655b82130f2745",
+    "web/src/App.test.tsx": "5bf226a90917b93a9eee5d838150ec678fa27ec3ce178e129d32ab4d3b7e92dc",
+    "web/src/App.tsx": "84b170f74a4d1fa24f6ebc34e792aebed4905d350d8d553b69d9238fdd0058aa",
+    "web/src/Compare.tsx": "8cc1b4afe74d52917360217fc698b435dda112cfc83d61e85eae7ea0df23f7cb",
+    "web/src/Consumers.tsx": "51917175c03b2cc818d20b9134506b249a027f46ad70a0f5c48b9d8ca873e61b",
+    "web/src/Overview.tsx": "9c7b3ec2951bf7fffda3f4cfb0a96dd74e5f3175b10927d27326d02433d45850",
+    "web/src/Registry.tsx": "6207701be7356b64d4b4d4476b24de70642e8e77dbcd7262d4212e0665881c8c",
+    "web/src/Releases.tsx": "39846c8e4de36b8bd7d7c79ea75f3f9fbf580b502a66bc13d7064def194f2b80",
+    "web/src/api.ts": "dc2fcb1e4c37a2a127e2862dde01b3837235ab9f5ca2b9ee435c55913b1abb6a",
+    "web/src/main.tsx": "055735c1f2a805ceeca8a1376b884c7a8ae1b9d69ad42753b2d23b4e277bfebb",
+    "web/src/management.test.tsx": "3be6aab845767490d583b47bb62a5dfa90878b2781253043cab65137da09659f",
+    "web/src/management.ts": "0379eda8c02295b527859d1aff5a36cca450ec199f4234ada99ed59b9a7a14be",
+    "web/src/styles.css": "ab28d9b3bd93dacc26bb81bdb9db7785e5287fb5d3e197ad2df083106f5daf25",
+    "web/src/test/setup.ts": "8fec89d69677fad9717bef0806dcce7343d3e4e5e2a404332824551072aed2fc",
+    "web/src/ui.tsx": "8918de194550ac46931ae8beaba50a991fb69d7527253276e2ae777d1705f656",
+    "web/tsconfig.json": "217b6a9d06f747c340bba9cbe8ea309cd572646d180e901ac69d6139d8b00964",
+    "web/vite.config.ts": "a567c48f8f609cfbe7af83401d0149b4806a311bd89635f0532a52aad50ef104",
+    "web/vitest.config.ts": "cef7c04c58c792fb38a8e97ecf2c63f8fa1562dc67da84bb6939e3e7ff488099"
+  },
+  "cleanup": "PASS",
+  "finishedAt": "2026-11-29T02:41:42.443812+00:00",
+  "runtimeImageIdentities": {
+    "app": "sha256:59aeb9e72124a44444224760df7dd58d53df6fc8a093e6281063daf1bb451034",
+    "postgres": "sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+    "prometheus": "sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06",
+    "grafana": "sha256:968928c8bc1fa005af703eb608676b5942241a7139848d981086ea83ed96e3c1",
+    "orders-monitor": "sha256:f2215ea1a3f66b5fad7c8fe9afcd84d383c84712ad27c42b6f0e73a6fef49130"
+  },
+  "workspaceUpgrade": {
+    "status": "PASS",
+    "before": {
+      "name": "Nexus",
+      "version": "0.1.0",
+      "status": "UP",
+      "installationId": "dbac37ea-cd45-4b78-ac6c-c81c8d2d7a9e",
+      "startedAt": "2026-11-29T02:10:22.407697555Z",
+      "database": {
+        "status": "UP"
+      },
+      "schemaVersion": "5"
+    },
+    "after": {
+      "name": "Nexus",
+      "version": "0.1.0",
+      "status": "UP",
+      "installationId": "dbac37ea-cd45-4b78-ac6c-c81c8d2d7a9e",
+      "startedAt": "2026-11-29T02:42:22.462452513Z",
+      "database": {
+        "status": "UP"
+      },
+      "schemaVersion": "5"
+    },
+    "registryAndReleaseRowsPreserved": true,
+    "deploymentSlotUnchanged": true,
+    "databaseReset": false,
+    "schemaChanged": false,
+    "frontendMatchesVerifiedBuild": true,
+    "credentialsAbsentFromFrontend": true,
+    "grafanaUrl": "http://localhost:3001/d/nexus-overview/nexus",
+    "prometheusUrl": "http://localhost:9091",
+    "sandboxUrl": "http://localhost:18081"
+  },
+  "browser": {
+    "status": "PASS",
+    "startedAt": "2026-11-29T02:40:29.206Z",
+    "baseUrl": "http://127.0.0.1:61472",
+    "browser": "Chromium",
+    "checks": [
+      {
+        "name": "real-backend-response",
+        "status": "PASS",
+        "installationId": "4f52a62a-115e-4fb8-a4cc-7b23332789d6"
+      },
+      {
+        "name": "desktop-live-status-and-installation",
+        "status": "PASS"
+      },
+      {
+        "name": "refresh-uses-real-backend",
+        "status": "PASS"
+      },
+      {
+        "name": "mobile-layout-without-horizontal-overflow",
+        "status": "PASS",
+        "width": {
+          "viewport": 390,
+          "document": 390,
+          "body": 390
+        }
+      },
+      {
+        "name": "http-503-shows-unverified-state-and-request-id",
+        "status": "PASS"
+      },
+      {
+        "name": "retry-recovers-to-real-backend",
+        "status": "PASS"
+      },
+      {
+        "name": "no-unexpected-javascript-or-console-errors",
+        "status": "PASS"
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "Desktop live workspace at 1440 by 960",
+        "path": "work/evidence/phase9/20261129T023857Z-200bfb/browser/desktop.png",
+        "sha256": "b713316009777b7ac17ab1bb5b91b5d816044ff30b0c9ca760925b957c17cddb"
+      },
+      {
+        "label": "Mobile live workspace at 390 by 844",
+        "path": "work/evidence/phase9/20261129T023857Z-200bfb/browser/mobile.png",
+        "sha256": "e392e5ef320d3de3d4fc165bdd15529b5be4606704bf5ad04469142201d0b3a6"
+      },
+      {
+        "label": "Controlled unavailable state",
+        "path": "work/evidence/phase9/20261129T023857Z-200bfb/browser/unavailable.png",
+        "sha256": "635659bce63614ee5f34aa32358b1f0b83caf98c53ec94ac3ac73b77b52495ab"
+      }
+    ],
+    "unexpectedErrors": [],
+    "browserVersion": "159.0.8154.6",
+    "installationId": "4f52a62a-115e-4fb8-a4cc-7b23332789d6",
+    "finishedAt": "2026-11-29T02:40:30.542Z"
+  },
+  "frontendTests": {
+    "tests": 12,
+    "status": "PASS"
+  },
+  "localHelperTests": {
+    "tests": 8,
+    "status": "PASS"
+  },
+  "automatedTestTotal": 111,
+  "browserCheckTotal": 21,
+  "screenshotsVisuallyReviewed": true,
+  "sourceStability": "Inventoried sources unchanged during final verification and rechecked before workspace upgrade.",
+  "workspaceTraffic": {
+    "status": "PASS",
+    "requests": 240,
+    "expectedHttpErrors": 48,
+    "unexpectedResponses": 0,
+    "scrapedVersionCounts": {
+      "v1": 144,
+      "v2": 96
+    },
+    "boundedRunCompleted": true
+  },
+  "disposableResourcesAbsent": true
+}

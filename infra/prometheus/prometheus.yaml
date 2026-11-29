@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+scrape_configs:
+  - job_name: nexus
+    metrics_path: /actuator/prometheus
+    scrape_timeout: 3s
+    sample_limit: 20000
+    static_configs:
+      - targets: ['app:9080']
+  - job_name: orders-monitor
+    metrics_path: /actuator/prometheus
+    scrape_timeout: 3s
+    sample_limit: 10000
+    static_configs:
+      - targets: ['orders-monitor:18081']

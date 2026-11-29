@@ -1,6 +1,6 @@
 # Nexus MVP acceptance
 
-This is the final acceptance map for the implemented local MVP. Run `./scripts/verify.sh` from the repository root after the pinned bootstrap, with Docker running. Phase 11 run `20261129T202651Z-aaece5` passed the full suite, including cleanup; [the final report](PHASE11_REPORT.md) records observed evidence for the checks below. Earlier phase reports remain historical evidence.
+This is the final acceptance map for the implemented local MVP. Run `./scripts/verify.sh` from the repository root after the pinned bootstrap, with Docker running. Phase 11 run `20261129T202651Z-aaece5` passed the full suite, including cleanup; [the final report](PHASE11_REPORT.md) records observed evidence for the checks below. The later [portfolio rerun](PORTFOLIO_RESULTS.md) also passed the complete suite and records current quantitative results. Earlier phase reports remain historical evidence.
 
 The acceptance scope uses explicit `/v1/orders/{id}` and `/v2/orders/{id}` routes. The original mount-prefix and `amountMinor` proposal was superseded by the implemented fixed profiles: v1 returns integer `totalCents`, while v2 returns a decimal **major-unit string** in `total.amount` and `total.currency`. Nexus management endpoints use `/api/v1`. This decision is documented in [architecture](ARCHITECTURE.md) and the [migration guide](../docs/migration.md).
 
@@ -78,4 +78,4 @@ The full run records a bounded warm comparison workload separately from the real
 
 The repository includes the backend/UI, canonical OpenAPI and examples, real Pact clients, generated SDK workflow, monitoring configs, release/recovery CLI, README/screenshot/architecture, migration and API/SDK/development guides, [third-party notices](../THIRD_PARTY_NOTICES.md), and current project state. The manual CI workflow invokes the same local verifier on a matching trusted runner; remote execution is not claimed. Private credentials and generated build output stay ignored and are scanned before the authorized local commit.
 
-Source publication is owner-controlled. The user authorized a local Phase 11 commit; no new push is part of this phase. Selection of a redistribution license for original project code remains an owner decision. Optional future work is documented explicitly instead of counted as incomplete MVP functionality.
+Source publication is owner-controlled. The Phase 11 authorization covered a local commit; the later portfolio-readiness clarification explicitly authorizes committing and pushing the completed snapshot. Selection of a redistribution license for original project code remains an owner decision. Optional future work is documented explicitly instead of counted as incomplete MVP functionality.

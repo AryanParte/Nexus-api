@@ -2,7 +2,9 @@
 
 Nexus is a small local demonstration, not a throughput benchmark. `./scripts/verify.sh` records comparison timings, provider traffic, Docker resource allocation, sampled working-set memory, and local tool/cache disk use in each fresh `work/evidence/phase11/<run>/report.json`. The observed workload below is separate from the overall acceptance result.
 
-## Observed final-run workload
+The later [portfolio verification rerun](../outputs/PORTFOLIO_RESULTS.md) records the latest observations for the same methodology. The table below preserves the original Phase 11 measurements rather than replacing their historical values.
+
+## Observed Phase 11 workload
 
 Measured on November 29, 2026, run `20261129T202651Z-aaece5`. The underlying data is preserved in [Phase 11 measurements](../outputs/PHASE11_MEASUREMENTS.json); see the [phase report](../outputs/PHASE11_REPORT.md) for the overall acceptance result.
 

@@ -30,7 +30,7 @@ The seed and completed scenario can be repeated. To populate rate charts after a
 ./scripts/demo.sh traffic --invoice-version v2 --rounds 40
 ```
 
-The [demo runbook](docs/demo.md) covers individual releases, expected nonzero exits, interrupted activation, recovery, port conflicts, and explicit reset. Keep runner state with its database. Provider replacement has a short downtime window.
+Use the [two-to-three-minute presentation guide](docs/quick-demo.md) to show prepared release evidence and live traffic. The [demo runbook](docs/demo.md) covers individual releases, expected nonzero exits, interrupted activation, recovery, port conflicts, and explicit reset. Keep runner state with its database. Provider replacement has a short downtime window.
 
 For just the registry/UI, `./scripts/dev.sh up` builds everything inside Docker and serves [localhost:9080](http://localhost:9080), without a host Java/Node installation. That separate workspace has its own database and is not changed by the demo. Full host-runner acceptance is currently macOS ARM64; other operating systems are not claimed as verified.
 
@@ -60,6 +60,14 @@ The complete acceptance suite also checks retirement protection, stale evidence,
 | Functional interface | Registry uploads, comparison/advice, consumer expectations, release decisions/history/journals, health and monitoring links; [UI guide](docs/interface.md) |
 | Observability | Micrometer, Prometheus, Grafana, bounded labels, correlation logs, real latency/error/version traffic; [monitoring guide](docs/monitoring.md) |
 | Local resilience | Provider continues serving while Nexus is down; database readiness, monitoring outage, interrupted release and explicit recovery checks |
+
+## Real application views
+
+The interface separates potential impact, actual contract failures, release decisions, and observed deployment. These screenshots were captured during the passing Phase 11 run, not from mocked data.
+
+[View the compatibility report and migration guidance](outputs/phase11-screenshots/compatibility.png).
+
+![Measured traffic from the activated provider](outputs/phase11-screenshots/release-dashboard.png)
 
 ## Architecture
 
@@ -91,9 +99,23 @@ python3 scripts/bootstrap-local.py
 
 The current suite uses a fresh isolated `nexus-check-p11-*` database/provider, runs JVM/PostgreSQL, frontend, SDK, Pact, browser, monitoring, and real release checks, repeats the seed/scenario, and cleans only its own resources. Logs, source hashes, measurements, and screenshots stay under `work/evidence/phase11/<run>/`. A failed check exits nonzero. Run builds serially in one checkout.
 
-**Latest local acceptance:** 125 automated tests, 25 browser checks, 57 reproducible SDK sources, and real deployment/recovery/migration checks passed in one full run. See the [Phase 11 report](outputs/PHASE11_REPORT.md) for exact evidence and limits.
+**Latest local acceptance:** 125 automated tests, 25 browser checks, 57 reproducible SDK sources, and real deployment/recovery/migration checks passed in one full run. See the [portfolio verification results](outputs/PORTFOLIO_RESULTS.md) for the final rerun and counting rules, and the [Phase 11 report](outputs/PHASE11_REPORT.md) for the preceding complete run.
 
 [Development](docs/development.md) documents focused commands and troubleshooting. [CI](docs/ci.md) describes the checked-in manual workflow for a trusted macOS ARM64 Docker runner; it invokes the same command and has not been executed remotely. [Project state](outputs/PROJECT_STATE.md) and phase reports record observed verification rather than claiming a hosted build badge.
+
+## Verified scope and measurements
+
+| Evidence | Verified scope |
+| --- | --- |
+| Automated tests | 125: 73 backend, 6 SDK, 11 consumer/selection, 6 provider, 12 frontend, 17 local helpers |
+| Browser / real release checks | 25 browser assertions and 16 recorded release checks; separate, overlapping end-to-end evidence |
+| Compatibility cases | 30 profile/engine/safety tests, including 15 recorded valid-spec comparisons: 9 BLOCK and 6 ALLOW |
+| Consumers and versions | Two reference consumers, two API versions, one verified invoice migration while fulfillment remains on v1 |
+| Blocked release scenarios | Four distinct categories: removed money field, runtime type mismatch, omitted supported v2, and protected retirement |
+| Successful activation attempts | Four in the acceptance run: two v1 activations, one coexistence activation, one gated coexistence restore |
+| SDK | 47 management operations; 57 Java files identical across three generations and the compiled inventory |
+
+Final rerun `20261129T210045Z-96d9c8` measured compatibility p50 **97.9 ms** and p95 **230.3 ms** across 20 warm sequential requests. A 100-request/four-worker normal provider workload measured p95 **145.2 ms** with zero errors; a controlled 240-request workload observed all 48 intentional errors and zero unexpected responses. These measurements used an Apple M3 / 16 GiB workstation with other local stacks running. The [final results](outputs/PORTFOLIO_RESULTS.md) include exact conditions, counting rules, and source evidence. These local counts describe the fixed reference scenario; they do not establish production capacity or exhaustive compatibility. [Resume accomplishments](docs/accomplishments.md) map the engineering work to source files and qualifications.
 
 ## Monitoring choices
 

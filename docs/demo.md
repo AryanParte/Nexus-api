@@ -2,6 +2,8 @@
 
 The Phase 10 demo uses an independent Nexus installation and a fixed local Orders runner. It verifies a candidate Docker image with real Pact interactions before claiming a fenced deployment attempt. Only an observed healthy activation publishes versions. Docker access belongs to the host runner; Nexus has no Docker socket.
 
+For a prepared two-to-three-minute product presentation, see [quick-demo.md](quick-demo.md). This runbook covers full setup, individual commands, and recovery.
+
 ## Start and repeat
 
 Prerequisites: Docker/Compose v2 and Python 3.11+. The pinned host bootstrap currently supports macOS ARM64. Other hosts need equivalent toolchain setup; the complete host runner is not yet verified there.

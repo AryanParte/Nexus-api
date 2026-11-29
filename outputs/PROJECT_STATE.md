@@ -2,7 +2,7 @@
 
 Last updated: November 29, 2026, America/New_York.
 
-Status: **Phase 11 is complete; the eleven-phase local MVP is complete.** Final run `20261129T202651Z-aaece5` passed 125 automated tests, 25 browser checks, deterministic SDK generation, real release activation/failure/recovery, coexistence, migration, monitoring, stale-decision rejection, and control-plane outage traffic. Cleanup passed and no disposable project resources remain. The persistent demo on port 9180 remains healthy with both version routes and no pending attempt. Main Nexus on 9080 and unrelated Docker projects were preserved.
+Status: **The eleven-phase local MVP and final portfolio-readiness pass are complete.** Final rerun `20261129T210045Z-96d9c8` passed 125 automated tests, 25 browser checks, deterministic SDK generation, real release activation/failure/recovery, coexistence, migration, monitoring, stale-decision rejection, and control-plane outage traffic. Cleanup passed and no disposable project resources remain. The persistent demo on port 9180 remains healthy with both version routes and no pending attempt. Main Nexus on 9080 and unrelated Docker projects were preserved.
 
 ## Objective and authorization
 
@@ -10,14 +10,14 @@ Build a focused local portfolio MVP demonstrating platform services, API lifecyc
 
 - Phases 1–11 are authorized and complete. Phase 11 final acceptance/documentation includes an authorized local commit.
 - The original no-Git restriction was superseded by the user's explicit Phase 8 commit/push request to https://github.com/AryanParte/Nexus-api.
-- The latest request authorizes a **local commit of Phase 11 work**, not a new push. Keep subsequent work local unless authorized.
-- Never commit private `.env`, credentials, caches, generated builds, or raw `work/` files. Interview walkthrough preparation is excluded.
+- The final portfolio-readiness request authorizes the remaining presentation/evidence work. The user explicitly clarified **commit and push completed changes to AryanParte/Nexus-api**, superseding the conflicting no-Git paragraph in that request.
+- Never commit private `.env`, credentials, caches, generated builds, or raw `work/` files. A short product demonstration guide and evidence-backed resume accomplishments are now authorized; broader interview preparation remains outside scope.
 - Preserve unrelated Docker projects, including `relay-local`. Acceptance uses isolated project names and removes only owned resources.
 
 ## Read first
 
-1. `PHASE11_REPORT.md`, `PHASE11_EVIDENCE.json`, and `PHASE11_MEASUREMENTS.json` for final scope and observed checks; earlier reports preserve historical execution.
-2. `../docs/demo.md` for executable commands, failure exits, recovery, and reset; `../docs/migration.md` for the reference schema/client transition.
+1. `PORTFOLIO_RESULTS.md` and `PORTFOLIO_EVIDENCE.json` for the latest full rerun, counting rules, measurements, and final handoff. `PHASE11_REPORT.md` and earlier artifacts preserve historical phase execution.
+2. `../docs/quick-demo.md` for the short presentation, `../docs/accomplishments.md` for source-backed resume bullets, and `../docs/demo.md` for executable commands, failure exits, recovery, and reset; `../docs/migration.md` for the reference schema/client transition.
 3. `ARCHITECTURE.md`, `ROADMAP.md`, and `DEMO_ACCEPTANCE.md` for invariants, completed roadmap, and final executable acceptance mapping.
 4. `../docs/releases.md`, `../docs/contracts.md`, `../docs/sdk.md`, and `../api/nexus.openapi.json` for policy and developer contracts.
 5. `NEXUS_PROPOSAL.md` and `RESEARCH.md` for approved scope and primary sources. Phase reports preserve historical evidence.
@@ -59,6 +59,7 @@ Do not import Boot dependency management into the standalone Pact/SDK modules. B
 | 9 Monitoring | Complete | `PHASE9_REPORT.md`; run `20261129T023857Z-200bfb`, 111 automated tests, 21 browser checks, exact traffic counters, outage/recovery, measured workloads |
 | 10 Automated release demonstration | Complete | `PHASE10_REPORT.md`; run `20261129T031137Z-aef069`, 125 automated tests, 25 browser checks, observed activation/recovery and real migration |
 | 11 Final acceptance/docs | Complete | `PHASE11_REPORT.md`; run `20261129T202651Z-aaece5`, one clean full pass: 125 automated tests, 25 browser checks, 16 real release checks, final documentation and scoped cleanup |
+| Final portfolio handoff | Complete | `PORTFOLIO_RESULTS.md`; rerun `20261129T210045Z-96d9c8`, all 125 tests / 25 browser checks passed; short demo, quantitative evidence, and resume accomplishments |
 
 ## Current implementation and evidence
 
@@ -66,9 +67,9 @@ The current full verifier exited PASS against 182 unchanged inventoried executab
 
 Root modules: backend, examples/consumers, examples/orders-provider, sdk/java, and examples/sdk-usage. Flyway migrations V1–V5 are applied; future schema changes must use V6 or later. Canonical management OpenAPI is `api/nexus.openapi.json`; do not introduce a competing YAML source. Phases 10 and 11 do not change the database or management API payloads.
 
-The 125 automated tests comprise backend 73, SDK 6, consumer/selection 11, provider 6, frontend 12, and local helpers 17. The 25 browser checks comprise health 7, management workflows 11, monitoring 3, and release/migration 4. All 57 generated Java SDK source files match three clean generations and the compiled inventory. Raw acceptance logs are under `work/evidence/phase11/20261129T202651Z-aaece5/`; public evidence, detailed measurements, and nine screenshots are under outputs. The acceptance provider was removed during whole-stack teardown and is explicitly historical evidence.
+The 125 automated tests comprise backend 73, SDK 6, consumer/selection 11, provider 6, frontend 12, and local helpers 17. The 25 browser checks comprise health 7, management workflows 11, monitoring 3, and release/migration 4. All 57 generated Java SDK source files match three clean generations and the compiled inventory. Raw acceptance logs are under `work/evidence/phase11/20261129T210045Z-96d9c8/`; latest public evidence is `PORTFOLIO_EVIDENCE.json`; the nine earlier Phase 11 screenshots remain accurate captures of unchanged application screens. The acceptance provider was removed during whole-stack teardown and is explicitly historical evidence.
 
-The persistent `nexus-demo` installation is separate: app 9180, active provider 18082, Grafana 3002, Prometheus 9092, internal PostgreSQL. It passed failed-first-deployment recovery by confirming absence, the normal CLI scenario, repeated seed with unchanged epoch, repeated scenario with unchanged active container, and 60 measured requests per version. The old invoice binding is RETIRED; new invoice v2 and fulfillment v1 are ACTIVE. Both version lines remain ACTIVE. The final status and exact image/configuration/manifests are recorded in Phase 10 evidence.
+The persistent `nexus-demo` installation is separate: app 9180, active provider 18082, Grafana 3002, Prometheus 9092, internal PostgreSQL. It passed failed-first-deployment recovery by confirming absence, the normal CLI scenario, repeated seed with unchanged epoch, repeated scenario with unchanged active container, and 60 measured requests per version. The old invoice binding is RETIRED; new invoice v2 and fulfillment v1 are ACTIVE. Both version lines remain ACTIVE. Those original run results and exact image/configuration/manifests are recorded in Phase 10 evidence. The final portfolio pass separately repeated the completed scenario, ran an 80-request client workload, verified all four live provider dashboard queries, and confirmed the current runtime with no pending intent or reservation.
 
 `scripts/release_runner.py` holds the fixed protocol implementation; `scripts/demo.py` provides commands. It builds once per seed, freezes consumer binaries/dependencies/Pacts, and verifies source/artifact hashes before new checks. Candidate modes are v1, unsafe, and coexist only. The provider disables undeclared/legacy routes and demo delay/error controls for managed releases. The declared manifest is checked against Docker configuration and HTTP routing metadata; selected Pact interactions exercise the actual candidate.
 
@@ -99,10 +100,10 @@ Main `nexus-local` remains on 9080 with the Phase 9 installation/data; its confi
 
 ## Limits and next action
 
-Full host acceptance is macOS ARM64. The final small comparison workload measured p50 42.7 ms, p95 260.3 ms, and max 277.5 ms across 20 warm requests without errors, below the provisional two-second p95 target. Only two Docker working-set samples were captured; these are not process-lifetime peaks. See `../docs/performance.md` for hardware, cache sizes, startup timing, provider workloads, and limitations. The manual CI file is locally syntax-checked but has not run remotely. Original-project redistribution licensing remains an owner decision. The original engine binaries were separately checked on ARM64/AMD64; broader full-stack portability remains unverified. Unknown-length/chunked mutations and unsupported OpenAPI constructs fail explicitly. Structural validation retains its documented self-comparison cost; measured small workloads are not capacity claims.
+Full host acceptance is macOS ARM64. The final small comparison workload measured p50 97.9 ms, p95 230.3 ms, and max 282.9 ms across 20 warm requests without errors, below the provisional two-second p95 target. Only 2 Docker working-set samples were captured; these are not process-lifetime peaks. See `PORTFOLIO_RESULTS.md` for current observations and `../docs/performance.md` for methodology and preceding Phase 11 results. The manual CI file is locally syntax-checked but has not run remotely. Original-project redistribution licensing remains an owner decision. The original engine binaries were separately checked on ARM64/AMD64; broader full-stack portability remains unverified. Unknown-length/chunked mutations and unsupported OpenAPI constructs fail explicitly. Structural validation retains its documented self-comparison cost; measured small workloads are not capacity claims.
 
 The single global registry epoch/freeze is conservative. Required contract pins cannot be overwritten in place; generic same-line promotion is deferred. Limits include 20 surfaces and 100 baselines/protected bindings per line. Retired lines cannot be resurrected. No arbitrary provider runner, gateway, distributed scheduler, automatic lease expiry, public authentication, or signed provenance is claimed. The fixed-port provider replacement has downtime.
 
 Runner credentials and local Docker/database owners remain trusted. Nexus validates authenticated evidence consistency, not independent proof of execution. The routing manifest is declarative for fixed implemented profiles; selected Pact coverage is not exhaustive API behavior proof.
 
-No mandatory MVP implementation work remains. The current authorization includes a local Phase 11 commit, with no push. For future changes, choose an explicit scope, run the canonical verifier, and update this state. Optional cross-platform host support, more precise consumer attribution, generic runner integrations, tracing, and stronger provenance remain deferred. Interview walkthrough work remains excluded. Do not publish local commits without applicable authorization.
+No mandatory MVP implementation work remains. The final portfolio-readiness pass passed full acceptance and completed the short demo guide, quantitative evidence, and resume accomplishments. Committing and pushing this completed snapshot is explicitly authorized; no remote CI execution is claimed. For future changes, choose an explicit scope, run the canonical verifier, and update this state. Optional cross-platform host support, more precise consumer attribution, generic runner integrations, tracing, and stronger provenance remain deferred. Keep future work within an explicitly requested scope; publication for this completed pass is authorized.

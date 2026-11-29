@@ -4,6 +4,8 @@ All eleven phases are complete. Phase 11 run `20261129T202651Z-aaece5` passed fi
 
 There are eleven chunks. A chunk may span several sessions; completion means its exit conditions are observed, not merely that files exist. Do not begin a dependent chunk while its prerequisite remains uncertain. Effort estimates should be revised after the initial integration spike rather than treating this research as a delivery-time guarantee.
 
+The final portfolio-readiness pass also completed: [current results](PORTFOLIO_RESULTS.md), [short demo guide](../docs/quick-demo.md), and [resume accomplishments](../docs/accomplishments.md). No additional implementation phase was required. The user explicitly clarified authorization to commit and push the completed snapshot.
+
 ## Dependency map
 
 ```mermaid

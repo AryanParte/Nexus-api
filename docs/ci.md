@@ -11,3 +11,5 @@ GitHub supports label-based [self-hosted runner selection](https://docs.github.c
 Raw acceptance directories include private runner credentials and temporary configuration. They stay local and must not be uploaded wholesale as CI artifacts. Public phase evidence is curated separately. If a job is forcibly cancelled or the host fails, inspect the project name in its report and remove only that disposable Compose project; do not run a global Docker prune. Normal failures execute scoped cleanup.
 
 For a focused loop, see [development.md](development.md). A full run rebuilds the reference modules, so avoid running another Maven build or demo seed concurrently in the same checkout. Separate checkouts have separate caches/state; backend reservations and CLI locks still protect their own installations.
+
+The latest complete local execution and categorized results are recorded in [PORTFOLIO_RESULTS.md](../outputs/PORTFOLIO_RESULTS.md). Publishing those files does not turn local verification into a remote CI result.
